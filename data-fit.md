@@ -10,7 +10,7 @@ explain what its rows and columns represent.
 
 The role also requires identifying important information that was not observed and explaining how
 those gaps could affect decision-making. The goal is to determine what the data supports, partly
-supports, and cannot support—not simply to describe the dataset.
+supports, and cannot support not simply to describe the dataset.
 
 # Selected Audience A
 
