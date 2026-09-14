@@ -1,4 +1,4 @@
-# 3.2.2 Role 2 – Data Fit (data-fit.md)
+# 3.2.2 Role 2 – Data Fit
 
 # Dataset: ListenBrainz
 
