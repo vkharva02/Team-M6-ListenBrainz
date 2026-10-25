@@ -1,0 +1,61 @@
+# Change requests
+
+Our team's log of what we found and what should change, kept in the top folder of our team repo
+from Module 9 to Module 13. Pull before you edit it and push soon after.
+
+- For each finding, copy the request template below to the end of this file, give it the next
+  number and fill in every field.
+- Never delete a request. When it is built, set its status to `built` with the commit; when the
+  team decides against it, `declined` with the reason.
+- When this file gets long, ask Codex to move the built and declined requests into a dated file
+  in `change-requests-archive/` (for example `change-requests-archive/2026-11-02.md`) and leave
+  only the open ones here. Numbers continue; never reuse one.
+
+Request template:
+
+```markdown
+### CR-NN: short title
+
+- **From:** name, YYYY-MM-DD
+- **Part:** the feature, number or function
+- **Evidence:** what you did and saw: the input, what you expected, what the tool gave
+- **Change:** what should change, in a sentence or two
+- **Priority:** high, medium or low
+- **Status:** open
+```
+
+A filled request (from the class lottery app):
+
+```markdown
+### CR-01: chance above 100% with two slots
+
+- **From:** Ana, 2026-10-21
+- **Part:** `odds` (the chance of selection by wage level)
+- **Evidence:** one person at Level I and one at Level IV, two slots. Both must be selected,
+  so each chance is 1. `odds` gave 0.4 and 1.6.
+- **Change:** select each person at most once (without replacement), so no chance passes 1.
+- **Priority:** high
+- **Status:** open
+```
+
+## Requests
+
+<!-- Add new requests below this comment, at the end of the file, newest last. -->
+
+### CR-01: Inspect the listeners remaining after exclusion
+
+- **From:** Vishnu Kharva, 2026-10-25
+- **Part:** Top-account exclusion and listener detail
+- **Evidence:** In prepared version `20261019-v1`, select Taylor Swift and BTS, playback dates `2026-09-20` through `2026-10-19` inclusive, and enable top-account exclusion. The original dashboard/controller and views, executed in a headless harness, show Taylor Swift with 1,840 remaining plays and 560 remaining accounts. Opening Taylor Swift's Top 10 listeners still shows only the original ten accounts, including account 27558 with 458 plays; there is no way to inspect the retained 560 accounts. Original detail is intentionally preserved, but it does not answer whether the remaining audience explores the catalog or replays one track. Normal Streamlit launch was blocked by dependency downloads; browser interaction and the live loader were not tested.
+- **Change:** Add a separate remaining-listener detail mode with ranked retained accounts, plays, distinct tracks, most-played track, and track share, with pagination or a bounded export if needed. Keep the original detail available and keep the original excluded ten fixed; opening this view must not change the excluded set or the original concentration percentage. Acceptance: Taylor Swift's remaining view excludes all ten original top IDs and reconciles to 1,840 plays and 560 accounts.
+- **Priority:** medium
+- **Status:** open
+
+### CR-02: Expose the supporting counts behind concentration
+
+- **From:** Vishnu Kharva, 2026-10-25
+- **Part:** Original top-10 share in Audience comparison
+- **Evidence:** For Taylor Swift, exact artist key `Taylor Swift`, inclusive playback dates `2026-09-20` through `2026-10-19`, version `20261019-v1`, the independent CSV-loop check and original app calculation both return 1,557 / 3,397 = 45.8%, using ten of 570 accounts. The displayed comparison includes 3,397 total plays, 570 distinct accounts, and 45.8%, but omits the 1,557 contributing plays and the actual number of accounts used. `src/analysis.py` lines 34-40 already return `top_account_plays` and `top_account_count`; `src/views.py` lines 25-34 leave those fields out. A user must manually sum listener-detail rows to verify the share. The percentage is numerically correct in this check.
+- **Change:** Show original top-account plays and the actual top-account count alongside concentration, and provide an expandable calculation or downloadable contributing-account table. This must add supporting data, not just rename the percentage. Acceptance: the selected Taylor Swift result exposes 1,557 of 3,397 plays from 10 of 570 accounts; a 12-account equal-play fixture exposes 10 of 12 plays and 83.3%, and a fewer-than-ten case reports the actual contributing count.
+- **Priority:** medium
+- **Status:** open
