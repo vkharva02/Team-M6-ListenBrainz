@@ -59,3 +59,21 @@ A filled request (from the class lottery app):
 - **Change:** Show original top-account plays and the actual top-account count alongside concentration, and provide an expandable calculation or downloadable contributing-account table. This must add supporting data, not just rename the percentage. Acceptance: the selected Taylor Swift result exposes 1,557 of 3,397 plays from 10 of 570 accounts; a 12-account equal-play fixture exposes 10 of 12 plays and 83.3%, and a fewer-than-ten case reports the actual contributing count.
 - **Priority:** medium
 - **Status:** open
+
+### CR-03: Artist picker crashes; make it a working search
+
+- **From:** Derek Wu, 2026-10-25
+- **Part:** Artists multiselect in the "Compare activity" sidebar (`dashboard.py`, `st.multiselect(... options=list(artists) ...)`)
+- **Evidence:** Prepared version `20261019-v1`, `uv run streamlit run dashboard.py`, opened `localhost:8501` in Chrome. The sidebar shows `RangeError: Maximum call stack size exceeded` where the Artists box should be, on first load and after a reload, and the page stays at "Choose at least one artist to compare". The picker is given all 226,711 artist keys from `artist_index.parquet`. Expected: the analyst types "arcade" and picks Arcade Fire. Got: no way to pick any artist, so no table, concentration or listener detail can be reached in a browser. The headless `AppTest` path still works, which is why tests pass.
+- **Change:** Replace the all-names multiselect with a search-first selector: a text input that queries the artist index (prefix or case-insensitive substring, capped at e.g. 50 matches, ranked by total plays), whose results feed a small multiselect of chosen artists. Acceptance: in Chrome, typing "arcade fire" lists the 4 matching entries and selecting `Arcade Fire` with default dates shows 237 plays and 106 accounts; no browser console error.
+- **Priority:** high
+- **Status:** open
+
+### CR-04: Combine an artist's credit variants into one de-duplicated row
+
+- **From:** Derek Wu, 2026-10-25
+- **Part:** "Distinct accounts" and "Total plays" in Audience comparison; artist key = exact client-supplied name (`prepare_data.py` `normalize`, mapping `identity-v1`)
+- **Evidence:** Dates 2026-09-20 to 2026-10-19, version `20261019-v1`. App and my independent loop (`09-audit/check_distinct_accounts.py`) both give `Arcade Fire` 106 accounts / 237 plays, so the exact-key number is correct. But the picker also lists `Arcade Fire, Owen Pallett` (4 accounts), `Arcade Fire & Owen Pallett` (1) and `The Arcade Fire` (1), shown as separate rows. Summing the rows gives 112 accounts; the true union of accounts across all four is 110. Other Merge artists, exact key vs any credit naming them: Spoon 38 vs 46 accounts (8 strings), Waxahatchee 14 vs 19 (8 strings), The Mountain Goats 51 vs 53. 8,155 names in the picker have a case-only duplicate. An analyst comparing reach sees the exact-string count with no hint that it is understated.
+- **Change:** When an artist is selected, show its other credit strings (case-insensitive, optional leading "The", "feat."/"&"/"," co-credits) and let the analyst add them to that artist; compute distinct accounts and plays over the union of user_ids, not by summing rows, and list the strings included. Keep the exact-key result available. Acceptance: Arcade Fire with all 4 strings shows 110 accounts and 243 plays; Spoon with its 8 strings shows 46 accounts and 70 plays.
+- **Priority:** medium
+- **Status:** open
