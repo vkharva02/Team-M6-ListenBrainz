@@ -113,3 +113,21 @@ A filled request (from the class lottery app):
 - **Change:** Add an expandable per-track breakdown for a selected account in the **original** Top 10 listener table, sorted by plays, with each track's play count and share of that account's artist plays. Keep the current summary and original account ranking. Acceptance: account 139798 shows 37 tracks whose counts sum to 6,056, with `Into the Sun` first at 736 plays and 12.2%; the other tracks are inspectable. This concerns the existing original-listener view, not the remaining-listener mode proposed in CR-01.
 - **Priority:** medium
 - **Status:** open
+
+### CR-09: Summarize single-song listening across the observed audience
+
+- **From:** Amyle Duong, 2026-10-25
+- **Part:** Distinct tracks in Original Top 10 listeners and audience-wide catalog exploration
+- **Evidence:** Professor's original build, prepared version `20261019-v1`, exact artist key `Mitski`, inclusive playback dates `2026-09-20` through `2026-10-19`, exclusion off. Codex ran the original dashboard with Streamlit AppTest: Audience comparison shows 517 plays and 195 accounts; Original Top 10 listeners shows only ten accounts, including account 15816 with 43 plays and 1 distinct track. The independent row-loop file `09-audit/check_single_song_audience.py` finds 140 of the 195 accounts played exactly one track: 119 played once and 21 played repeatedly. The current screen has no audience-wide single-song count. A catalog analyst cannot tell how common this pattern is from the ten heaviest accounts alone. These are automated UI and prepared-data checks, not a manual browser test.
+- **Change:** Add a summary over all observed accounts for each selected artist and date range, showing accounts with exactly one distinct track, all observed accounts as the denominator, and separate counts for one-play accounts and repeated single-song accounts. Keep this summary based on original activity and make that scope explicit when exclusion is enabled. Acceptance: these Mitski settings show 140 of 195 single-song accounts, split into 119 one-play and 21 repeat accounts. Do not imply these observations establish audience preferences outside the selected data. This adds an audience-wide distribution, distinct from remaining-listener detail (CR-01) or one account's track breakdown (CR-08).
+- **Priority:** medium
+- **Status:** open
+
+### CR-10: Export the repeated single-song listener cohort
+
+- **From:** Amyle Duong, 2026-10-25
+- **Part:** Account-level output for catalog-exploration campaign planning
+- **Evidence:** Same original build, version `20261019-v1`, exact artist key `Mitski`, inclusive dates `2026-09-20` through `2026-10-19`, exclusion off. The independent `09-audit/check_single_song_audience.py` finds 21 accounts with exactly one distinct track and at least two plays. A separate check in `09-audit/check_distinct_tracks.py` and the original dashboard both find account 15816 played only `A Pearl`, 43 times. The dashboard exposes only the original top ten accounts, with no way to select or export the repeated single-song cohort across all 195 accounts. Downloading the displayed top-ten table would omit qualifying accounts outside that ranking. A summary count alone would not let the analyst inspect which observed accounts and songs contribute to the campaign-planning group.
+- **Change:** Add an inspectable and downloadable table of all original accounts with exactly one observed track and at least two plays for the selected artist and dates. Include account ID, track label, plays, artist, inclusive dates, and prepared version; use stable ordering by plays descending then account ID ascending. Support the existing loading bounds without silently truncating or exporting a partial cohort. Acceptance: these settings produce exactly 21 unique account rows, including account 15816 with `A Pearl` and 43 plays, and exclude the 119 one-play accounts. This is a filtered campaign-planning cohort, rather than the post-exclusion audience requested in CR-01 or the per-track breakdown requested in CR-08; it does not claim that these accounts are contactable or representative of the whole market.
+- **Priority:** medium
+- **Status:** open
