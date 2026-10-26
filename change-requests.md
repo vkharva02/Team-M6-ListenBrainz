@@ -77,3 +77,21 @@ A filled request (from the class lottery app):
 - **Change:** When an artist is selected, show its other credit strings (case-insensitive, optional leading "The", "feat."/"&"/"," co-credits) and let the analyst add them to that artist; compute distinct accounts and plays over the union of user_ids, not by summing rows, and list the strings included. Keep the exact-key result available. Acceptance: Arcade Fire with all 4 strings shows 110 accounts and 243 plays; Spoon with its 8 strings shows 46 accounts and 70 plays.
 - **Priority:** medium
 - **Status:** open
+
+### CR-05: Compare activity across two date periods
+
+- **From:** Tara Afshari, 2026-10-25
+- **Part:** Playback-date filter and Audience comparison
+- **Evidence:** In prepared version `20261019-v1`, Codex tested the original dashboard through Streamlit AppTest with exact artist key `Waxahatchee`. September 20–October 4, 2026 inclusive shows 0 plays and 0 accounts. Changing to October 5–19 inclusive shows 23 plays and 14 accounts, replacing the earlier result. There is no way to keep both periods visible, so an analyst must record the results elsewhere to compare them. The dump does not establish complete coverage of either period.
+- **Change:** Add an optional second date range and display both periods side by side with plays, distinct accounts, interval lengths and absolute differences. Show percentage change as undefined when the baseline is zero. Preserve the coverage warning so differences are not presented as proof of audience growth. Acceptance: these periods simultaneously show 0 versus 23 plays and 0 versus 14 accounts, with differences of +23 and +14.
+- **Priority:** medium
+- **Status:** open
+
+### CR-06: Show exclusion sensitivity for small audiences
+
+- **From:** Tara Afshari, 2026-10-25
+- **Part:** Remaining accounts after top-account exclusion
+- **Evidence:** For exact artist key `Waxahatchee`, September 20–October 19, 2026 inclusive, version `20261019-v1`, Codex's AppTest run and independent Python loop both found 14 original accounts and 23 plays. Excluding the top ten leaves 4 accounts and 4 plays. The calculation is correct, but the fixed cutoff removes 71.4% of accounts and 82.6% of plays. The app provides no alternative cutoff to assess how strongly the exclusion determines the result.
+- **Change:** Keep the existing top-10 result and add a sensitivity table showing remaining accounts and plays after excluding the top 1, 3, 5 and 10 accounts. Include the percentage of accounts removed and flag when exclusion removes a majority of observed accounts. Acceptance: Waxahatchee shows 13, 11, 9 and 4 remaining accounts respectively; the top-10 case shows 71.4% of accounts removed and 4 remaining plays. Keep original top-10 concentration unchanged.
+- **Priority:** medium
+- **Status:** open
