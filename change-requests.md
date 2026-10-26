@@ -95,3 +95,21 @@ A filled request (from the class lottery app):
 - **Change:** Keep the existing top-10 result and add a sensitivity table showing remaining accounts and plays after excluding the top 1, 3, 5 and 10 accounts. Include the percentage of accounts removed and flag when exclusion removes a majority of observed accounts. Acceptance: Waxahatchee shows 13, 11, 9 and 4 remaining accounts respectively; the top-10 case shows 71.4% of accounts removed and 4 remaining plays. Keep original top-10 concentration unchanged.
 - **Priority:** medium
 - **Status:** open
+
+### CR-07: Show daily activity and make unknown date coverage explicit
+
+- **From:** Zimeng Yang, 2026-10-25
+- **Part:** Source and coverage note above Audience comparison and Original Top 10 listeners
+- **Evidence:** In prepared version `20261019-v1`, I selected exact artist key `BTS` with exclusion off. September 20–October 19, 2026 inclusive showed 177,913 plays and 727 accounts; October 18–19 showed 172,979 plays and 712 accounts. Thus the two-day range contains 97.2% of the 30-day plays. The note identifies one incremental submission dump, whose submission window is October 18–19, and says playback bounds do not imply complete coverage. Neither the note nor the result shows observed activity by playback day or which selected days have comparable submission coverage, so I cannot tell whether this is a listening spike or an observation artifact.
+- **Change:** Add a per-playback-day view of observed plays and distinct accounts for the selected artist, adjacent to the source and coverage note. Explicitly mark date coverage as unknown where the dump cannot establish completeness; do not present a zero or a period comparison as proof of no listening or audience growth. Acceptance: the BTS daily play counts sum to 177,913 for the 30-day selection and 172,979 for October 18–19, and the screen explains that coverage comparability is unknown. This adds day-level evidence rather than a second date-range comparison (CR-05).
+- **Priority:** medium
+- **Status:** open
+
+### CR-08: Let analysts inspect the track distribution of an original top listener
+
+- **From:** Zimeng Yang, 2026-10-25
+- **Part:** Original Top 10 listeners detail and Track share
+- **Evidence:** For exact artist key `BTS`, account 139798, inclusive playback dates October 18–19, 2026, version `20261019-v1`, the app shows 6,056 plays, 37 distinct tracks, `Into the Sun` as most played, and 12.2% Track share. My independent row-by-row count over prepared Parquet found 736 / 6,056 = 12.2%, so the displayed number is correct. The other 5,320 plays are spread across 36 tracks, but the table does not show their distribution. An analyst cannot tell whether those plays are broadly spread or concentrated on a few other tracks when planning a catalog-exploration campaign.
+- **Change:** Add an expandable per-track breakdown for a selected account in the **original** Top 10 listener table, sorted by plays, with each track's play count and share of that account's artist plays. Keep the current summary and original account ranking. Acceptance: account 139798 shows 37 tracks whose counts sum to 6,056, with `Into the Sun` first at 736 plays and 12.2%; the other tracks are inspectable. This concerns the existing original-listener view, not the remaining-listener mode proposed in CR-01.
+- **Priority:** medium
+- **Status:** open
