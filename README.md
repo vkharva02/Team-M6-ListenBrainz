@@ -21,7 +21,8 @@ and open **Top 10 listeners** for account detail.
 The bounded picker implements Derek Wu's CR-03. The original picker sent all
 226,711 artist keys to the browser and crashed with a stack overflow.
 Automated tests cover the bounded options, literal search, selection retention,
-and the existing dashboard flow. Browser confirmation is still needed.
+and the existing dashboard flow. Amyle also confirmed the artist picker works
+in the browser on 2026-10-25.
 
 ```powershell
 cd ~/dso576/team-project
