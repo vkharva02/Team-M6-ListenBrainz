@@ -7,8 +7,13 @@ from src.contracts import DisplayContext
 def render_coverage(context):
     m=context.manifest
     st.caption(f"Playback dates (UTC): {context.first_day} through {context.last_day}, inclusive · Data version: {m['version']}")
-    st.caption(f"Source: {m['source_dump']} · Submission window: {m['submission_window']}")
-    st.caption(f"Observed playback bounds: {m['first_day_utc']} through {m['last_day_utc']} · {m['coverage']}")
+    st.caption('Playback-date completeness is unknown. No observed activity does not mean no listening.')
+    with st.expander('Data source and coverage'):
+        st.write(f"Source: {m['source_dump']}")
+        st.write(f"Submission window: {m['submission_window']}")
+        st.write(f"Observed playback bounds: {m['first_day_utc']} through {m['last_day_utc']}")
+        st.write(m['coverage'])
+        st.write('This version retains all accepted events in the selected incremental dump as weighted counts. It does not contain a full historical ListenBrainz snapshot.')
 
 
 def render_comparison(comparison_table,remaining_table_or_none,context):
@@ -20,9 +25,9 @@ def render_comparison(comparison_table,remaining_table_or_none,context):
     display=selected.merge(comparison_table,on='artist_key',how='left')
     inactive=display.total_plays.isna()
     display['artist_label']=display.artist_label.fillna(display.selected_label)
-    for c in ['total_plays','distinct_accounts']: display[c]=display[c].fillna(0).astype('int64')
+    for c in ['total_plays','distinct_accounts','top_account_plays','top_account_count']: display[c]=display[c].fillna(0).astype('int64')
     display['Observation']=inactive.map({True:'No observed activity in selected dates.',False:'Observed activity'})
-    columns=['artist_label','total_plays','distinct_accounts','top_10_share']
+    columns=['artist_label','total_plays','distinct_accounts','top_account_plays','top_account_count','top_10_share']
     if remaining_table_or_none is not None:
         display=display.merge(remaining_table_or_none[['artist_key','remaining_plays','remaining_accounts']],on='artist_key',how='left')
         for c in ['remaining_plays','remaining_accounts']: display[c]=display[c].fillna(0).astype('int64')
@@ -31,7 +36,12 @@ def render_comparison(comparison_table,remaining_table_or_none,context):
             st.info('For artists with zero remaining activity, original top accounts accounted for all observed activity.')
     columns+=['Observation']
     display['top_10_share']=display.top_10_share.map(lambda x:'N/A' if pd.isna(x) else f'{x:.1%}')
-    st.dataframe(display[columns].rename(columns={'artist_label':'Artist','total_plays':'Total plays','distinct_accounts':'Distinct accounts','top_10_share':'Original top-10 share','remaining_plays':'Remaining plays','remaining_accounts':'Remaining accounts'}),hide_index=True,width='stretch')
+    st.dataframe(display[columns].rename(columns={'artist_label':'Artist','total_plays':'Total plays','distinct_accounts':'Distinct accounts','top_account_plays':'Top-account plays','top_account_count':'Top-account count','top_10_share':'Original top-10 share','remaining_plays':'Remaining plays','remaining_accounts':'Remaining accounts'}),hide_index=True,width='stretch')
+    with st.expander('How concentration is calculated'):
+        st.write('Rank accounts by plays, with numeric account ID breaking ties. Take up to 10 accounts. Their plays divided by all original plays is the original top-10 share. Exclusion never changes that denominator or the original ranking.')
+        for row in display.itertuples():
+            if row.total_plays:
+                st.write(f'{row.artist_label}: {row.top_account_plays:,} / {row.total_plays:,} plays = {row.top_10_share}, from {row.top_account_count:,} of {row.distinct_accounts:,} accounts.')
     for name in display.loc[inactive,'artist_label']:
         st.markdown(f'**{name}: No observed activity in selected dates.**')
 

@@ -1,12 +1,31 @@
 """Streamlit controls, per-session state, and bounded cache ownership."""
 from datetime import date,timedelta
 from pathlib import Path
+from dataclasses import replace
 import tomllib
 import streamlit as st
 from src.contracts import DisplayContext,LoadRequest
 from src.load_data import resolve_source,load_startup,load_rows,load_account_labels
 from src.analysis import compare_artists,remaining_activity,listener_detail
 from src.views import render_comparison,render_listener_detail,render_coverage
+from src.explore import combine_credits, credit_candidates
+from src.explore_views import (daily_panel, export_table, patterns_panel, periods_panel,
+                               remaining_panel, sensitivity_panel, track_panel)
+
+WORKSPACES = ['Overview', 'Remaining listeners', 'Credit groups', 'Compare periods',
+              'Exclusion sensitivity', 'Daily activity', 'Audience patterns']
+
+
+def choose_example(keys, dates):
+    st.session_state.artist_keys = keys
+    st.session_state.dates = dates
+    st.session_state.artist_search = ''
+    st.session_state.detail_open = False
+    st.session_state.workspace = 'Overview'
+
+
+def valid_dates(dates, first, last):
+    return len(dates) == 2 and first <= dates[0] <= dates[1] <= last
 
 
 def settings():
@@ -28,7 +47,9 @@ def main():
     except Exception as e:
         st.error(f'Cannot read compatible settings: {e}'); return
     d=config['dashboard']; st.title(d['title'])
-    st.write('Understand observed reach, account concentration, and catalog exploration.')
+    st.caption('LISTENBRAINZ / CATALOG PLANNING')
+    st.write('Choose what to investigate before your next campaign: audience reach, heavy-listener concentration, or catalog exploration.')
+    st.info('These are observed ListenBrainz accounts, not the whole music market. Use this evidence alongside your label’s audience reports. It cannot establish bot activity, campaign impact, or who to contact.')
     try:
         source=resolve_source(Path(__file__).parent/config['data']['prepared_dir'])
         identity=(source.coverage_path.stat().st_mtime_ns,source.coverage_path.stat().st_size,source.artist_index_path.stat().st_mtime_ns)
@@ -66,7 +87,7 @@ def main():
         # Only bounded matches and existing selections go to the browser widget.
         options=list(dict.fromkeys([*state.artist_keys,*matches.artist_key.tolist()]))
         collisions=metadata.artists.artist_label.value_counts()
-        keys=st.multiselect('Artists',options=options,format_func=lambda k:artists[k]+(f' [{k}]' if collisions[artists[k]]>1 else ''),key='artist_keys')
+        keys=st.multiselect('Artists',options=options,format_func=lambda k:artists[k]+(f' [{k}]' if collisions[artists[k]]>1 else ''),key='artist_keys',max_selections=10)
         if match_count>50:
             st.caption('Showing the 50 most-played matches. Refine your search to find more artists. Selected artists stay available.')
         elif not match_count:
@@ -74,19 +95,92 @@ def main():
         dates=st.date_input('Playback dates (UTC)',min_value=first,max_value=last,key='dates')
         exclude=st.toggle("Exclude each artist's top 10 accounts",key='exclusion')
         st.caption('Rank accounts separately for each artist before exclusion. Original concentration and listener detail stay visible.')
+        workspace=st.radio('Workspace', WORKSPACES, key='workspace')
+        st.caption('Other workspaces use original exact-credit activity unless labelled otherwise. Exclusion adds remaining counts in Overview.')
     context=DisplayContext(dates[0] if dates else default_dates[0],dates[-1] if dates else default_dates[1],metadata.manifest,{k:artists[k] for k in keys},exclude)
     if state.detail_artist not in keys: state.detail_open=False; state.detail_artist=None
     if not keys:
-        st.info('Choose at least one artist to compare'); render_coverage(context); return
+        st.info('Choose at least one artist to compare')
+        st.markdown('### Start with a decision')
+        st.write('Search for a catalog artist in the sidebar, or try one of these real-data examples. Then open a workspace to inspect the evidence.')
+        examples=[('Compare concentration', ['Taylor Swift','BTS']), ('Inspect a small audience', ['Waxahatchee']), ('Explore single-song listening', ['Mitski'])]
+        for col,(label,example) in zip(st.columns(3),examples):
+            available=[k for k in example if k in artists]
+            if available:
+                col.button(label,on_click=choose_example,args=(available,default_dates),width='stretch')
+        render_coverage(context)
+        return
     if len(dates)!=2 or dates[0]>dates[1] or dates[0]<first or dates[1]>last:
         st.warning('Choose a complete, ordered playback-date range within observed bounds.'); render_coverage(context); return
+    second_dates=None
+    extra_credits=[]
+    group_artist=None
+    if workspace=='Compare periods':
+        second_dates=st.date_input('Period 2 playback dates (UTC)', value=default_dates, min_value=first, max_value=last, key='second_dates')
+        if not valid_dates(second_dates,first,last):
+            st.warning('Choose a complete, ordered second period within observed playback bounds.')
+            return
+    if workspace=='Credit groups':
+        st.subheader('Review an artist’s credit variants')
+        st.write('Keep the exact-credit result and optionally compare it with a reviewed group. Suggestions are text matches, not verified artist identities. Co-credits may include other artists.')
+        if state.get('group_artist') not in keys:
+            state.group_artist=keys[0]
+        group_artist=st.selectbox('Artist to group', keys, key='group_artist')
+        credit_search=st.text_input('Search credit variants (optional)', key='credit_search', placeholder='Leave blank for suggested variants')
+        candidates=credit_candidates(metadata.artists,group_artist,credit_search)
+        credit_key='credits_'+group_artist
+        previous=[k for k in state.get(credit_key,[]) if k in artists and k!=group_artist]
+        if state.get(credit_key,[])!=previous:
+            state[credit_key]=previous
+        credit_options=list(dict.fromkeys([*previous,*candidates.artist_key.head(50).tolist()]))
+        credit_options=[k for k in credit_options if k!=group_artist and k in artists]
+        extra_credits=st.multiselect('Include these reviewed credits', credit_options, key=credit_key, max_selections=20)
+        st.caption(f'Showing up to 50 matching credits. Always included: {group_artist}. Review names before adding them; exact track titles are combined within the reviewed group. No global identity mapping is changed.')
     try:
         with st.spinner('Loading selected activity and calculating audience measures…'):
-            rows=rows_cached(source,tuple(sorted(set(keys))),dates[0],dates[1])
+            loaded=rows_cached(source,tuple(sorted(set([*keys,*extra_credits]))),dates[0],dates[1])
+            rows=loaded[loaded.artist_key.isin(keys)]
             comparison=compare_artists(rows)
             remaining=remaining_activity(rows) if exclude else None
+        if workspace!='Overview':
+            render_coverage(context)
+        if workspace=='Remaining listeners':
+            remaining_panel(rows,context)
+            return
+        if workspace=='Daily activity':
+            daily_panel(rows,context)
+            return
+        if workspace=='Audience patterns':
+            patterns_panel(rows,context)
+            return
+        if workspace=='Exclusion sensitivity':
+            sensitivity_panel(rows,context)
+            return
+        if workspace=='Compare periods':
+            second_source=replace(source,request_row_limit=max(0,source.request_row_limit-len(rows)))
+            second=rows_cached(second_source,tuple(sorted(set(keys))),second_dates[0],second_dates[1])
+            periods_panel(rows,second,context,second_dates)
+            return
+        if workspace=='Credit groups':
+            exact=compare_artists(rows[rows.artist_key==group_artist])
+            grouped=compare_artists(combine_credits(loaded,group_artist,extra_credits))
+            import pandas as pd
+            records=[]
+            for label,result in [('Exact credit',exact),('Reviewed credit group',grouped)]:
+                records.append({'Scope':label, 'Artist':group_artist, 'Plays':int(result.total_plays.iloc[0]) if len(result) else 0,
+                                'Distinct accounts':int(result.distinct_accounts.iloc[0]) if len(result) else 0})
+            st.dataframe(pd.DataFrame(records),hide_index=True,width='stretch')
+            st.write('Included credits: '+', '.join([group_artist,*extra_credits]))
+            st.caption('Accounts are counted once across included credits. Reported plays are summed; repeated events are retained. Track titles that differ remain distinct; identical titles may still refer to different recordings.')
+            output=pd.DataFrame(records)
+            output['included_credits']=[group_artist,' | '.join([group_artist,*extra_credits])]
+            export_table(output,context,'reviewed_credit_group','Exact credit and user-reviewed group; scope column identifies each row')
+            return
         render_comparison(comparison,remaining,context)
+        export_table(comparison,context,'audience_comparison')
         st.divider()
+        if state.get('detail_selector') not in keys:
+            state.detail_selector=keys[0]
         detail=st.selectbox('Listener detail artist',options=keys,key='detail_selector',format_func=lambda k:artists[k])
         if st.button('Top 10 listeners',key='open_detail'):
             state.detail_artist=detail; state.detail_open=True
@@ -96,6 +190,8 @@ def main():
                 detail_rows=listener_detail(rows,state.detail_artist)
                 context.account_labels=load_account_labels(source,[int(x) for x in detail_rows.user_id.unique()])
                 render_listener_detail(detail_rows,context)
+                export_table(detail_rows,context,'original_top_accounts')
+                track_panel(rows,state.detail_artist,context)
     except Exception as e:
         st.error(f'Could not load or analyze selected activity: {e}')
 

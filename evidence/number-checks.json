@@ -1,0 +1,356 @@
+{
+  "prepared_version": "20261019-v1",
+  "first_day_utc": "2026-09-20",
+  "last_day_utc": "2026-10-19",
+  "scope": "Local app functions independently checked against SQL over committed Parquet; no live-app verification claimed",
+  "checks": [
+    {
+      "check": "Taylor Swift original plays/accounts",
+      "app": [
+        3397,
+        570
+      ],
+      "independent_sql": [
+        3397,
+        570
+      ],
+      "passed": true
+    },
+    {
+      "check": "BTS original plays/accounts",
+      "app": [
+        177913,
+        727
+      ],
+      "independent_sql": [
+        177913,
+        727
+      ],
+      "passed": true
+    },
+    {
+      "check": "Waxahatchee original plays/accounts",
+      "app": [
+        23,
+        14
+      ],
+      "independent_sql": [
+        23,
+        14
+      ],
+      "passed": true
+    },
+    {
+      "check": "Mitski original plays/accounts",
+      "app": [
+        517,
+        195
+      ],
+      "independent_sql": [
+        517,
+        195
+      ],
+      "passed": true
+    },
+    {
+      "check": "Taylor Swift concentration numerator/accounts",
+      "app": [
+        1557,
+        10
+      ],
+      "independent_sql": [
+        1557,
+        10
+      ],
+      "passed": true
+    },
+    {
+      "check": "Taylor Swift retained plays/accounts",
+      "app": [
+        1840,
+        560
+      ],
+      "independent_sql": [
+        1840,
+        560
+      ],
+      "passed": true
+    },
+    {
+      "check": "Mitski single-song / one-play / repeat accounts",
+      "app": [
+        140,
+        119,
+        21
+      ],
+      "independent_sql": [
+        140,
+        119,
+        21
+      ],
+      "passed": true
+    },
+    {
+      "check": "Mitski complete repeated cohort IDs and plays",
+      "app": [
+        [
+          15816,
+          43
+        ],
+        [
+          43487,
+          7
+        ],
+        [
+          144960,
+          5
+        ],
+        [
+          35041,
+          3
+        ],
+        [
+          184894,
+          3
+        ],
+        [
+          188616,
+          3
+        ],
+        [
+          189294,
+          3
+        ],
+        [
+          26796,
+          2
+        ],
+        [
+          28028,
+          2
+        ],
+        [
+          37536,
+          2
+        ],
+        [
+          60883,
+          2
+        ],
+        [
+          65434,
+          2
+        ],
+        [
+          98259,
+          2
+        ],
+        [
+          114463,
+          2
+        ],
+        [
+          137754,
+          2
+        ],
+        [
+          147511,
+          2
+        ],
+        [
+          152981,
+          2
+        ],
+        [
+          169769,
+          2
+        ],
+        [
+          186022,
+          2
+        ],
+        [
+          198404,
+          2
+        ],
+        [
+          204493,
+          2
+        ]
+      ],
+      "independent_sql": [
+        [
+          15816,
+          43
+        ],
+        [
+          43487,
+          7
+        ],
+        [
+          144960,
+          5
+        ],
+        [
+          35041,
+          3
+        ],
+        [
+          184894,
+          3
+        ],
+        [
+          188616,
+          3
+        ],
+        [
+          189294,
+          3
+        ],
+        [
+          26796,
+          2
+        ],
+        [
+          28028,
+          2
+        ],
+        [
+          37536,
+          2
+        ],
+        [
+          60883,
+          2
+        ],
+        [
+          65434,
+          2
+        ],
+        [
+          98259,
+          2
+        ],
+        [
+          114463,
+          2
+        ],
+        [
+          137754,
+          2
+        ],
+        [
+          147511,
+          2
+        ],
+        [
+          152981,
+          2
+        ],
+        [
+          169769,
+          2
+        ],
+        [
+          186022,
+          2
+        ],
+        [
+          198404,
+          2
+        ],
+        [
+          204493,
+          2
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "BTS daily total",
+      "app": 177913,
+      "independent_sql": 177913,
+      "passed": true
+    },
+    {
+      "check": "BTS October 18\u201319 daily total",
+      "app": 172979,
+      "independent_sql": 172979,
+      "passed": true
+    },
+    {
+      "check": "BTS account 139798 tracks/plays/top-track plays",
+      "app": [
+        37,
+        6056,
+        736
+      ],
+      "independent_sql": [
+        37,
+        6056,
+        736
+      ],
+      "passed": true
+    },
+    {
+      "check": "Waxahatchee remaining accounts at 1/3/5/10",
+      "app": [
+        13,
+        11,
+        9,
+        4
+      ],
+      "independent_sql": [
+        13,
+        11,
+        9,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "check": "Waxahatchee remaining plays at 1/3/5/10",
+      "app": [
+        17,
+        13,
+        9,
+        4
+      ],
+      "independent_sql": [
+        17,
+        13,
+        9,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "check": "Waxahatchee period plays/accounts",
+      "app": [
+        0,
+        23,
+        0,
+        14
+      ],
+      "independent_sql": [
+        0,
+        23,
+        0,
+        14
+      ],
+      "passed": true
+    },
+    {
+      "check": "Reviewed Arcade Fire four-credit union",
+      "app": [
+        243,
+        110
+      ],
+      "independent_sql": [
+        243,
+        110
+      ],
+      "passed": true
+    }
+  ]
+}

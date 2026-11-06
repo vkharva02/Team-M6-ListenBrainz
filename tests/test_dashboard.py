@@ -80,3 +80,46 @@ def test_artist_search_is_bounded(source):
         app.text_input(key='artist_search').set_value('[no match]').run()
         assert app.multiselect[0].options==['A']
         assert not app.exception and not app.error
+
+
+def test_exploration_workspaces_and_empty_states(source):
+    with patch('src.load_data.resolve_source', return_value=source):
+        app = AppTest.from_file('../dashboard.py', default_timeout=20).run()
+        app.multiselect[0].set_value(['A', 'B']).run()
+        for name in ['Remaining listeners', 'Daily activity', 'Audience patterns', 'Exclusion sensitivity', 'Compare periods']:
+            app.radio(key='workspace').set_value(name).run()
+            assert not app.exception and not app.error, name
+            assert len(app.dataframe) >= (0 if name == 'Remaining listeners' else 1)
+        app.date_input(key='second_dates').set_value((date(2026,9,3),)).run()
+        assert not app.exception and app.warning
+        app.radio(key='workspace').set_value('Credit groups').run()
+        app.text_input(key='credit_search').set_value('B').run()
+        app.multiselect(key='credits_A').set_value(['B']).run()
+        assert not app.exception and not app.error
+        assert app.dataframe[0].value['Plays'].tolist() == [2, 3]
+        assert app.dataframe[0].value['Distinct accounts'].tolist() == [2, 2]
+        app.radio(key='workspace').set_value('Overview').run()
+        app.button(key='open_detail').click().run()
+        app.checkbox(key='show_tracks').set_value(True).run()
+        assert not app.exception and not app.error
+        assert len(app.dataframe) == 3
+
+
+def test_exploration_reconciles_focus_when_selected_artist_changes(source):
+    with patch('src.load_data.resolve_source', return_value=source):
+        app = AppTest.from_file('../dashboard.py', default_timeout=20).run()
+        app.multiselect(key='artist_keys').set_value(['A']).run()
+        for workspace, focus in [('Credit groups', 'group_artist'), ('Daily activity', 'daily_artist'), ('Remaining listeners', 'remaining_artist'), ('Audience patterns', 'cohort_artist'), ('Exclusion sensitivity', 'sensitivity_artist')]:
+            app.multiselect(key='artist_keys').set_value(['A']).run()
+            app.radio(key='workspace').set_value(workspace).run()
+            assert app.selectbox(key=focus).value == 'A'
+            app.multiselect(key='artist_keys').set_value(['B']).run()
+            assert not app.exception and not app.error
+            assert app.selectbox(key=focus).value == 'B'
+        app.radio(key='workspace').set_value('Overview').run()
+        app.multiselect(key='artist_keys').set_value(['A']).run()
+        app.button(key='open_detail').click().run()
+        app.checkbox(key='show_tracks').set_value(True).run()
+        app.date_input(key='dates').set_value((date(2026,9,4),date(2026,9,4))).run()
+        assert not app.exception and not app.error
+        assert app.selectbox(key='track_account').value == 2

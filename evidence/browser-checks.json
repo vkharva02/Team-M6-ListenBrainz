@@ -1,0 +1,24 @@
+{
+  "checked_on": "2026-11-06",
+  "scope": "Local temporary headless Chrome; not public deployment evidence",
+  "workspaces_rendered": [
+    "Overview",
+    "Audience patterns",
+    "Daily activity",
+    "Exclusion sensitivity",
+    "Remaining listeners",
+    "Compare periods",
+    "Credit groups"
+  ],
+  "original_detail_and_track_selector": true,
+  "downloaded_mitski_repeat_cohort_rows": 21,
+  "download_provenance_checked": true,
+  "runtime_errors": [],
+  "narrow_landing_viewport_width": 390,
+  "narrow_landing_horizontal_overflow": false,
+  "real_data_ui_checks": [
+    "Taylor Swift: 560 remaining accounts / 1,840 plays; page 12 has 10 rows",
+    "Arcade Fire: exact 237 plays / 106 accounts; reviewed four-credit union 243 / 110",
+    "BTS account 139798: 37 tracks / 6,056 plays / top track 736, October 18\u201319"
+  ]
+}

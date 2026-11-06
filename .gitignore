@@ -4,3 +4,9 @@ __pycache__/
 dataset_listenbrainz/
 data/raw/
 prepared/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+team-repo.zip
+.DS_Store
