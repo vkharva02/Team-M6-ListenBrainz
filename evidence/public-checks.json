@@ -1,0 +1,18 @@
+{
+  "app_url": "https://team-m6-listenbrainz.streamlit.app/",
+  "checked_on": "2026-11-07",
+  "signed_out_browser": true,
+  "prepared_version": "20261019-v1",
+  "mitski_original_plays": 517,
+  "mitski_original_accounts": 195,
+  "mitski_single_song_accounts": 140,
+  "mitski_one_play_accounts": 119,
+  "mitski_repeat_accounts": 21,
+  "cohort_csv_rows": 21,
+  "csv_provenance_checked": true,
+  "csv_check_method": "Public CSV resource retrieved without credentials from the real download-button link; headless native file-save not confirmed",
+  "all_seven_workspaces_rendered": true,
+  "original_detail_and_tracks_rendered": true,
+  "runtime_errors": [],
+  "performance_note": "Initial hosted interactions were slow during this check; no load or concurrency guarantee."
+}

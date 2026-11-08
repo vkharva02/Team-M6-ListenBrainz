@@ -1,6 +1,6 @@
 # ListenBrainz audience analysis: validation working draft
 
-**Not ready to submit:** public URL, live screenshots, member cases, team review
+**Not ready to submit:** member cases, their live screenshots, team review
 and final PDF export remain pending. Local checks below are labelled as local.
 
 This app supports an independent label's catalog analyst preparing a campaign
@@ -8,7 +8,7 @@ discussion: investigate broad observed reach, dependence on heavy accounts, or
 repeated single-track listening? Wrong readings could misdirect limited campaign
 resources. Data covers one incremental ListenBrainz submission dump, not the whole
 market: 3,982,075 accepted listens and 24,168 accounts, stored as weighted rows.
-The public link will be recorded in the README after deployment.
+Public app: [team-m6-listenbrainz.streamlit.app](https://team-m6-listenbrainz.streamlit.app/).
 
 ## 1. Design
 
@@ -138,5 +138,22 @@ contained all 21 expected rows with the selected dates and version. See
 inspected at 390 pixels wide with no page-level horizontal overflow. Additional
 real-data Streamlit walkthroughs confirmed Taylor Swift's final retained-account
 page, Arcade Fire's 106-versus-110 account comparison, and BTS's 37-track drill-down.
-These are local checks; public deployment, incognito access and concurrent hosted
-users remain unverified.
+These local checks are separate from the public verification below. Concurrent
+hosted-user capacity remains unverified.
+
+Public verification on November 7, 2026 used a fresh Chrome profile without signing
+in. The app loaded version `20261019-v1` and rendered all seven workspaces, original
+listener detail and the account track drill-down. Its public Mitski comparison CSV
+confirmed 517 plays and 195 accounts for September 20-October 19 inclusive. The
+single-song summary confirmed 140 accounts = 119 one-play + 21 repeat accounts;
+the complete repeated-account CSV resource contained 21 rows, including account
+15816 with 43 plays. Dates and version were checked in every cohort row. See
+[public-checks.json](evidence/public-checks.json).
+
+The CSV resources exposed by the live buttons were retrieved without credentials;
+native file saving through the temporary headless browser was not confirmed.
+Initial hosted interactions were slow during this check; this is not a load or
+concurrency guarantee. A genuine public-app screenshot is available below. It is
+calculation evidence, not a substitute for a member's researched case or verdict.
+
+![Public Mitski single-song summary with selected artist and inclusive playback dates visible](screenshots/public-mitski-patterns.png)
