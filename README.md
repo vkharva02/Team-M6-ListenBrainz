@@ -19,6 +19,17 @@ login, secrets or external database are required.
 **Demo video:** PENDING - add the unlisted, approximately five-minute video URL.
 See the [recording outline](demo-script.md).
 
+**Validation draft:** [Read the working PDF](validation.pdf) or edit
+[validation.md](validation.md). Maya's draft is included; other members must claim
+and contribute their cases in [cases/CLAIMS.md](cases/CLAIMS.md). This draft is
+not ready to submit. Maya's proposed improvement is logged as open CR-11.
+
+To rebuild the draft PDF without adding authoring dependencies to the live app:
+
+```sh
+uv run --with reportlab --with pypdf --with markdown-it-py python scripts/build_validation.py
+```
+
 **Review status:** MVP features are implemented, locally checked and publicly
 verified in a signed-out browser session. Member-authored sourced cases, their
 live-app screenshots, final root `validation.pdf`, demo video and repository ZIP

@@ -10,3 +10,4 @@ prepared/
 .streamlit/secrets.toml
 team-repo.zip
 .DS_Store
+tmp/
