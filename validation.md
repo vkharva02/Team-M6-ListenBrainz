@@ -66,7 +66,7 @@ Insert each approved case here before Section 3, with its author and claimed dec
 
 The next four pages reproduce the portrait case. Its substantive reasoning and verdict are retained. The case now references open change request CR-11, and the proposed coverage statement says completeness is unknown. Those editorial corrections do not implement the app improvement. The author still needs to approve the final case.
 
-<!-- INCLUDE_PDF: cases/maya-case-draft.pdf -->
+<!-- INCLUDE_PDF: cases/vishnu-maya-case.pdf -->
 
 ## 3. Numbers
 

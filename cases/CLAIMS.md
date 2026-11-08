@@ -6,7 +6,7 @@ name, case filename and status below; do not claim someone else's case.
 
 | Member | Person and decision | File | Status |
 |---|---|---|---|
-| Vishnu Kharva | Maya Chen, campus radio host deciding which artists to research for next week's featured-artist segment | `maya-case-draft.pdf` | Claimed; draft included in validation; CR-11 logged. Final author review pending. |
+| Vishnu Kharva | Maya Chen, campus radio host deciding which artists to research for next week's featured-artist segment | [vishnu-maya-case.pdf](vishnu-maya-case.pdf) | Claimed; individual PDF available and included in the working validation; CR-11 logged. Review before individual upload. |
 | Other team members | Not yet claimed | Pending | Agree distinct cases before writing. |
 
 As of November 7, the other team cases remain unclaimed.
