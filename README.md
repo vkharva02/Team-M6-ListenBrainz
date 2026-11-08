@@ -1,5 +1,9 @@
 # ListenBrainz audience analysis
 
+**Public app (no sign-in): https://team-m6-listenbrainz.streamlit.app/**
+
+The GitHub repository remains private. See the [public browser verification](evidence/public-verification.md) for hosted results and genuine screenshots.
+
 Help an independent label's catalog analyst decide which audience patterns to
 investigate before planning a campaign. Compare observed reach with heavy-account
 concentration, then inspect whether accounts replay one track or explore a catalog.
@@ -8,17 +12,17 @@ reach, bot activity, campaign impact, or contactable audiences.
 
 **Start here:** [Team review guide](TEAM_REVIEW.md) · [Project file map](docs/README.md) · [Submission checklist](SUBMISSION_CHECKLIST.md)
 
-**Live app:** Not deployed yet. A repository admin can [open Streamlit Community Cloud](https://share.streamlit.io/)
-and deploy this repository's `main` branch with entry point `dashboard.py`.
-Put the resulting public URL on this line so everyone can find it immediately.
-Until then, teammates can run the app locally using the instructions below.
+**Live app:** [Open the public Streamlit dashboard](https://team-m6-listenbrainz.streamlit.app/).
+It uses `main`, `dashboard.py`, Python 3.14 and committed prepared data; no app
+login, secrets or external database are required.
 
 **Demo video:** PENDING - add the unlisted, approximately five-minute video URL.
 See the [recording outline](demo-script.md).
 
-**Review status:** MVP features are implemented and locally verified; public hosting,
-live-app case screenshots, member-authored cases, final `validation.pdf` and demo
-video remain to be completed. [Validation draft](validation.md).
+**Review status:** MVP features are implemented, locally checked and publicly
+verified in a signed-out browser session. Member-authored sourced cases, their
+live-app screenshots, final root `validation.pdf`, demo video and repository ZIP
+remain to be completed. [Validation draft](validation.md).
 
 ## Run on a laptop
 
@@ -103,7 +107,8 @@ capacity needs deployment testing.
 ## Deploy and submit
 
 Follow `SUBMISSION_CHECKLIST.md` for deployment, cases, PDF/video and ZIP requirements.
-The public app must work without login through December 16, 2026. Both `README.md`
+The public app must work without login through December 16, 2026; the team should
+recheck the URL and wake the app if Streamlit has hibernated. Both `README.md`
 and final `validation.pdf` must be in the repository root. `validation.md` remains
 a draft until live screenshots and team-owned cases are complete.
 

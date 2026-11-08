@@ -1,8 +1,10 @@
 # Start here: review and edit the MVP
 
+**Public app:** https://team-m6-listenbrainz.streamlit.app/ (no sign-in required).
+See [public verification and screenshots](evidence/public-verification.md).
+
 The working app is in this repository. You do not need the professor-build folder
-or a separate dataset download. The README's **Live app** line is the single place
-to find the public URL once deployment is complete.
+or a separate dataset download. The README also links to the public app at the top.
 
 ## Open the app
 
@@ -33,7 +35,7 @@ your session. Stop the app with Ctrl+C. These commands work in PowerShell and ba
 
 Use September 20-October 19, 2026 inclusive unless stated otherwise.
 
-| Review question | Where to look | Expected local result |
+| Review question | Where to look | Expected result from local checks |
 |---|---|---|
 | Can we explain concentration? | Taylor Swift -> Overview -> expand calculation | 3,397 plays; 570 accounts; top ten contribute 1,557 plays (45.8%). |
 | Can we inspect the retained audience? | Taylor Swift -> Remaining listeners | 1,840 plays / 560 accounts; page 12 has 10 rows; CSV contains all 560 accounts. |
@@ -78,6 +80,8 @@ uv run python -m scripts.validate_mvp
 
 Local MVP verification: 37 tests and 15 independent numerical checks passed.
 Browser evidence in `evidence/browser-checks.json` describes local checks only.
+Hosted checks and genuine public-session screenshots are recorded separately in
+`evidence/public-verification.md`.
 Commit the files you changed and push your branch for review. Never commit `.venv`,
 raw downloads, caches, credentials or `.streamlit/secrets.toml`.
 
@@ -85,17 +89,13 @@ Report a problem in [change-requests.md](change-requests.md): include artist,
 dates, workspace, what you selected, expected/actual behavior and evidence. Keep
 existing requests and record follow-up fixes rather than deleting their history.
 
-## Put the app online for everyone
+## Keep the public app available
 
-A repository administrator opens [Streamlit Community Cloud](https://share.streamlit.io/),
-connects `Zimeng-Yang/Team-M6-ListenBrainz`, selects branch `main` and main file
-`dashboard.py`, and matches the verified Python minor version (currently 3.14).
-See [official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app).
-
-Make the app public, verify it without login in an incognito window, and compare
-the table above with the hosted results. Then paste the actual public URL into the
-top of `README.md`. The local URL is not a substitute. Keep the hosted app available
-through December 16, 2026.
+The app is deployed from `Zimeng-Yang/Team-M6-ListenBrainz`, branch `main`, entry
+point `dashboard.py`, with Python 3.14. Its viewing setting is public and searchable.
+The repository stays private. [Official Streamlit guidance](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app)
+explains app management. Recheck the public URL without signing in through
+December 16, 2026; Streamlit may hibernate an idle app, which a viewer can wake.
 
 The [submission checklist](SUBMISSION_CHECKLIST.md) covers remaining cases, live
 screenshots, final PDF, video and ZIP. Do not submit the current validation draft
