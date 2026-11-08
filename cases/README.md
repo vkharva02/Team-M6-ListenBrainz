@@ -3,6 +3,7 @@
 | Member | Individual case | Person and decision |
 |---|---|---|
 | Vishnu Kharva | [Download Vishnu's Maya case](vishnu-maya-case.pdf) | Maya Chen, campus radio host choosing artists to research for a featured-artist segment. |
+| Author not specified | [Download Nora's Waxahatchee study case](nora-waxahatchee-study-case-final.pdf) | Nora, a catalog analyst deciding whether an observed Waxahatchee difference warrants commissioning a deeper audience study. |
 
 Vishnu's four-page portrait PDF includes the logged CR-11 reference and the
 coverage-completeness wording correction. This is the individual Module 11 case,

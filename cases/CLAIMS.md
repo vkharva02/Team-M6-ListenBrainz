@@ -7,9 +7,10 @@ name, case filename and status below; do not claim someone else's case.
 | Member | Person and decision | File | Status |
 |---|---|---|---|
 | Vishnu Kharva | Maya Chen, campus radio host deciding which artists to research for next week's featured-artist segment | [vishnu-maya-case.pdf](vishnu-maya-case.pdf) | Claimed; individual PDF available and included in the working validation; CR-11 logged. Review before individual upload. |
+| Author to confirm | Nora, catalog analyst deciding whether an observed Waxahatchee difference warrants a deeper audience study | [nora-waxahatchee-study-case-final.pdf](nora-waxahatchee-study-case-final.pdf) | Supplied final-named PDF received; owner to confirm. Not yet incorporated into the combined validation. |
 | Other team members | Not yet claimed | Pending | Agree distinct cases before writing. |
 
-As of November 7, the other team cases remain unclaimed.
+As of November 7, the Maya and Nora cases are recorded above; other members should confirm their distinct case claims.
 This table does not assign personas to them. The remaining cases should include
 the app's main catalog-planning users and complement Maya's difficult edge case.
 
