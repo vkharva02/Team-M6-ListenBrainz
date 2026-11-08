@@ -16,7 +16,10 @@ reach, bot activity, campaign impact, or contactable audiences.
 It uses `main`, `dashboard.py`, Python 3.14 and committed prepared data; no app
 login, secrets or external database are required.
 
-**Demo video:** PENDING - add the unlisted, approximately five-minute video URL.
+**Demo video:** [Watch the five-minute narrated demo on YouTube](https://youtu.be/GcXLDQwKaX4).
+The demo uses AI narration over recordings of the public app and follows a catalog
+analyst's research decision. Unlisted, five-minute playback was verified without
+signing in on November 8, 2026; see [verification](evidence/video-verification.md).
 See the [recording outline](demo-script.md).
 
 **Validation draft:** [Read the working PDF](validation.pdf) or edit
@@ -32,8 +35,8 @@ uv run --with reportlab --with pypdf --with markdown-it-py python scripts/build_
 
 **Review status:** MVP features are implemented, locally checked and publicly
 verified in a signed-out browser session. Member-authored sourced cases, their
-live-app screenshots, final root `validation.pdf`, demo video and repository ZIP
-remain to be completed. [Validation draft](validation.md).
+live-app screenshots, final root `validation.pdf` and repository ZIP
+remain to be completed. The narrated demo is linked above. [Validation draft](validation.md).
 
 Additional signed-out checks on November 7 confirmed all seven workspaces,
 listener/track detail and Mitski's independently checked counts. See
