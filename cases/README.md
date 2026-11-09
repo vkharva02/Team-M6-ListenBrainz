@@ -5,6 +5,7 @@
 | Vishnu Kharva | [Download Vishnu's Maya case](vishnu-maya-case.pdf) | Maya Chen, campus radio host choosing artists to research for a featured-artist segment. |
 | Author not specified | [Download Nora's Waxahatchee study case](nora-waxahatchee-study-case-final.pdf) | Nora, a catalog analyst deciding whether an observed Waxahatchee difference warrants commissioning a deeper audience study. |
 | Amyle Duong | [Download Lena's Mitski study case](lena-mitski-study-case-final.pdf) | Lena Ortiz, a music-marketing analyst deciding whether Mitski's observed single-song listening warrants catalog-discovery campaign research. |
+| Derek Wu | [Download Derek's Theo Arcade Fire case](derek-theo-arcade-fire-case.pdf) | Theo Marsh, a catalog analyst deciding whether to combine Arcade Fire's reviewed credit variants before ranking it for a catalog campaign. |
 
 Vishnu's four-page portrait PDF includes the logged CR-11 reference and the
 coverage-completeness wording correction. This is the individual Module 11 case,
