@@ -35,7 +35,7 @@ A filled request (from the class lottery app):
   so each chance is 1. `odds` gave 0.4 and 1.6.
 - **Change:** select each person at most once (without replacement), so no chance passes 1.
 - **Priority:** high
-- **Status:** open
+- **Status:** built in `28ebb98` (Build ListenBrainz MVP and add team review guide, 2026-11-06); ready for team review. Implementation: Remaining listeners workspace, original-ten removal, 50-account pages and complete export. Taylor Swift reconciliation passes independent SQL checks. Public deployment verification remains pending.
 ```
 
 ## Requests
@@ -49,7 +49,7 @@ A filled request (from the class lottery app):
 - **Evidence:** In prepared version `20261019-v1`, select Taylor Swift and BTS, playback dates `2026-09-20` through `2026-10-19` inclusive, and enable top-account exclusion. The original dashboard/controller and views, executed in a headless harness, show Taylor Swift with 1,840 remaining plays and 560 remaining accounts. Opening Taylor Swift's Top 10 listeners still shows only the original ten accounts, including account 27558 with 458 plays; there is no way to inspect the retained 560 accounts. Original detail is intentionally preserved, but it does not answer whether the remaining audience explores the catalog or replays one track. Normal Streamlit launch was blocked by dependency downloads; browser interaction and the live loader were not tested.
 - **Change:** Add a separate remaining-listener detail mode with ranked retained accounts, plays, distinct tracks, most-played track, and track share, with pagination or a bounded export if needed. Keep the original detail available and keep the original excluded ten fixed; opening this view must not change the excluded set or the original concentration percentage. Acceptance: Taylor Swift's remaining view excludes all ten original top IDs and reconciles to 1,840 plays and 560 accounts.
 - **Priority:** medium
-- **Status:** built in `28ebb98` (Build ListenBrainz MVP and add team review guide, 2026-11-06); ready for team review. Implementation: Remaining listeners workspace, original-ten removal, 50-account pages and complete export. Taylor Swift reconciliation passes independent SQL checks. Public deployment verification remains pending.
+- **Status:** open
 
 ### CR-02: Expose the supporting counts behind concentration
 
@@ -141,16 +141,6 @@ A filled request (from the class lottery app):
 - **Acceptance:** Define the ratio as original total plays / original distinct accounts. The selection above shows Taylor Swift 5.96 and BTS 244.72; it remains explicitly original when exclusion is enabled. Zero accounts gives N/A. Keep the coverage statement visible without an expander. The addition helps catalog planners and other comparison users without changing their existing answers; it does not claim to estimate campus demand.
 - **Priority:** medium
 - **Status:** open - logged from Vishnu's case; not implemented. Maya's verdict and the limits on using the app for campus decisions remain unchanged.
-
-### CR-13: Show what each credit would add before it joins a reviewed group
-
-- **From:** Derek Wu, 2026-11-08 (Theo Marsh case)
-- **Part:** Credit groups workspace: suggested and searched credit variants
-- **Evidence:** Data version `20261019-v1`, Credit groups, artist Arcade Fire. Over all observed playback dates (2005-02-13 to 2026-10-19), adding "The Arcade Fire" raises plays from 1,657 to 2,009 (+21%) but adds only 3 new accounts; 326 of its 352 plays come from one account (217698), played 2007-2012. The workspace shows only the group total, so this is invisible before or after adding it. Searching `regine` offers "Regine Velasquez", a different artist, which would add 43 plays from 2 accounts to the 30-day group (243 to 286, +18%). With a blank search for Spoon, 11 of the 12 suggested credits name a different act (nine Jam & Spoon credits, T-Spoon, "Space Cat, NO SPOON"). Reproduce: `uv run python cases/check_theo_credits.py`, sections B, C, E and F.
-- **Change:** In Credit groups, show a table of every suggested or searched credit, before it is added, with: plays and accounts in the selected dates, accounts not already in the exact credit, share of its plays from its top account, and first and last playback day. Keep the exact-credit and reviewed-group results and the text-match warning unchanged.
-- **Acceptance:** For Arcade Fire, all observed dates, "The Arcade Fire" shows 352 plays, 4 accounts, 3 new accounts, 92.6% from its top account, 2007-01-09 to 2026-10-18; for Sep 20-Oct 19 it shows 1 play, 1 account, 1 new account. Values match independent SQL. Existing exact and group totals for every artist are unchanged; the table only adds information before a choice, so it does not change any teammate's case numbers.
-- **Priority:** medium
-- **Status:** open
 
 ### CR-12: Show repeated single-song share separately from single-song share
 
