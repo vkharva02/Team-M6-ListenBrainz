@@ -1,8 +1,10 @@
 # ListenBrainz audience analysis: MVP validation
 
-**WORKING DRAFT - November 7, 2026.** The app and numerical evidence are available. Maya's case is included as a draft; the other members have not claimed or supplied cases. Team approval of the interpretations and completed case coverage are still required. This PDF is not ready for submission.
+**Team M6 - November 8, 2026.** This validation combines the five submitted member cases with the design rationale, independent calculations and test evidence. Personas are illustrative; no interviews, private audience-report access or real campaign outcomes are claimed.
 
 **Public app:** [team-m6-listenbrainz.streamlit.app](https://team-m6-listenbrainz.streamlit.app/)
+
+**Demo:** [ListenBrainz MVP - Team M6, five minutes](https://youtu.be/GcXLDQwKaX4). The unlisted video uses AI narration over the public app. Signed-out access and initial playback were verified on November 8; see [video verification](evidence/video-verification.md).
 
 An independent label's catalog analyst needs to decide which audience patterns deserve investigation before planning a campaign. A large play count could reflect many accounts, a few very active accounts, or repeated listening to one track. Confusing these patterns could misdirect limited research and campaign resources. This app brings plays, account breadth, concentration and track exploration into one inspectable workflow. It supports investigation alongside the label's own reports; it does not predict the best campaign.
 
@@ -14,11 +16,19 @@ The source's submission window is October 18-19, 2026 UTC. Observed playback dat
 
 ### Users, decisions and supporting research
 
-The primary intended user is a catalog analyst preparing a campaign discussion. The team's vision proposes three related questions: is observed activity spread across accounts, does it depend on a few heavy accounts, and do those accounts explore tracks or repeat one? This meeting scenario is a design hypothesis, not a claim that Merge Records employees were interviewed. Member cases must establish their specific situations and alternatives with sources.
+The primary intended user is a catalog analyst preparing a campaign discussion. The team's vision proposes three related questions: is observed activity spread across accounts, does it depend on a few heavy accounts, and do those accounts explore tracks or repeat one? This meeting scenario is a design hypothesis, not a claim that Merge Records employees were interviewed. The five cases in Section 2 ground their specific situations and alternatives in public sources.
 
 Spotify's [Audience segments documentation](https://support.spotify.com/us/artists/article/audience-segments-on-spotify/) distinguishes engagement levels and lets users compare audience and stream shares. That supports examining breadth and intensity together. It does not establish that our account counts equal Spotify's audience or that one observed track proves a preference. The app has no active-versus-programmed listening information and does not recreate those segments.
 
 ListenBrainz's [Data Dumps documentation](https://listenbrainz.readthedocs.io/en/latest/users/listenbrainz-dumps.html) describes individual listen records and explains that increments follow submission time. This supports separating submission coverage from playback dates. One increment cannot be treated as a complete historical snapshot. These sources support the design; they do not replace the two context-specific sources required for each member's case.
+
+A [Sony Music Data & Insights Analyst posting](https://careers.sonymusic.com/jobs/8918545002/) describes combining streaming, sales and audience evidence for campaign and spending discussions, including reconciling conflicting data. This supports designing an inspectable research tool for an analyst, but a major-label job description does not establish the exact workflow of an independent label. [Merlin's Insights Reports](https://merlinnetwork.org/insights-reports/) provides a closer independent-sector alternative: members receive reports tied to the deals they participate in. We therefore put our observed patterns alongside, rather than in place of, the label's available platform reports. These are research-based design inferences, not evidence of adoption. Both sources were checked November 8.
+
+The member cases also show why identity and reporting scope require review. [MusicBrainz's artist-credit guideline](https://musicbrainz.org/doc/Style/Artist_Credits) follows release/track credits, including joining phrases; strings cannot be automatically equated to one campaign catalog. [Universal Music Canada's soundtrack credits](https://www.universalmusic.ca/2018/10/15/a-star-is-born-soundtrack-debuts-at-1-on-billboard-200/) distinguish Gaga/Cooper duets from solo performances on the same album. This supports keeping an exact-credit baseline, reviewing each group and checking recording ownership outside the app.
+
+### Live evidence and design limits
+
+The public deployment was checked without viewer sign-in on November 7. The team's [public verification record](evidence/public-verification.md) documents selections and nine screenshots; a separate [public check record](evidence/public-checks.json) verifies Mitski's counts and CSV resource. Those checks establish functionality for the exercised selections, not user adoption or future uptime. Initial hosted interactions were slow in one session. The cases provide a reasoned design evaluation; they do not demonstrate adoption, improved campaign outcomes or acceptable response times under concurrent use.
 
 ### Why these features were built
 
@@ -41,32 +51,39 @@ We deliberately omit campaign-return forecasts, automatic budget or airtime allo
 
 The original all-name picker could fail in a browser. The shared search fix sends at most 50 ranked matches plus current selections. App requests are capped at 500,000 prepared rows before loading; two-period analysis bounds their combined rows. Caches have entry and time limits. These choices support the intended narrow artist/date workflow, not an unrestricted all-catalog analysis or a guarantee about concurrent hosted users.
 
-### Live evidence and remaining design review
-
-The public deployment was checked without viewer sign-in on November 7. The team's [public verification record](evidence/public-verification.md) documents selections and nine screenshots; a separate [public check record](evidence/public-checks.json) verifies Mitski's counts and CSV resource. Those checks establish functionality for the exercised selections, not user adoption or future uptime. Initial hosted interactions were slow in one session. The team still needs to review user needs, the feature defenses and practical responsiveness before signing off.
-
 ## 2. Cases
 
-### Case coverage and current status
+### Coverage of users and decisions
 
-As of November 7, Maya is the only available member case; the remaining cases are unclaimed. The [case-claim register](cases/CLAIMS.md) reserves Maya Chen's person and decision for Vishnu and provides a place for teammates to coordinate their choices.
+All five member case PDFs supplied in `cases/` are included below. Four concern catalog research or reporting; Maya is a difficult edge case where a campus editorial decision exceeds the data's population and scope. The two credit-group cases test different decisions: Elena defines collaboration reporting scope; Theo assesses whether variants should affect artist ranking and whether an old history or a false match could distort it. They use the same feature but different evidence and failure modes.
 
-| Case | Status | Required before submission |
+| Member and case | Decision tested | Author's conclusion and limits |
 |---|---|---|
-| Vishnu: Maya Chen, campus radio host choosing artists to research for a featured-artist segment | Included below as an existing author draft; a difficult case at the edge of catalog planning. CR-11 is now logged. | Final author review and confirmation that the claim does not duplicate an earlier team agreement. |
-| Other team members | Unclaimed; no case files found in the shared repository at preparation time. | Claim distinct people/decisions, supply sourced cases with live screenshots, and approve the final versions. |
+| Vishnu Kharva - Maya Chen | Which artists merit research for a campus-radio feature? | Useful preliminary comparison; breaks the claim that counts can select a feature or estimate campus demand. Log CR-11 to distinguish breadth and intensity. |
+| Zimeng Yang - Nora | Does an apparent Waxahatchee difference warrant a paid study? | The side-by-side view supports screening; check other reports before commissioning. Zero-to-23 observed plays is not audience growth. |
+| Amyle Duong - Lena Ortiz | Does Mitski's single-song activity warrant catalog-discovery research? | Form a research question, then seek authorized reports. Request the repeated-single-song share separately from the broader single-song share (CR-12). |
+| Tara Afshari - Elena | Should a Lady Gaga report include selected collaboration credits? | Report exact and reviewed scope side by side; the 37 extra accounts are a scope difference, not newly acquired fans. Log clearer group labels as CR-14. |
+| Derek Wu - Theo Marsh | Should Arcade Fire's variants be combined before ranking it? | Use the exact 30-day baseline with a variant check and compare nearby artists before shortlisting; breaks unrestricted merging. Request per-credit contributions, dates and concentration before adding credits (CR-13). |
 
-The complete set must cover the app's main catalog-planning users as well as difficult cases. Maya alone does not establish that coverage. Each member's case needs at least two freely accessible sources about the context, alternatives, exact live selections, screenshots, interpretation and a justified verdict. Each person also submits their own individual PDF separately.
+### How to read the included cases
 
-### Other member cases - pending
+Each case retains its author's context, screenshots, interpretation and verdict. The authors describe public-app captures; the repository's separate browser records and independent calculations support the relevant results. Sources are linked within the cases. The case sequence is Maya, Nora, Lena, Elena, then Theo; PDF bookmarks jump to each one. These are evidence-based scenarios, not interviews or claims that the personas actually ran campaigns.
 
-Insert each approved case here before Section 3, with its author and claimed decision. Review the set for overlap and for the primary catalog-planning users. Feature demonstrations in the public verification record are useful evidence, but they are not substitutes for researched personas and their verdicts.
+Compilation notes: Vishnu confirmed Zimeng's authorship on November 8. The combined copy reflows Lena's clipped arithmetic code and repairs Nora's local-file link; original individual PDFs remain unchanged. Written selections/results supplement small screenshot text.
 
-### 2.1 Maya Chen - Vishnu's draft
+Nora and Lena refer to scripts absent from the supplied repository. Their counts and arithmetic are reproducible in [validate_cases.py](scripts/validate_cases.py) and [case-checks.json](evidence/case-checks.json); this does not verify the authors' original command histories. Separate SQL checks verify the data counts.
 
-The next four pages reproduce the portrait case. Its substantive reasoning and verdict are retained. The case now references open change request CR-11, and the proposed coverage statement says completeness is unknown. Those editorial corrections do not implement the app improvement. The author still needs to approve the final case.
+Elena's proposed CR-11 duplicates Maya's number; it is logged as CR-14. Lena's missing CR-12 entry is now logged too. CR-11 through CR-14 remain open and unimplemented. Original case wording is retained for provenance.
 
 <!-- INCLUDE_PDF: cases/vishnu-maya-case.pdf -->
+
+<!-- INCLUDE_PDF: cases/nora-waxahatchee-study-case-final.pdf -->
+
+<!-- INCLUDE_PDF: cases/lena-mitski-study-case-final.pdf -->
+
+<!-- INCLUDE_PDF: cases/elena-lady-gaga-case.pdf -->
+
+<!-- INCLUDE_PDF: cases/derek-theo-case-final.pdf -->
 
 ## 3. Numbers
 
@@ -88,7 +105,7 @@ Filters use exact selected artist credits and inclusive UTC playback dates unles
 
 ### Independent local checks
 
-On November 7, `uv run python -m scripts.validate_mvp` passed 15 checks. The [script](scripts/validate_mvp.py) queries committed Parquet with DuckDB SQL separately from the app's pandas implementation; it stops on a mismatch. [number-checks.json](evidence/number-checks.json) records app and independent results. It is a cross-check over the prepared data, not proof that the source submissions are complete or truthful. No external published market total is used as a benchmark.
+On November 8, the locked repository environment reran `python -m scripts.validate_mvp` and passed 15 checks (normal laptop command: `uv run python -m scripts.validate_mvp`). The [script](scripts/validate_mvp.py) queries committed Parquet with DuckDB SQL separately from the app's pandas implementation; it stops on a mismatch. [number-checks.json](evidence/number-checks.json) records app and independent results. It is a cross-check over the prepared data, not proof that the source submissions are complete or truthful. No external published market total is used as a benchmark.
 
 | Selection in version 20261019-v1 | App result and independent result | Outcome |
 |---|---|---|
@@ -98,13 +115,25 @@ On November 7, `uv run python -m scripts.validate_mvp` passed 15 checks. The [sc
 | Waxahatchee, Sep 20-Oct 4 versus Oct 5-19 | 0 versus 23 plays; 0 versus 14 accounts. | Agree. Differences are +23 / +14; percent change is undefined. |
 | BTS, Sep 20-Oct 19 | Daily totals sum to 177,913; October 18-19 contributes 172,979. | Agree. Unknown completeness prevents a growth claim. |
 | BTS account 139798, October 18-19 | 37 tracks; 6,056 plays; top track 736 plays, or 12.2%. | Agree; full track distribution reconciles. |
+| Lady Gaga, Sep 20-Oct 19, six exact strings listed below | Exact: 1,105 plays / 441 accounts. Reviewed group: 1,172 / 478; added scope: 67 plays / 37 accounts. | Independent SQL agrees with the app group; the extra accounts are not a growth measure. |
+| Arcade Fire, all observed playback dates | Exact: 1,657 plays / 121 accounts; four-credit union: 2,014 / 127. | SQL agrees. The broader dates include imported history; this is not a current-audience estimate. |
 | Mitski, Sep 20-Oct 19 | 517 plays / 195 accounts; 140 single-song = 119 one-play + 21 repeat accounts. | Agree, including every repeated-account ID and count. |
 
+The supplementary command `uv run python -m scripts.validate_cases` passed 14 checks on November 8. [case-checks.json](evidence/case-checks.json) records the Lady Gaga SQL/app comparison, Nora's daily counts, Theo's historical-credit evidence and labelled arithmetic. Lady Gaga's six strings are `Lady Gaga`; `Lady Gaga, Bruno Mars`; `Lady Gaga / Bradley Cooper`; `Lady Gaga & Bruno Mars`; `Lady Gaga & Bradley Cooper`; and `Lady Gaga, Bradley Cooper`.
+
+Nora's only observed days are October 17 (1 play / 1 account) and October 18 (22 plays / 14 accounts); daily account counts overlap. For Theo, `The Arcade Fire` adds 352 all-date plays from 4 accounts, only 3 new to the exact-credit account set. Account 217698 supplies 326 plays (92.6%) from 2007-2012. Rerunning [Theo's script](cases/check_theo_credits.py) reproduced his SQL/app results. These observations support the authors' coverage and scope cautions, not audience-growth claims.
+
 The full-data gap test also confirms 2,967,629 grouped rows, 3,982,075 summed plays and 24,168 accounts against the manifest, and independently reconciles every artist's indexed play total. These checks found no discrepancies. They do not establish that all client-supplied artist names are correct or that the source represents the target population.
+
+### Limits on the numerical conclusions
+
+Accounts may not map one-to-one to people; missing activity and incomplete submission coverage remain unresolved. High concentration does not diagnose manipulation. Grouping needs human identity review and does not identify recordings reliably. Repeated single-song accounts are observed patterns, not contact lists or inferred preferences. Public screenshots show exercised settings, not all possible inputs. Keep the data version and scope with each result and repeat checks when those change.
 
 ### Public app agreement
 
 The team's signed-out Safari Private and Chrome Guest checks in [public-verification.md](evidence/public-verification.md) confirm the hosted version's Taylor Swift, Arcade Fire, Waxahatchee, BTS and Mitski examples, empty states and CSV contents. These are reported observations from the team's record. A separate fresh-profile check confirms all seven workspace screens, original listener/track detail, Mitski's original counts and the complete 21-account repeat-cohort resource. Its CSV retrieval did not use viewer credentials. That headless check did not confirm native file saving; the team's separate browser record reports inspecting saved CSVs.
+
+A fresh signed-out Chrome session on November 8 also selected Elena's five added Lady Gaga credits. The real public CSV resource, fetched without credentials, returned exact 1,105 plays / 441 accounts and reviewed 1,172 / 478, with the same dates, six credit strings and version. These agree with the supplementary SQL/app check; see [final hosted case check](evidence/final-public-case-check.json). This verifies the resource contents, not a native save dialog or every possible selection.
 
 The next two details are cropped from genuine public screenshots. Crops remove unrelated browser/interface areas and arrange the original pixels for readability; no displayed values are redrawn. Captions identify the selections.
 
@@ -112,15 +141,11 @@ The next two details are cropped from genuine public screenshots. Crops remove u
 
 ![Figure N2. Mitski, September 20-October 19, 2026 inclusive, original Audience patterns. 140 of 195 accounts have one observed track, partitioned into 119 one-play and 21 repeat accounts. Source: screenshots/public-mitski-patterns.png, fresh signed-out public session, November 7. This is an original-pixel crop.](evidence/validation-assets/mitski-summary-detail.png)
 
-### Limits on the numerical conclusions
-
-Accounts may not map one-to-one to people; missing activity and incomplete submission coverage remain unresolved. High concentration does not diagnose manipulation. Grouping needs human identity review and does not identify recordings reliably. Repeated single-song accounts are observed patterns, not contact lists or inferred preferences. Public screenshots show exercised settings, not all possible inputs. Keep the data version and scope with each result and repeat checks when those change.
-
 ## 4. Tests
 
 ### Current result and additions beyond the starting build
 
-On November 7, `uv run pytest -q` completed with **37 passed**. The professor baseline had 22 tests. The shared artist-search fix brought the suite to 23; this MVP adds nine exploration tests, two additional dashboard workflows, and Vishnu's three existing gap tests. The additions are in [test_explore.py](tests/test_explore.py), [test_dashboard.py](tests/test_dashboard.py) and [test_vishnu_gaps.py](tests/test_vishnu_gaps.py). The independent 15-check script is a separate command, not included in that count.
+On November 8, `python -m pytest -q` in the locked repository environment completed with **37 passed** (normal laptop command: `uv run pytest -q`). The professor baseline had 22 tests. The shared artist-search fix brought the suite to 23; this MVP adds nine exploration tests, two additional dashboard workflows, and Vishnu's three existing gap tests. The additions are in [test_explore.py](tests/test_explore.py), [test_dashboard.py](tests/test_dashboard.py) and [test_vishnu_gaps.py](tests/test_vishnu_gaps.py). The independent 15-check MVP script and 14 supplementary case checks are separate commands, not included in that count. Both were rerun successfully on November 8.
 
 | Test family | What it protects | Why that matters to a decision |
 |---|---|---|
@@ -147,6 +172,8 @@ On November 7, `uv run pytest -q` completed with **37 passed**. The professor ba
 
 Local unit and headless app tests cannot guarantee every browser, concurrent hosted-user capacity, identity accuracy, representativeness, source-data completeness or future uptime. The genuine public verification record supplements them with exercised browser selections and downloads. One session observed slow initial responses; no latency target or load-test result is claimed. The team must recheck the anonymous link through December 16 and review any findings before final submission.
 
-### Completion gate for the final PDF
+### Evaluation and follow-up
 
-Before removing the draft notice: include every member's distinct, author-approved case; confirm the set covers primary catalog users and difficult cases; review every definition and conclusion as a team; verify screenshots and sources; and rerun relevant checks after any app changes. CR-11 remains an open, unimplemented improvement, not a corrected app feature. The demo/video link and final repository ZIP are separate submission requirements tracked in [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md).
+The five cases support a bounded conclusion: the app makes account breadth, weighted activity, exclusion and reporting scope inspectable, and helps users decide what to investigate next. It does not validate market reach, causality, bot identification, campaign response, ownership or campus demand. The authors' change requests expose remaining interpretation risks even when calculations are correct. CR-11 to CR-14 remain open in [change-requests.md](change-requests.md); the team should prioritize them through its review process, without describing them as implemented.
+
+Before hand-in, members should read their reproduced case and the shared definitions/results, confirm that they can defend the reasoning, and watch the uploaded demo. One member submits a ZIP of the committed repository containing root `README.md` and this `validation.pdf`; each member separately uploads their individual Module 11 PDF. The public app and video must remain accessible without login, and the app must stay available through December 16. Final upload, deadline confirmation and ongoing hosting checks are team actions, not tests this PDF can certify.

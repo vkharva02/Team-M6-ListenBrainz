@@ -1,0 +1,42 @@
+{
+  "checked_on": "2026-11-08",
+  "app_url": "https://team-m6-listenbrainz.streamlit.app/",
+  "method": "Fresh temporary Chrome profile without signing in; actual app controls selected; generated public CSV fetched with credentials omitted. Native save dialog not checked.",
+  "workspace": "Credit groups",
+  "artist": "Lady Gaga",
+  "first_day_utc": "2026-09-20",
+  "last_day_utc": "2026-10-19",
+  "top_ten_exclusion": false,
+  "http_status": 200,
+  "rows": [
+    {
+      "Scope": "Exact credit",
+      "Artist": "Lady Gaga",
+      "Plays": "1105",
+      "Distinct accounts": "441",
+      "included_credits": "Lady Gaga",
+      "first_day_utc": "2026-09-20",
+      "last_day_utc": "2026-10-19",
+      "prepared_version": "20261019-v1",
+      "source_dump": "listenbrainz-listens-dump-2731-20261019-000003-incremental",
+      "scope": "Exact credit and user-reviewed group; scope column identifies each row",
+      "selected_artists": "Lady Gaga"
+    },
+    {
+      "Scope": "Reviewed credit group",
+      "Artist": "Lady Gaga",
+      "Plays": "1172",
+      "Distinct accounts": "478",
+      "included_credits": "Lady Gaga | Lady Gaga, Bruno Mars | Lady Gaga / Bradley Cooper | Lady Gaga & Bruno Mars | Lady Gaga & Bradley Cooper | Lady Gaga, Bradley Cooper",
+      "first_day_utc": "2026-09-20",
+      "last_day_utc": "2026-10-19",
+      "prepared_version": "20261019-v1",
+      "source_dump": "listenbrainz-listens-dump-2731-20261019-000003-incremental",
+      "scope": "Exact credit and user-reviewed group; scope column identifies each row",
+      "selected_artists": "Lady Gaga"
+    }
+  ],
+  "matches_independent_case_checks": true,
+  "errors": [],
+  "scope": "Checks this hosted selection and public download resource; no universal or concurrency guarantee."
+}

@@ -97,6 +97,8 @@ The repository stays private. [Official Streamlit guidance](https://docs.streaml
 explains app management. Recheck the public URL without signing in through
 December 16, 2026; Streamlit may hibernate an idle app, which a viewer can wake.
 
-The [submission checklist](SUBMISSION_CHECKLIST.md) covers remaining cases, live
-screenshots, final PDF, video and ZIP. Do not submit the current validation draft
-as a finished validation or claim the local browser images came from a public app.
+The [submission checklist](SUBMISSION_CHECKLIST.md) tracks the final team review,
+ZIP upload and separate individual PDF uploads. Root `validation.pdf` includes all
+five cases, numerical cross-checks and the test summary. Read it before submission;
+open CR-11 through CR-14 describe follow-up work, not current features. Existing
+local screenshots must not be described as public-app evidence.

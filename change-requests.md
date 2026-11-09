@@ -151,3 +151,23 @@ A filled request (from the class lottery app):
 - **Acceptance:** For Arcade Fire, all observed dates, "The Arcade Fire" shows 352 plays, 4 accounts, 3 new accounts, 92.6% from its top account, 2007-01-09 to 2026-10-18; for Sep 20-Oct 19 it shows 1 play, 1 account, 1 new account. Values match independent SQL. Existing exact and group totals for every artist are unchanged; the table only adds information before a choice, so it does not change any teammate's case numbers.
 - **Priority:** medium
 - **Status:** open
+
+### CR-12: Show repeated single-song share separately from single-song share
+
+- **From:** Amyle Duong, 2026-11-07 (Lena Ortiz case; entered in the shared log during compilation on 2026-11-08)
+- **Part:** Audience patterns summary and summary CSV
+- **Evidence:** Mitski, inclusive UTC playback dates 2026-09-20 through 2026-10-19, version `20261019-v1`: 140 of 195 accounts have one observed track, but 119 played once and only 21 played repeatedly. The existing single-song share is 71.8%; the repeated-single-song share must be calculated separately as 21 / 195 = 10.8%. The final case references this request, but the log entry was missing when the validation was compiled.
+- **Change:** Add "Repeat single-song share of all observed accounts", with numerator and denominator, to the summary and summary CSV. Define it as original accounts with exactly one observed track and at least two plays divided by all original observed accounts for the artist/date selection.
+- **Acceptance:** Mitski shows 21 / 195 = 10.8% alongside the unchanged 140 / 195 = 71.8%, counts and warnings. Zero accounts gives N/A; exclusion does not change this original-audience measure. Apply the definition consistently to every artist.
+- **Priority:** medium
+- **Status:** open - recorded from the submitted case; not implemented or deployment-tested.
+
+### CR-14: Make reviewed-credit scope clear when sharing grouped results
+
+- **From:** Tara Afshari, 2026-11-08 (Elena case)
+- **Part:** Credit groups results summary
+- **Evidence:** Lady Gaga, inclusive UTC playback dates 2026-09-20 through 2026-10-19, version `20261019-v1`: the exact credit has 1,105 plays / 441 accounts; the reviewed six-credit group has 1,172 / 478. Both rows retain "Lady Gaga" in the artist column, and the included-credit text uses commas even inside labels. Copying the result may obscure the scope. The individual PDF calls this proposed CR-11; that number is already assigned to Maya's breadth/intensity request, so this separate request is recorded as CR-14 without altering the author's PDF.
+- **Change:** Show one credit per line and explicit scope labels ("1 exact credit" and "6 selected credits" for this case). Show the difference as "+67 plays and +37 distinct accounts from the added credits". Use the same display for other artists while preserving exact/group results and the account-union method.
+- **Acceptance:** Elena's six specified credits produce the unchanged exact and group counts, visibly distinct scope labels, separately listed credits and the +67/+37 scope difference. Do not describe the difference as audience growth or newly acquired fans.
+- **Priority:** medium
+- **Status:** open - logged from the submitted proposal; not implemented.

@@ -1,0 +1,76 @@
+{
+  "checked_on": "2026-11-08",
+  "inputs_base_commit": "4b903362ac323dc27914f35122febc06aafa9fe0",
+  "output": "validation.pdf",
+  "sha256": "850351f6e45ab5edf538ec1dc9155c49ff8907cf40f6000e47a735ee9583b077",
+  "pages": 31,
+  "main_sections": [
+    "1. Design",
+    "2. Cases",
+    "3. Numbers",
+    "4. Tests"
+  ],
+  "individual_cases": [
+    {
+      "file": "cases/vishnu-maya-case.pdf",
+      "pages": 4,
+      "sha256": "dd64feba151a9cfd4e1e3219e89159c787eb148c38baad7560d8951f15cf4df1",
+      "individual_original_unchanged": true
+    },
+    {
+      "file": "cases/nora-waxahatchee-study-case-final.pdf",
+      "pages": 3,
+      "sha256": "c7d9a12dbc879f2809dbf4ea63496c29eb136f18d8c1a90e66d92fd6ef46d8a4",
+      "individual_original_unchanged": true
+    },
+    {
+      "file": "cases/lena-mitski-study-case-final.pdf",
+      "pages": 5,
+      "sha256": "0fecfd99c6dd6067cdee78b3382650cb49a9f685ad019c742dee727d3877cd15",
+      "individual_original_unchanged": true
+    },
+    {
+      "file": "cases/elena-lady-gaga-case.pdf",
+      "pages": 3,
+      "sha256": "26ea979933745b660727dc443edad60ffb7c62159806cd5430990bcc0b6e9f33",
+      "individual_original_unchanged": true
+    },
+    {
+      "file": "cases/derek-theo-case-final.pdf",
+      "pages": 6,
+      "sha256": "fddd75ee86146da2890a3088b7ed074403b6a4bacaed1581f60849d2108aa52c",
+      "individual_original_unchanged": true
+    }
+  ],
+  "unit_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 37
+  },
+  "independent_mvp_checks": {
+    "command": ".venv/bin/python -m scripts.validate_mvp",
+    "passed": 15
+  },
+  "supplementary_case_checks": {
+    "command": ".venv/bin/python -m scripts.validate_cases",
+    "passed": 14
+  },
+  "theo_script": "Reran .venv/bin/python cases/check_theo_credits.py; SQL/app outputs agreed.",
+  "public_case_check": "evidence/final-public-case-check.json",
+  "render_review": {
+    "engine": "PDFium",
+    "scale": 1.5,
+    "all_pages_rendered_and_inspected": true,
+    "details": "All 31 pages inspected in contact sheets; detailed views checked case index, case screenshots and code reflow. No clipping or overlaps found in the compiled layout. Source case styles are preserved."
+  },
+  "build_adjustments": [
+    "Continuous footer/page numbers and case bookmarks",
+    "Reflowed Lena arithmetic code in combined copy only",
+    "Changed Nora absolute local-file link to portable validation.md reference",
+    "Repository evidence links are relative to root PDF for ZIP readers"
+  ],
+  "limits": [
+    "No interviews, private platform-report access, real campaign outcomes, concurrency capacity or future uptime verified.",
+    "Unlisted YouTube initial playback was verified; team should watch the full upload.",
+    "Team review and Brightspace uploads remain human actions; open CR-11 through CR-14 are not implemented."
+  ]
+}

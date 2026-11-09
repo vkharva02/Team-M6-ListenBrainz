@@ -1,0 +1,199 @@
+{
+  "checked_on": "2026-11-08",
+  "prepared_version": "20261019-v1",
+  "method": "Independent SQL over committed prepared Parquet plus explicitly labelled arithmetic; app comparison for Elena. Completeness and target-population fit are not established.",
+  "gaga_reviewed_credits": [
+    "Lady Gaga",
+    "Lady Gaga, Bruno Mars",
+    "Lady Gaga / Bradley Cooper",
+    "Lady Gaga & Bruno Mars",
+    "Lady Gaga & Bradley Cooper",
+    "Lady Gaga, Bradley Cooper"
+  ],
+  "checks": [
+    {
+      "check": "Elena exact Lady Gaga SQL plays/accounts",
+      "actual": [
+        1105,
+        441
+      ],
+      "expected": [
+        1105,
+        441
+      ],
+      "passed": true
+    },
+    {
+      "check": "Elena six-credit SQL union plays/accounts",
+      "actual": [
+        1172,
+        478
+      ],
+      "expected": [
+        1172,
+        478
+      ],
+      "passed": true
+    },
+    {
+      "check": "Elena app group equals independent SQL",
+      "actual": [
+        1172,
+        478
+      ],
+      "expected": [
+        1172,
+        478
+      ],
+      "passed": true
+    },
+    {
+      "check": "Elena added scope plays/new accounts",
+      "actual": [
+        67,
+        37
+      ],
+      "expected": [
+        67,
+        37
+      ],
+      "passed": true
+    },
+    {
+      "check": "Nora first period SQL plays/accounts",
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "check": "Nora second period SQL plays/accounts",
+      "actual": [
+        23,
+        14
+      ],
+      "expected": [
+        23,
+        14
+      ],
+      "passed": true
+    },
+    {
+      "check": "Nora nonempty days: date/prepared rows/plays/accounts",
+      "actual": [
+        [
+          "2026-10-17",
+          1,
+          1,
+          1
+        ],
+        [
+          "2026-10-18",
+          19,
+          22,
+          14
+        ]
+      ],
+      "expected": [
+        [
+          "2026-10-17",
+          1,
+          1,
+          1
+        ],
+        [
+          "2026-10-18",
+          19,
+          22,
+          14
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "Theo all-observed exact plays/accounts",
+      "actual": [
+        1657,
+        121
+      ],
+      "expected": [
+        1657,
+        121
+      ],
+      "passed": true
+    },
+    {
+      "check": "Theo all-observed four-credit union",
+      "actual": [
+        2014,
+        127
+      ],
+      "expected": [
+        2014,
+        127
+      ],
+      "passed": true
+    },
+    {
+      "check": "Theo added credit: plays/accounts/new/first/last",
+      "actual": [
+        352,
+        4,
+        3,
+        "2007-01-09",
+        "2026-10-18"
+      ],
+      "expected": [
+        352,
+        4,
+        3,
+        "2007-01-09",
+        "2026-10-18"
+      ],
+      "passed": true
+    },
+    {
+      "check": "Theo historical top-account plays and bounds",
+      "actual": [
+        326,
+        "2007-01-09",
+        "2012-05-20"
+      ],
+      "expected": [
+        326,
+        "2007-01-09",
+        "2012-05-20"
+      ],
+      "passed": true
+    },
+    {
+      "check": "Lena single-song screenshot arithmetic",
+      "actual": 71.8,
+      "expected": 71.8,
+      "passed": true
+    },
+    {
+      "check": "Lena repeated single-song arithmetic",
+      "actual": 10.8,
+      "expected": 10.8,
+      "passed": true
+    },
+    {
+      "check": "Maya plays per observed account",
+      "actual": [
+        5.96,
+        244.72
+      ],
+      "expected": [
+        5.96,
+        244.72
+      ],
+      "passed": true
+    }
+  ]
+}

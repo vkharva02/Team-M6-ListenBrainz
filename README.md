@@ -22,21 +22,22 @@ analyst's research decision. Unlisted, five-minute playback was verified without
 signing in on November 8, 2026; see [verification](evidence/video-verification.md).
 See the [recording outline](demo-script.md).
 
-**Validation draft:** [Read the working PDF](validation.pdf) or edit
-[validation.md](validation.md). Maya's draft is included; other members must claim
-and contribute their cases in [cases/CLAIMS.md](cases/CLAIMS.md). This draft is
-not ready to submit. Maya's proposed improvement is logged as open CR-11.
+**Validation:** [Read the complete PDF](validation.pdf) or edit
+[validation.md](validation.md). Section 2 includes all five member cases: Maya,
+Nora, Lena, Elena and Theo. [Case index](cases/README.md). Open interpretation
+improvements CR-11 to CR-14 are documented without claiming they are implemented.
 
-To rebuild the draft PDF without adding authoring dependencies to the live app:
+To rebuild the PDF without adding authoring dependencies to the live app:
 
 ```sh
 uv run --with reportlab --with pypdf --with markdown-it-py python scripts/build_validation.py
 ```
 
-**Review status:** MVP features are implemented, locally checked and publicly
-verified in a signed-out browser session. Member-authored sourced cases, their
-live-app screenshots, final root `validation.pdf` and repository ZIP
-remain to be completed. The narrated demo is linked above. [Validation draft](validation.md).
+**Submission status:** the app, published demo and combined validation are available.
+November 8 checks passed: 37 tests, 15 independent MVP checks and 14 supplementary
+case checks. Team members must review the final materials, confirm the course
+submission deadline and upload the final repository ZIP. Each member separately
+submits their individual case PDF. See [submission checklist](SUBMISSION_CHECKLIST.md).
 
 Additional signed-out checks on November 7 confirmed all seven workspaces,
 listener/track detail and Mitski's independently checked counts. See
@@ -109,6 +110,7 @@ group share a track key and may conflate recordings. Exact-credit results remain
 ```sh
 uv run pytest -q
 uv run python -m scripts.validate_mvp
+uv run python -m scripts.validate_cases
 ```
 
 The second command compares app calculations with independent DuckDB SQL over
@@ -117,7 +119,7 @@ evidence, not verification of a public app.
 
 The original build had 22 tests; the shared search fix added one. This MVP adds
 edge-case/workflow checks and includes Vishnu's three existing local gap tests.
-See `validation.md` for metric definitions, evidence and remaining work.
+See `validation.md` for metric definitions, evidence and limitations.
 
 Requests exceeding 500,000 prepared rows are refused before loading. Two-period
 analysis also checks combined rows. Caches are bounded by entries and time.
@@ -129,8 +131,8 @@ capacity needs deployment testing.
 Follow `SUBMISSION_CHECKLIST.md` for deployment, cases, PDF/video and ZIP requirements.
 The public app must work without login through December 16, 2026; the team should
 recheck the URL and wake the app if Streamlit has hibernated. Both `README.md`
-and final `validation.pdf` must be in the repository root. `validation.md` remains
-a draft until live screenshots and team-owned cases are complete.
+and `validation.pdf` are in the repository root. `validation.md` is the editable
+source; `scripts/build_validation.py` combines it with the five case PDFs.
 
 Adopted from the professor's build with the shared search fix retained.
 `BUILD_REPORT.md` describes the starting build, not the new MVP features.
