@@ -5,7 +5,7 @@
 **Date:** November 8, 2026
 
 **Bottom line.** Rank Arcade Fire on its exact credit, and note that the reviewed variants add
-only 6 plays and 4 accounts over the last 30 days. Use the app's Credit groups view as a check,
+only 6 plays and 4 accounts over the selected 30-day window, September 20–October 19, 2026. Use the app's Credit groups view as a check,
 not as a merge: do not combine credits over long date ranges without seeing who the extra plays
 come from, do not treat a matching name as the same artist, and do not count co-credited releases
 your label may not own. I logged a change request (CR-13) so the app shows what each credit would
@@ -15,7 +15,7 @@ add before it is added.
 
 Theo Marsh is an illustrative catalog analyst at an independent record label. Before each
 quarterly catalog-campaign meeting, he ranks catalog artists by how many accounts listened to
-them over the last 30 days. This quarter he must decide whether to report Arcade Fire under its
+them over the selected 30-day window, September 20–October 19, 2026. This quarter he must decide whether to report Arcade Fire under its
 exact credit alone, or first combine credit variants he has reviewed, such as "The Arcade Fire"
 and "Arcade Fire & Owen Pallett". Counting too narrowly could understate the artist's reach and
 drop it from the shortlist; merging too loosely could add another artist's listeners and
@@ -73,7 +73,7 @@ Searching the variants for `regine` (for band member Régine Chassagne), the app
 **Regine Velasquez**, a different singer, as a credit to add, with only its general warning that
 suggestions are text matches (Figure 3; nothing was added).
 
-<img src="screenshots/03-regine-suggestion.png" width="50%">
+<img src="screenshots/03-regine-suggestion.png" width="70%">
 
 *Figure 3. A text-match suggestion for a different artist.*
 
@@ -84,18 +84,21 @@ app counts one credit *text* at a time (kind 1, *one row per what*). Over 30 day
 small: the group adds 6 plays (+2.5%) and 4 accounts (+3.8%), 3 of them from the Owen Pallett
 co-credit. The exact credit already captures nearly all observed reach for his ranking.
 
-**Who is in the rows, and who is not?** Over all dates, "The Arcade Fire" adds 352 plays (+21%)
+**Who is in the rows, and who is not?** Over all dates, "The Arcade Fire" adds 352 plays (+21.2%)
 but only 3 new accounts. 326 of those plays come from one account, played January 2007 to May
 2012; just 1 is from 2026. This looks like imported listening history, a *which dates belong*
 problem (kind 5): one person's past habit, not today's audience. Listeners on platforms that do
-not submit to ListenBrainz are missing entirely.
+not submit to ListenBrainz are missing entirely. The app uses one incremental submission dump,
+not complete ListenBrainz history. These counts describe observed activity in that dump; they
+do not establish the artist's complete audience during the selected dates.
 
 **What outside the data matters?** Ownership. A co-credit like "Arcade Fire & Owen Pallett" may
 be another label's release, and the data have no ownership column. His platform reports count by
 artist profile (sources 2, 3), so they will not match a total built from credit strings.
 
-**What could he wrongly conclude?** (1) That "+21% plays" over all dates means a bigger audience:
-accounts rise only 5% (121 to 127), and the extra plays are one account's 2007-2012 history.
+**What could he wrongly conclude?** (1) That the all-dates group shows a bigger audience. Over all observed
+dates, the reviewed group adds 21.5% more plays but only 5.0% more accounts. Most added plays
+come from one account's historical listening.
 (2) That a suggested credit is the same artist: adding Regine Velasquez would raise the 30-day
 group from 243 to 286 plays (+18%) from 2 accounts. The app shows only the group total, so
 neither mistake is visible on screen.
@@ -105,16 +108,22 @@ from the app's pandas code. Run `uv run python cases/check_theo_credits.py` in t
 Key output:
 
 ```text
-A. 30 days      SQL: exact 237 plays / 106 accounts, group 243 / 110 | app group: 243 / 110
-   all observed SQL: exact 1657 / 121, group 2014 / 127              | app group: 2014 / 127
-B. new accounts not already in the exact credit
-   30 days:      Arcade Fire, Owen Pallett 3 · The Arcade Fire 1 · Arcade Fire & Owen Pallett 0
-   all observed: The Arcade Fire 3 (352 plays) · Arcade Fire, Owen Pallett 3 · & Owen Pallett 0
-C. "The Arcade Fire", all dates: user 217698 = 326 plays, 2007-01-09 to 2012-05-20 (82 days)
-   plays by year: 2007 67 · 2008 31 · 2009 15 · 2010 165 · 2011 42 · 2012 9 · 2014 2 · 2017 20 · 2026 1
-E. if "Regine Velasquez" were added, 30 days: +43 plays, 2 accounts
-F. Spoon, blank search: 13 suggestions = Spoon + 12 others; 11 name a different act
-   (9 Jam & Spoon credits, T-Spoon, "Space Cat, NO SPOON")
+A. Exact credit vs reviewed group: SQL vs the live app's own numbers
+   30 days:      SQL exact 237 / 106, group 243 / 110   app group 243 / 110
+   all observed: SQL exact 1657 / 121, group 2014 / 127 app group 2014 / 127
+B. Accounts each credit adds that are not already in the exact credit
+   30 days:      Arcade Fire, Owen Pallett 3 | The Arcade Fire 1
+                 Arcade Fire & Owen Pallett 0
+   all observed: The Arcade Fire 3 (352 plays) | Arcade Fire, Owen Pallett 3
+                 Arcade Fire & Owen Pallett 0
+C. "The Arcade Fire", all dates: account 217698 = 326 of 352 plays,
+   2007-01-09 to 2012-05-20 (82 days)
+   plays by year: 2007 67 | 2008 31 | 2009 15 | 2010 165 | 2011 42
+                  2012 9  | 2014 2  | 2017 20 | 2026 1
+E. If "Regine Velasquez" were added, 30 days: +43 plays, 2 accounts
+F. Spoon, blank search: 13 suggestions = Spoon + 12 others;
+   11 name a different act (9 Jam & Spoon credits, T-Spoon,
+   "Space Cat, NO SPOON")
 ```
 
 ## 5. The verdict: break
@@ -123,7 +132,8 @@ F. Spoon, blank search: 13 suggestions = Spoon + 12 others; 11 name a different 
 the only one that shows the exact credit and a reviewed group side by side with each account
 counted once; Spotify for Artists covers one profile on one platform, and MusicBrainz lists
 credits but not listening. For Arcade Fire it shows that combining credits changes 30-day reach
-by under 4%, so he can rank on the exact credit with confidence.
+by under 4%. The exact credit is a reasonable starting point, but Theo should check nearby
+artists before deciding whether four additional accounts would change the shortlist.
 
 **What he must not use it for:** merging credits over long date ranges without checking who the
 added plays come from; treating a suggested credit as the same artist because the name matches;
