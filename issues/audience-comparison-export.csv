@@ -1,0 +1,3 @@
+artist_key,artist_label,total_plays,distinct_accounts,top_account_plays,top_account_count,top_10_share,first_day_utc,last_day_utc,prepared_version,source_dump,scope,selected_artists
+BTS,BTS,177913,727,19204,10,0.10794039783489683,2026-09-20,2026-10-19,20261019-v1,listenbrainz-listens-dump-2731-20261019-000003-incremental,Original exact credit,Taylor Swift | BTS
+Taylor Swift,Taylor Swift,3397,570,1557,10,0.4583455990579923,2026-09-20,2026-10-19,20261019-v1,listenbrainz-listens-dump-2731-20261019-000003-incremental,Original exact credit,Taylor Swift | BTS
