@@ -170,6 +170,15 @@ def main():
                 records.append({'Scope':label, 'Artist':group_artist, 'Plays':int(result.total_plays.iloc[0]) if len(result) else 0,
                                 'Distinct accounts':int(result.distinct_accounts.iloc[0]) if len(result) else 0})
             st.dataframe(pd.DataFrame(records),hide_index=True,width='stretch')
+            if extra_credits:
+                from src.explore import credit_review
+                review = credit_review(loaded, group_artist, extra_credits)
+                shown = review.copy()
+                shown['top_account_share'] = shown.top_account_share.map(lambda value: 'Undefined' if pd.isna(value) else f'{value:.1%}')
+                st.subheader('Review each added credit')
+                st.caption('New accounts are absent from the exact credit and all preceding credits in this table, in the selected dates. Changing the order can change each credit’s new-account count. Top-account share is that account’s share of the credit’s plays. Dates are observed playback dates, not complete listening history.')
+                st.dataframe(shown.rename(columns={'credit': 'Added credit', 'plays': 'Plays', 'accounts': 'Accounts', 'new_accounts': 'New to group so far', 'top_account_plays': 'Top account plays', 'top_account_share': 'Top account share', 'first_playback_day': 'First playback day (UTC)', 'last_playback_day': 'Last playback day (UTC)'}), hide_index=True, width='stretch')
+                export_table(review, context, 'credit_review', 'Added credits in order; new accounts relative to exact credit and preceding credits')
             st.write('Included credits: '+', '.join([group_artist,*extra_credits]))
             st.caption('Accounts are counted once across included credits. Reported plays are summed; repeated events are retained. Track titles that differ remain distinct; identical titles may still refer to different recordings.')
             output=pd.DataFrame(records)

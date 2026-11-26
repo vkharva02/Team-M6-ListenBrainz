@@ -123,3 +123,19 @@ def test_exploration_reconciles_focus_when_selected_artist_changes(source):
         app.date_input(key='dates').set_value((date(2026,9,4),date(2026,9,4))).run()
         assert not app.exception and not app.error
         assert app.selectbox(key='track_account').value == 2
+
+
+def test_credit_review_table_is_visible_for_selected_credit(source):
+    with patch('src.load_data.resolve_source', return_value=source):
+        app = AppTest.from_file('../dashboard.py', default_timeout=20).run()
+        app.multiselect(key='artist_keys').set_value(['A']).run()
+        app.radio(key='workspace').set_value('Credit groups').run()
+        app.text_input(key='credit_search').set_value('B').run()
+        app.multiselect(key='credits_A').set_value(['B']).run()
+        assert not app.exception and not app.error
+        review = app.dataframe[1].value
+        assert review['Added credit'].tolist() == ['B']
+        assert review['Plays'].tolist() == [1]
+        assert 'New to group so far' in review.columns
+        assert 'Top account share' in review.columns
+        assert 'First playback day (UTC)' in review.columns

@@ -111,3 +111,40 @@ def test_empty_small_and_unknown_artist_states():
     assert sensitivity.accounts_removed_share.isna().all()
     assert not sensitivity.majority_removed.any()
     assert account_profiles(audience().head(3), 'A', remaining=True).empty
+
+
+def test_credit_review_reports_unique_accounts_concentration_and_dates():
+    from src.explore import credit_review
+    rows = pd.DataFrame([
+        {'artist_key': 'A', 'user_id': 1, 'play_count': 2, 'playback_day_utc': date(2020, 1, 1)},
+        {'artist_key': 'B', 'user_id': 1, 'play_count': 3, 'playback_day_utc': date(2020, 1, 2)},
+        {'artist_key': 'B', 'user_id': 2, 'play_count': 7, 'playback_day_utc': date(2020, 1, 3)},
+        {'artist_key': 'C', 'user_id': 2, 'play_count': 4, 'playback_day_utc': date(2020, 1, 4)},
+        {'artist_key': 'C', 'user_id': 3, 'play_count': 1, 'playback_day_utc': date(2020, 1, 5)},
+    ])
+    review = credit_review(rows, 'A', ['B', 'C', 'D']).set_index('credit')
+    assert review.loc['B', 'plays'] == 10
+    assert review.loc['B', 'new_accounts'] == 1
+    assert review.loc['C', 'new_accounts'] == 1
+    assert review.loc['B', 'top_account_plays'] == 7
+    assert review.loc['B', 'top_account_share'] == .7
+    assert review.loc['B', 'first_playback_day'] == date(2020, 1, 2)
+    assert review.loc['B', 'last_playback_day'] == date(2020, 1, 3)
+    assert review.loc['D', 'plays'] == 0
+    assert pd.isna(review.loc['D', 'top_account_share'])
+
+
+def test_credit_review_counts_new_accounts_once_in_selected_order():
+    from src.explore import credit_review
+    rows = pd.DataFrame([
+        {'artist_key': 'A', 'user_id': 1, 'play_count': 1, 'playback_day_utc': date(2020, 1, 1)},
+        {'artist_key': 'B', 'user_id': 2, 'play_count': 1, 'playback_day_utc': date(2020, 1, 1)},
+        {'artist_key': 'C', 'user_id': 2, 'play_count': 1, 'playback_day_utc': date(2020, 1, 1)},
+        {'artist_key': 'C', 'user_id': 3, 'play_count': 1, 'playback_day_utc': date(2020, 1, 1)},
+    ])
+    review = credit_review(rows, 'A', ['B', 'C']).set_index('credit')
+    assert review.loc['B', 'new_accounts'] == 1
+    assert review.loc['C', 'new_accounts'] == 1
+    reverse = credit_review(rows, 'A', ['C', 'B']).set_index('credit')
+    assert reverse.loc['C', 'new_accounts'] == 2
+    assert reverse.loc['B', 'new_accounts'] == 0

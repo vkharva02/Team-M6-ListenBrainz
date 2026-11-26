@@ -128,3 +128,28 @@ def combine_credits(rows, artist_key, credits):
     selected['artist_label'] = artist_key
     selected['track_key'] = selected.track_label.map(lambda t: json.dumps([artist_key, t], ensure_ascii=False))
     return selected
+
+
+def credit_review(rows, artist_key, credits):
+    """Describe added credits in order, relative to the earlier credits."""
+    original_accounts = set(rows.loc[rows.artist_key == artist_key, 'user_id'])
+    seen_accounts = set(original_accounts)
+    result = []
+    for credit in dict.fromkeys(credits):
+        if credit == artist_key:
+            continue
+        selected = rows[rows.artist_key == credit]
+        plays = int(selected.play_count.sum())
+        account_plays = selected.groupby('user_id').play_count.sum()
+        top = int(account_plays.max()) if not account_plays.empty else 0
+        result.append({
+            'credit': credit, 'plays': plays,
+            'accounts': int(selected.user_id.nunique()),
+            'new_accounts': len(set(selected.user_id) - seen_accounts),
+            'top_account_plays': top,
+            'top_account_share': top / plays if plays else float('nan'),
+            'first_playback_day': selected.playback_day_utc.min() if plays else None,
+            'last_playback_day': selected.playback_day_utc.max() if plays else None,
+        })
+        seen_accounts.update(selected.user_id)
+    return pd.DataFrame(result, columns=['credit', 'plays', 'accounts', 'new_accounts', 'top_account_plays', 'top_account_share', 'first_playback_day', 'last_playback_day'])
