@@ -36,6 +36,12 @@ def focus_artist(context, key):
                         format_func=lambda x: context.selected_artists[x])
 
 
+def no_activity_message(context, artist):
+    st.info(f'No activity was observed for {context.selected_artists[artist]} '
+            f'in the selected data for {context.first_day} through {context.last_day} '
+            '(inclusive, UTC).')
+
+
 def remaining_panel(rows, context):
     st.subheader('Listeners beyond the original top 10')
     st.write('Inspect the retained audience. The original ten are removed once; they are not replaced or excluded again.')
@@ -62,16 +68,22 @@ def patterns_panel(rows, context):
     st.subheader('Single-song listening across the audience')
     st.write('Original activity across all observed accounts, including when exclusion is on. A single observed track does not establish a listener’s preferences.')
     summary = single_song_summary(rows, context.selected_artists)
-    display = summary.copy()
-    display['single_song_share'] = display.single_song_share.map(percent)
-    display['single_song_share_range'] = [('Undefined' if pd.isna(low) else f'{low:.1%} to {high:.1%}')
-                                          for low, high in zip(summary.single_song_share_low, summary.single_song_share_high)]
-    display = display.drop(columns=['single_song_share_low', 'single_song_share_high'])
-    st.dataframe(display.rename(columns={'artist_key': 'Artist', 'all_accounts': 'All accounts', 'single_song_accounts': 'Single-song accounts', 'one_play_accounts': 'One-play accounts', 'repeat_single_song_accounts': 'Repeat single-song accounts', 'single_song_share': 'Single-song share', 'single_song_share_range': 'Single-song share range (95%)'}), hide_index=True, width='stretch')
-    st.caption('Single-song share range (95%): the shares that are consistent with what we observed, given how many accounts there are. '
-               'Few accounts give a wide range, so the share says little; for example, one account always shows 0% or 100%, with a range of about 21% to 100%.')
-    export_table(summary, context, 'audience_patterns')
+    for artist in summary.loc[summary.all_accounts == 0, 'artist_key']:
+        no_activity_message(context, artist)
+    summary = summary[summary.all_accounts > 0].copy()
+    if not summary.empty:
+        display = summary.copy()
+        display['single_song_share'] = display.single_song_share.map(percent)
+        display['single_song_share_range'] = [('Undefined' if pd.isna(low) else f'{low:.1%} to {high:.1%}')
+                                              for low, high in zip(summary.single_song_share_low, summary.single_song_share_high)]
+        display = display.drop(columns=['single_song_share_low', 'single_song_share_high'])
+        st.dataframe(display.rename(columns={'artist_key': 'Artist', 'all_accounts': 'All accounts', 'single_song_accounts': 'Single-song accounts', 'one_play_accounts': 'One-play accounts', 'repeat_single_song_accounts': 'Repeat single-song accounts', 'single_song_share': 'Single-song share', 'single_song_share_range': 'Single-song share range (95%)'}), hide_index=True, width='stretch')
+        st.caption('Single-song share range (95%): the shares that are consistent with what we observed, given how many accounts there are. '
+                   'Few accounts give a wide range, so the share says little; for example, one account always shows 0% or 100%, with a range of about 21% to 100%.')
+        export_table(summary, context, 'audience_patterns')
     artist = focus_artist(context, 'cohort_artist')
+    if artist not in summary.artist_key.values:
+        return
     cohort = repeated_single_song(rows, artist)
     st.markdown('**Repeated single-song accounts**')
     st.caption('Exactly one observed track and at least two plays. Complete cohort; ordered by plays descending, then numeric account ID. These IDs do not imply contactability.')
@@ -97,6 +109,9 @@ def daily_panel(rows, context):
 def sensitivity_panel(rows, context):
     st.subheader('How much does the exclusion cutoff matter?')
     artist = focus_artist(context, 'sensitivity_artist')
+    if not (rows.artist_key == artist).any():
+        no_activity_message(context, artist)
+        return
     sensitivity = exclusion_sensitivity(rows, artist)
     if sensitivity.majority_removed.any():
         st.warning('At least one cutoff removes a majority of observed accounts. Interpret the remaining audience alongside the original counts.')
