@@ -33,6 +33,32 @@ def test_rules():
     e=event(); del e['track_metadata']['track_name']
     with pytest.raises(ValueError): normalize(e,{})
 
+
+def test_equivalent_encoded_artist_names_share_prepared_identity(tmp_path):
+    names = ['Mumford & Sons', 'Mumford &amp; Sons',
+             'Eric Clapton', '\ufeffEric Clapton']
+    raw = tmp_path / 'raw'
+    raw.mkdir()
+    (raw / 'x.listens').write_text(
+        '\n'.join(json.dumps(event(u=i + 1, a=name)) for i, name in enumerate(names)),
+        encoding='utf-8',
+    )
+
+    prepared = tmp_path / 'prepared' / 'v1'
+    prepare(raw, prepared)
+    with duckdb.connect() as con:
+        counts = con.execute(
+            'SELECT artist_key, sum(play_count) FROM read_parquet(?) '
+            'GROUP BY artist_key ORDER BY artist_key',
+            [str(prepared / 'counts' / '*.parquet')],
+        ).fetchall()
+        index = con.execute(
+            'SELECT artist_key, total_plays FROM read_parquet(?) ORDER BY artist_key',
+            [str(prepared / 'artist_index.parquet')],
+        ).fetchall()
+    assert counts == [('Eric Clapton', 2), ('Mumford & Sons', 2)]
+    assert index == counts
+
 def test_rejection(tmp_path):
     (tmp_path/'x.listens').write_text(json.dumps(event())+'\n{bad\n[]\n'+json.dumps(event(u=False)))
     m=prepare(tmp_path,tmp_path/'out/v')

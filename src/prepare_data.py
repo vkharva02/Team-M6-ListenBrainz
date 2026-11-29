@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
@@ -26,6 +27,23 @@ def label(value):
         raise ValueError('missing_name')
     return unicodedata.normalize('NFC',value.strip())
 
+
+# These characters change neither the visible artist credit nor its pronunciation.
+# Keep joiners (U+200C/U+200D): they can change words and emoji in real names.
+ARTIST_FORMAT_NOISE = {'\u00ad', '\u200b', '\u200e', '\u202e', '\u2063', '\ufeff', '\U000e0020'}
+
+
+def artist_label(value):
+    name = label(value)
+    for _ in range(5):
+        decoded = html.unescape(name)
+        if decoded == name:
+            break
+        name = decoded
+    cleaned = ''.join(char for char in name if char not in ARTIST_FORMAT_NOISE).strip()
+    # Do not turn an all-format credit into an empty key or silently discard its plays.
+    return label(cleaned if cleaned else name)
+
 def normalize(event, aliases):
     if not isinstance(event,dict): raise ValueError('not_object')
     uid = event.get('user_id')
@@ -36,7 +54,7 @@ def normalize(event, aliases):
     except (ValueError,OverflowError,OSError): raise ValueError('invalid_timestamp')
     tm = event.get('track_metadata')
     if not isinstance(tm,dict): raise ValueError('missing_name')
-    artist,track = label(tm.get('artist_name')),label(tm.get('track_name'))
+    artist,track = artist_label(tm.get('artist_name')),label(tm.get('track_name'))
     artist = aliases.get(artist,artist)
     name = event.get('user_name')
     name = label(name) if isinstance(name,str) and name.strip() else None
@@ -48,7 +66,7 @@ def alias_map(path):
     if not isinstance(obj.get('version'),str): raise ValueError('Alias map requires version')
     result={}
     for item in obj['aliases']:
-        a,b=label(item['alias']),label(item['target'])
+        a,b=artist_label(item['alias']),artist_label(item['target'])
         if a in result and result[a]!=b: raise ValueError('Conflicting alias targets')
         result[a]=b
     if any(b in result and result[b]!=b for b in result.values()): raise ValueError('Alias chains are ambiguous')
