@@ -1,5 +1,6 @@
 """Decision-support measures over the original bounded slice; no I/O or UI."""
 import json
+import math
 import re
 
 import pandas as pd
@@ -35,6 +36,17 @@ def track_distribution(rows, artist_key, user_id):
     return tracks.reset_index(drop=True)
 
 
+def wilson_interval(successes, total, z=1.96):
+    """95% Wilson score interval for a share; undefined for no accounts."""
+    if not total:
+        return float('nan'), float('nan')
+    p = successes / total
+    denominator = 1 + z * z / total
+    centre = (p + z * z / (2 * total)) / denominator
+    half = z * math.sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / denominator
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
 def single_song_summary(rows, artist_keys):
     validate(rows, 10)
     accounts = rows.groupby(['artist_key', 'user_id']).agg(plays=('play_count', 'sum'), tracks=('track_key', 'nunique')).reset_index()
@@ -45,6 +57,7 @@ def single_song_summary(rows, artist_keys):
         records.append({'artist_key': artist, 'all_accounts': len(selected), 'single_song_accounts': len(singles),
                         'one_play_accounts': int((singles.plays == 1).sum()), 'repeat_single_song_accounts': int((singles.plays >= 2).sum()),
                         'single_song_share': len(singles) / len(selected) if len(selected) else float('nan')})
+        records[-1]['single_song_share_low'], records[-1]['single_song_share_high'] = wilson_interval(len(singles), len(selected))
     return pd.DataFrame(records)
 
 

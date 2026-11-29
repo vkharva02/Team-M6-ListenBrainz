@@ -4,7 +4,7 @@ from numbers import Integral
 import pandas as pd
 from src.contracts import COLUMNS
 
-COMPARE={'artist_key':'string','artist_label':'string','total_plays':'int64','distinct_accounts':'int64','top_account_plays':'int64','top_account_count':'int64','top_10_share':'float64'}
+COMPARE={'artist_key':'string','artist_label':'string','total_plays':'int64','distinct_accounts':'int64','top_account_plays':'int64','top_account_count':'int64','top_10_share':'float64','equal_listening_top_10_share':'float64'}
 REMAIN={'artist_key':'string','artist_label':'string','remaining_plays':'int64','remaining_accounts':'int64','excluded_plays':'int64','excluded_accounts':'int64','original_top_10_share':'float64'}
 DETAIL={'artist_key':'string','artist_label':'string','rank':'int64','user_id':'int64','plays':'int64','distinct_tracks':'int64','most_played_track_key':'string','most_played_track_label':'string','most_played_track_plays':'int64','most_played_track_share':'float64'}
 
@@ -37,7 +37,8 @@ def compare_artists(rows,top_n=10):
     for artist,group in rows.groupby('artist_key',sort=True):
         ac=accounts[accounts.artist_key==artist]; top=ac.head(top_n)
         total=int(group.play_count.sum()); heavy=int(top.play_count.sum())
-        result.append([artist,group.artist_label.iloc[0],total,len(ac),heavy,len(top),heavy/total])
+        # Share the top accounts would hold if every account played equally: the arithmetic floor for this audience size.
+        result.append([artist,group.artist_label.iloc[0],total,len(ac),heavy,len(top),heavy/total,len(top)/len(ac)])
     return table(result,COMPARE)
 
 def remaining_activity(rows,top_n=10):

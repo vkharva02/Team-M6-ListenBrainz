@@ -27,7 +27,7 @@ def render_comparison(comparison_table,remaining_table_or_none,context):
     display['artist_label']=display.artist_label.fillna(display.selected_label)
     for c in ['total_plays','distinct_accounts','top_account_plays','top_account_count']: display[c]=display[c].fillna(0).astype('int64')
     display['Observation']=inactive.map({True:'No observed activity in selected dates.',False:'Observed activity'})
-    columns=['artist_label','total_plays','distinct_accounts','top_account_plays','top_account_count','top_10_share']
+    columns=['artist_label','total_plays','distinct_accounts','top_account_plays','top_account_count','top_10_share','equal_listening_top_10_share']
     if remaining_table_or_none is not None:
         display=display.merge(remaining_table_or_none[['artist_key','remaining_plays','remaining_accounts']],on='artist_key',how='left')
         for c in ['remaining_plays','remaining_accounts']: display[c]=display[c].fillna(0).astype('int64')
@@ -36,7 +36,10 @@ def render_comparison(comparison_table,remaining_table_or_none,context):
             st.info('For artists with zero remaining activity, original top accounts accounted for all observed activity.')
     columns+=['Observation']
     display['top_10_share']=display.top_10_share.map(lambda x:'N/A' if pd.isna(x) else f'{x:.1%}')
-    st.dataframe(display[columns].rename(columns={'artist_label':'Artist','total_plays':'Total plays','distinct_accounts':'Distinct accounts','top_account_plays':'Top-account plays','top_account_count':'Top-account count','top_10_share':'Original top-10 share','remaining_plays':'Remaining plays','remaining_accounts':'Remaining accounts'}),hide_index=True,width='stretch')
+    display['equal_listening_top_10_share']=display.equal_listening_top_10_share.map(lambda x:'N/A' if pd.isna(x) else f'{x:.1%}')
+    st.dataframe(display[columns].rename(columns={'artist_label':'Artist','total_plays':'Total plays','distinct_accounts':'Distinct accounts','top_account_plays':'Top-account plays','top_account_count':'Top-account count','top_10_share':'Original top-10 share','equal_listening_top_10_share':'Equal-listening top-10 share','remaining_plays':'Remaining plays','remaining_accounts':'Remaining accounts'}),hide_index=True,width='stretch')
+    st.caption('Equal-listening top-10 share: the top-10 share this artist would show if every account played the same amount (10 divided by the accounts, at most 100%). '
+               'It is the lowest the top-10 share can be for this audience size. The closer the two shares are, the more the top-10 share is set by the small audience, not by heavy listeners; with 10 or fewer accounts both are always 100%.')
     with st.expander('How concentration is calculated'):
         st.write('Rank accounts by plays, with numeric account ID breaking ties. Take up to 10 accounts. Their plays divided by all original plays is the original top-10 share. Exclusion never changes that denominator or the original ranking.')
         for row in display.itertuples():

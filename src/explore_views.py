@@ -64,7 +64,12 @@ def patterns_panel(rows, context):
     summary = single_song_summary(rows, context.selected_artists)
     display = summary.copy()
     display['single_song_share'] = display.single_song_share.map(percent)
-    st.dataframe(display.rename(columns={'artist_key': 'Artist', 'all_accounts': 'All accounts', 'single_song_accounts': 'Single-song accounts', 'one_play_accounts': 'One-play accounts', 'repeat_single_song_accounts': 'Repeat single-song accounts', 'single_song_share': 'Single-song share'}), hide_index=True, width='stretch')
+    display['single_song_share_range'] = [('Undefined' if pd.isna(low) else f'{low:.1%} to {high:.1%}')
+                                          for low, high in zip(summary.single_song_share_low, summary.single_song_share_high)]
+    display = display.drop(columns=['single_song_share_low', 'single_song_share_high'])
+    st.dataframe(display.rename(columns={'artist_key': 'Artist', 'all_accounts': 'All accounts', 'single_song_accounts': 'Single-song accounts', 'one_play_accounts': 'One-play accounts', 'repeat_single_song_accounts': 'Repeat single-song accounts', 'single_song_share': 'Single-song share', 'single_song_share_range': 'Single-song share range (95%)'}), hide_index=True, width='stretch')
+    st.caption('Single-song share range (95%): the shares that are consistent with what we observed, given how many accounts there are. '
+               'Few accounts give a wide range, so the share says little; for example, one account always shows 0% or 100%, with a range of about 21% to 100%.')
     export_table(summary, context, 'audience_patterns')
     artist = focus_artist(context, 'cohort_artist')
     cohort = repeated_single_song(rows, artist)
