@@ -52,4 +52,3 @@ Decision: whether a Lady Gaga report includes five reviewed collaboration credit
 | 24-42 | Label the six-credit scope and its sixty-eight additional plays and thirty-eight additional accounts. Keep the one-extract warning with the result. This supports a clearly scoped report; it does not measure total fan reach or campaign impact. |
 | 42-58 | Next, confirm track-level credits and promotional rights with the label's metadata owner, then put the paired scopes in the report. Use authorized platform evidence for spending decisions. Try the same workflow with your own artist and reporting brief. |
 | 58-60 | Silent chapter transition. |
-
