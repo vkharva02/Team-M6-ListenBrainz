@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-12-01T04:38:14.042331+00:00",
+  "status": "prepared_encoding_bridge_verified_NOT_R7",
+  "is_R7_original_run": false,
+  "method": "Independent standard-library HTML/Unicode normalization then DuckDB full two-way weighted-row EXCEPT ALL. No app modules imported.",
+  "compared_versions": [
+    "20261019-v1",
+    "20261019-v2"
+  ],
+  "weighted_row_mismatch_count": 0,
+  "totals_columns": [
+    "weighted_rows",
+    "summed_plays",
+    "distinct_accounts"
+  ],
+  "totals": {
+    "before": [
+      2967629,
+      3982075,
+      24168
+    ],
+    "after": [
+      2967569,
+      3982075,
+      24168
+    ]
+  },
+  "gaga_six_credit_group": {
+    "before": [
+      1172,
+      478
+    ],
+    "after": [
+      1173,
+      479
+    ]
+  },
+  "gaga_added_source_labels": [
+    {
+      "original": "Lady Gaga &amp; Bradley Cooper",
+      "canonical": "Lady Gaga & Bradley Cooper",
+      "plays": 1,
+      "accounts": 1
+    }
+  ],
+  "source_sha256_recorded_in_manifest_but_not_checked_against_missing_raw": "6013599005137266cea9ddbfc92eb1d24106298c4a7744f1f695a983735a0085",
+  "limits": "This checks only the encoding correction from prepared v1 to v2. Both remain derived inputs until the original publisher file is supplied."
+}

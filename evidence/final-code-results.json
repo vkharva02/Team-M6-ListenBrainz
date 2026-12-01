@@ -1,0 +1,492 @@
+{
+  "checked_on": "2026-11-30",
+  "prepared_version": "20261019-v2",
+  "source": "Committed weighted prepared Parquet, not the original publisher JSONL; R7 original-file run remains pending.",
+  "app_commit": "a996ae411ca234ca553a3e855fe3727d2a078981",
+  "first_day_utc": "2026-09-20",
+  "last_day_utc": "2026-10-19",
+  "overview": [
+    {
+      "artist_key": "Taylor Swift",
+      "artist_label": "Taylor Swift",
+      "total_plays": 3397,
+      "distinct_accounts": 570,
+      "top_account_plays": 1557,
+      "top_account_count": 10,
+      "top_10_share": 0.4583455991,
+      "equal_listening_top_10_share": 0.0175438596,
+      "original_plays_per_account": 5.9596491228,
+      "observation": "Observed activity",
+      "top_ten_exclusion_applied": true,
+      "remaining_plays": 1840,
+      "remaining_accounts": 560
+    },
+    {
+      "artist_key": "BTS",
+      "artist_label": "BTS",
+      "total_plays": 177913,
+      "distinct_accounts": 727,
+      "top_account_plays": 19204,
+      "top_account_count": 10,
+      "top_10_share": 0.1079403978,
+      "equal_listening_top_10_share": 0.0137551582,
+      "original_plays_per_account": 244.7221458047,
+      "observation": "Observed activity",
+      "top_ten_exclusion_applied": true,
+      "remaining_plays": 158709,
+      "remaining_accounts": 717
+    },
+    {
+      "artist_key": "Mitski",
+      "artist_label": "Mitski",
+      "total_plays": 517,
+      "distinct_accounts": 195,
+      "top_account_plays": 177,
+      "top_account_count": 10,
+      "top_10_share": 0.3423597679,
+      "equal_listening_top_10_share": 0.0512820513,
+      "original_plays_per_account": 2.6512820513,
+      "observation": "Observed activity",
+      "top_ten_exclusion_applied": true,
+      "remaining_plays": 340,
+      "remaining_accounts": 185
+    },
+    {
+      "artist_key": "Waxahatchee",
+      "artist_label": "Waxahatchee",
+      "total_plays": 23,
+      "distinct_accounts": 14,
+      "top_account_plays": 19,
+      "top_account_count": 10,
+      "top_10_share": 0.8260869565,
+      "equal_listening_top_10_share": 0.7142857143,
+      "original_plays_per_account": 1.6428571429,
+      "observation": "Observed activity",
+      "top_ten_exclusion_applied": true,
+      "remaining_plays": 4,
+      "remaining_accounts": 4
+    },
+    {
+      "artist_key": "Lady Gaga",
+      "artist_label": "Lady Gaga",
+      "total_plays": 1105,
+      "distinct_accounts": 441,
+      "top_account_plays": 319,
+      "top_account_count": 10,
+      "top_10_share": 0.2886877828,
+      "equal_listening_top_10_share": 0.022675737,
+      "original_plays_per_account": 2.5056689342,
+      "observation": "Observed activity",
+      "top_ten_exclusion_applied": true,
+      "remaining_plays": 786,
+      "remaining_accounts": 431
+    },
+    {
+      "artist_key": "Arcade Fire",
+      "artist_label": "Arcade Fire",
+      "total_plays": 237,
+      "distinct_accounts": 106,
+      "top_account_plays": 110,
+      "top_account_count": 10,
+      "top_10_share": 0.4641350211,
+      "equal_listening_top_10_share": 0.0943396226,
+      "original_plays_per_account": 2.2358490566,
+      "observation": "Observed activity",
+      "top_ten_exclusion_applied": true,
+      "remaining_plays": 127,
+      "remaining_accounts": 96
+    }
+  ],
+  "observation_context": [
+    {
+      "artist_key": "Taylor Swift",
+      "plays": 3397,
+      "peak_day": "2026-10-18T00:00:00.000",
+      "peak_day_plays": 3232,
+      "peak_day_share": 0.9514277304,
+      "observed_days": 21,
+      "heavy_account_days": 0,
+      "heavy_account_day_plays": 0
+    },
+    {
+      "artist_key": "BTS",
+      "plays": 177913,
+      "peak_day": "2026-10-18T00:00:00.000",
+      "peak_day_plays": 172979,
+      "peak_day_share": 0.9722673442,
+      "observed_days": 6,
+      "heavy_account_days": 16,
+      "heavy_account_day_plays": 24273
+    },
+    {
+      "artist_key": "Mitski",
+      "plays": 517,
+      "peak_day": "2026-10-18T00:00:00.000",
+      "peak_day_plays": 487,
+      "peak_day_share": 0.9419729207,
+      "observed_days": 3,
+      "heavy_account_days": 0,
+      "heavy_account_day_plays": 0
+    },
+    {
+      "artist_key": "Waxahatchee",
+      "plays": 23,
+      "peak_day": "2026-10-18T00:00:00.000",
+      "peak_day_plays": 22,
+      "peak_day_share": 0.9565217391,
+      "observed_days": 2,
+      "heavy_account_days": 0,
+      "heavy_account_day_plays": 0
+    },
+    {
+      "artist_key": "Lady Gaga",
+      "plays": 1105,
+      "peak_day": "2026-10-18T00:00:00.000",
+      "peak_day_plays": 1040,
+      "peak_day_share": 0.9411764706,
+      "observed_days": 15,
+      "heavy_account_days": 0,
+      "heavy_account_day_plays": 0
+    },
+    {
+      "artist_key": "Arcade Fire",
+      "plays": 237,
+      "peak_day": "2026-10-18T00:00:00.000",
+      "peak_day_plays": 201,
+      "peak_day_share": 0.8481012658,
+      "observed_days": 13,
+      "heavy_account_days": 0,
+      "heavy_account_day_plays": 0
+    }
+  ],
+  "single_song": [
+    {
+      "artist_key": "Mitski",
+      "all_accounts": 195,
+      "single_song_accounts": 140,
+      "one_play_accounts": 119,
+      "repeat_single_song_accounts": 21,
+      "single_song_share": 0.7179487179,
+      "single_song_share_low": 0.6510484292,
+      "single_song_share_high": 0.7764275114,
+      "repeat_single_song_share": 0.1076923077
+    }
+  ],
+  "gaga_reviewed_credits": [
+    "Lady Gaga",
+    "Lady Gaga, Bruno Mars",
+    "Lady Gaga / Bradley Cooper",
+    "Lady Gaga & Bruno Mars",
+    "Lady Gaga & Bradley Cooper",
+    "Lady Gaga, Bradley Cooper"
+  ],
+  "gaga_group": [
+    {
+      "artist_key": "Lady Gaga",
+      "artist_label": "Lady Gaga",
+      "total_plays": 1173,
+      "distinct_accounts": 479,
+      "top_account_plays": 320,
+      "top_account_count": 10,
+      "top_10_share": 0.2728047741,
+      "equal_listening_top_10_share": 0.0208768267
+    }
+  ],
+  "gaga_contributions": [
+    {
+      "credit": "Lady Gaga, Bruno Mars",
+      "plays": 34,
+      "accounts": 29,
+      "new_accounts": 19,
+      "top_account_plays": 3,
+      "top_account_share": 0.0882352941,
+      "first_playback_day": "2026-10-17T00:00:00.000",
+      "last_playback_day": "2026-10-18T00:00:00.000"
+    },
+    {
+      "credit": "Lady Gaga / Bradley Cooper",
+      "plays": 0,
+      "accounts": 0,
+      "new_accounts": 0,
+      "top_account_plays": 0,
+      "top_account_share": null,
+      "first_playback_day": null,
+      "last_playback_day": null
+    },
+    {
+      "credit": "Lady Gaga & Bruno Mars",
+      "plays": 15,
+      "accounts": 14,
+      "new_accounts": 11,
+      "top_account_plays": 2,
+      "top_account_share": 0.1333333333,
+      "first_playback_day": "2026-10-16T00:00:00.000",
+      "last_playback_day": "2026-10-18T00:00:00.000"
+    },
+    {
+      "credit": "Lady Gaga & Bradley Cooper",
+      "plays": 12,
+      "accounts": 9,
+      "new_accounts": 7,
+      "top_account_plays": 2,
+      "top_account_share": 0.1666666667,
+      "first_playback_day": "2026-10-16T00:00:00.000",
+      "last_playback_day": "2026-10-18T00:00:00.000"
+    },
+    {
+      "credit": "Lady Gaga, Bradley Cooper",
+      "plays": 7,
+      "accounts": 6,
+      "new_accounts": 1,
+      "top_account_plays": 2,
+      "top_account_share": 0.2857142857,
+      "first_playback_day": "2026-10-17T00:00:00.000",
+      "last_playback_day": "2026-10-18T00:00:00.000"
+    }
+  ],
+  "arcade_30_day_group": [
+    {
+      "artist_key": "Arcade Fire",
+      "artist_label": "Arcade Fire",
+      "total_plays": 243,
+      "distinct_accounts": 110,
+      "top_account_plays": 110,
+      "top_account_count": 10,
+      "top_10_share": 0.4526748971,
+      "equal_listening_top_10_share": 0.0909090909
+    }
+  ],
+  "opening_record_inspection": [
+    {
+      "playback_day_utc": "2026-10-17T00:00:00.000",
+      "artist_key": "BTS",
+      "artist_label": "BTS",
+      "user_id": 139798,
+      "track_key": "[\"BTS\",\"Aliens\"]",
+      "track_label": "Aliens",
+      "play_count": 1
+    },
+    {
+      "playback_day_utc": "2026-10-17T00:00:00.000",
+      "artist_key": "BTS",
+      "artist_label": "BTS",
+      "user_id": 139798,
+      "track_key": "[\"BTS\",\"Body to Body\"]",
+      "track_label": "Body to Body",
+      "play_count": 1
+    },
+    {
+      "playback_day_utc": "2026-10-17T00:00:00.000",
+      "artist_key": "BTS",
+      "artist_label": "BTS",
+      "user_id": 139798,
+      "track_key": "[\"BTS\",\"FYA\"]",
+      "track_label": "FYA",
+      "play_count": 1
+    },
+    {
+      "playback_day_utc": "2026-10-17T00:00:00.000",
+      "artist_key": "BTS",
+      "artist_label": "BTS",
+      "user_id": 139798,
+      "track_key": "[\"BTS\",\"Like Animals\"]",
+      "track_label": "Like Animals",
+      "play_count": 1
+    }
+  ],
+  "opening_record_interpretation": "Each shown row is a weighted day/credit/account/track aggregate. It is not one person, one real-time play, or an independently verified continuous listening session. 6,056 BTS plays on one day require caution about imported/repeated submissions, not a bot label.",
+  "arcade_all_dates_group": [
+    {
+      "artist_key": "Arcade Fire",
+      "artist_label": "Arcade Fire",
+      "total_plays": 2014,
+      "distinct_accounts": 127,
+      "top_account_plays": 1723,
+      "top_account_count": 10,
+      "top_10_share": 0.8555114201,
+      "equal_listening_top_10_share": 0.0787401575
+    }
+  ],
+  "arcade_all_dates_contributions": [
+    {
+      "credit": "The Arcade Fire",
+      "plays": 352,
+      "accounts": 4,
+      "new_accounts": 3,
+      "top_account_plays": 326,
+      "top_account_share": 0.9261363636,
+      "first_playback_day": "2007-01-09T00:00:00.000",
+      "last_playback_day": "2026-10-18T00:00:00.000"
+    },
+    {
+      "credit": "Arcade Fire, Owen Pallett",
+      "plays": 4,
+      "accounts": 4,
+      "new_accounts": 3,
+      "top_account_plays": 1,
+      "top_account_share": 0.25,
+      "first_playback_day": "2026-10-18T00:00:00.000",
+      "last_playback_day": "2026-10-18T00:00:00.000"
+    },
+    {
+      "credit": "Arcade Fire & Owen Pallett",
+      "plays": 1,
+      "accounts": 1,
+      "new_accounts": 0,
+      "top_account_plays": 1,
+      "top_account_share": 1.0,
+      "first_playback_day": "2026-10-18T00:00:00.000",
+      "last_playback_day": "2026-10-18T00:00:00.000"
+    }
+  ],
+  "nora_daily": [
+    {
+      "playback_day_utc": "2026-10-17T00:00:00.000",
+      "prepared_rows": 1,
+      "plays": 1.0,
+      "accounts": 1
+    },
+    {
+      "playback_day_utc": "2026-10-18T00:00:00.000",
+      "prepared_rows": 19,
+      "plays": 22.0,
+      "accounts": 14
+    }
+  ],
+  "nora_all_artist_period_accounts": [
+    69,
+    24161
+  ],
+  "arcade_nearby_credits": [
+    {
+      "artist_key": "Ashe",
+      "accounts": 110
+    },
+    {
+      "artist_key": "Grimes",
+      "accounts": 110
+    },
+    {
+      "artist_key": "J-hOpE, GloRilla",
+      "accounts": 110
+    },
+    {
+      "artist_key": "Nothing But Thieves",
+      "accounts": 110
+    },
+    {
+      "artist_key": "Seether",
+      "accounts": 110
+    },
+    {
+      "artist_key": "The Cardigans",
+      "accounts": 110
+    },
+    {
+      "artist_key": "Yeat",
+      "accounts": 110
+    },
+    {
+      "artist_key": "3 Doors Down",
+      "accounts": 109
+    },
+    {
+      "artist_key": "5 Seconds of Summer",
+      "accounts": 109
+    },
+    {
+      "artist_key": "Alex Warren",
+      "accounts": 109
+    },
+    {
+      "artist_key": "Beastie Boys",
+      "accounts": 109
+    },
+    {
+      "artist_key": "Die drei ???",
+      "accounts": 109
+    },
+    {
+      "artist_key": "George Michael",
+      "accounts": 109
+    },
+    {
+      "artist_key": "Eve",
+      "accounts": 108
+    },
+    {
+      "artist_key": "Kali Uchis",
+      "accounts": 108
+    },
+    {
+      "artist_key": "MF DOOM",
+      "accounts": 108
+    },
+    {
+      "artist_key": "Portishead",
+      "accounts": 108
+    },
+    {
+      "artist_key": "Rush",
+      "accounts": 108
+    },
+    {
+      "artist_key": "Tove Lo",
+      "accounts": 108
+    },
+    {
+      "artist_key": "XXXTENTACION",
+      "accounts": 108
+    },
+    {
+      "artist_key": "Chevelle",
+      "accounts": 107
+    },
+    {
+      "artist_key": "Lynyrd Skynyrd",
+      "accounts": 107
+    },
+    {
+      "artist_key": "Neil Young",
+      "accounts": 107
+    },
+    {
+      "artist_key": "Yes",
+      "accounts": 107
+    },
+    {
+      "artist_key": "bbno$",
+      "accounts": 107
+    },
+    {
+      "artist_key": "Arcade Fire",
+      "accounts": 106
+    },
+    {
+      "artist_key": "Charlie Puth",
+      "accounts": 106
+    },
+    {
+      "artist_key": "Elliott Smith",
+      "accounts": 106
+    },
+    {
+      "artist_key": "Justin Timberlake",
+      "accounts": 106
+    },
+    {
+      "artist_key": "Nelly Furtado",
+      "accounts": 106
+    },
+    {
+      "artist_key": "The Notorious B.I.G.",
+      "accounts": 106
+    }
+  ],
+  "uncached_selected_load_and_evidence_seconds": 0.521,
+  "scope_limits": [
+    "No hosted browser verification in this run.",
+    "No original-source verification; no market or campaign inference.",
+    "Elapsed time is local, not a hosted latency guarantee."
+  ]
+}

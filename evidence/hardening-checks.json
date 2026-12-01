@@ -1,0 +1,233 @@
+{
+  "checked_on": "2026-11-30",
+  "method": "Streamlit AppTest over actual committed data; download bytes captured at the real export function. No native/hosted browser claim.",
+  "elapsed_seconds": 15.311,
+  "checks": [
+    {
+      "check": "Opening example reaches real data",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "Taylor Swift/BTS; no viewer login exercised by this in-process check."
+    },
+    {
+      "check": "Workspace cycle 1: Overview",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 1: Remaining listeners",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 1: Daily activity",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 1: Audience patterns",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 1: Exclusion sensitivity",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 1: Compare periods",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 1: Credit groups",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 2: Overview",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 2: Remaining listeners",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 2: Daily activity",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 2: Audience patterns",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 2: Exclusion sensitivity",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 2: Compare periods",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 2: Credit groups",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 3: Overview",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 3: Remaining listeners",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 3: Daily activity",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 3: Audience patterns",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 3: Exclusion sensitivity",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 3: Compare periods",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Workspace cycle 3: Credit groups",
+      "kind": "heavy everyday use",
+      "passed": true,
+      "detail": "No exception/error after real-data rerun."
+    },
+    {
+      "check": "Listener selection and open detail agree",
+      "kind": "consistency",
+      "passed": true,
+      "detail": "Open table follows the selector without another button press."
+    },
+    {
+      "check": "Overview CSV includes displayed retained values",
+      "kind": "consistency",
+      "passed": true,
+      "detail": "Taylor Swift CSV1840plays/560accounts; explicit exclusion flag."
+    },
+    {
+      "check": "Unknown literal search preserves selection",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "No matches message, current selection retained."
+    },
+    {
+      "check": "Incomplete date range explained",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "No misleading results are calculated."
+    },
+    {
+      "check": "No artists selected",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "Instruction shown instead of a result."
+    },
+    {
+      "check": "Tiny top-ten share explained",
+      "kind": "tiny groups",
+      "passed": true,
+      "detail": "One-account exact credit100% has explicit arithmetic context."
+    },
+    {
+      "check": "Tiny single-song share contextualized",
+      "kind": "tiny groups",
+      "passed": true,
+      "detail": "Conditional range and missing-coverage limitation shown."
+    },
+    {
+      "check": "Empty date selection: Overview",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "2005-02-13 selected; no raw errors."
+    },
+    {
+      "check": "Empty date selection: Remaining listeners",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "2005-02-13 selected; no raw errors."
+    },
+    {
+      "check": "Empty date selection: Daily activity",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "2005-02-13 selected; no raw errors."
+    },
+    {
+      "check": "Empty date selection: Audience patterns",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "2005-02-13 selected; no raw errors."
+    },
+    {
+      "check": "Empty date selection: Exclusion sensitivity",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "2005-02-13 selected; no raw errors."
+    },
+    {
+      "check": "Empty date selection: Compare periods",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "2005-02-13 selected; no raw errors."
+    },
+    {
+      "check": "Empty date selection: Credit groups",
+      "kind": "unusual selections",
+      "passed": true,
+      "detail": "2005-02-13 selected; no raw errors."
+    }
+  ],
+  "data_problems": {
+    "automated_tests": "tests/test_prepare.py and tests/test_loader.py exercise missing, malformed and repeated identities; source data remains unverified.",
+    "version_bridge": "evidence/data-version-change.json checks encoding normalization against prior prepared data, not original publisher bytes."
+  },
+  "limitations": [
+    "Native browser control and screenshots unavailable in this run.",
+    "No concurrent hosted-user load test.",
+    "Original dump missing: R7 remains unexecuted.",
+    "Selection-control frontend Select all requires final native-browser confirmation."
+  ]
+}

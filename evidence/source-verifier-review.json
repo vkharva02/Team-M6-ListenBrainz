@@ -1,0 +1,54 @@
+{
+  "checked_at_utc": "2026-12-01T04:55:48.703176+00:00",
+  "reviewer": "Independent adversarial-review agent",
+  "scope": "Source inspection, synthetic negative tests, prepared-version bridge and app-snapshot schema checks. This is NOT an original-publisher-file run and does NOT satisfy R7.",
+  "reviewed_file_sha256": {
+    "scripts/verify_original_data.py": "28fb62d3b732768c3fbcf2f4dae757e8497259180a68906ddfc0900206de4ec1",
+    "scripts/collect_app_comparison.py": "04578e17831f70e5a9d73f72d3eb537d2ac344ddea0cf4903cb36f387b587921",
+    "tests/test_original_verifier.py": "a8b8b066204ee549d24fb7cd5f86594456a37876c578ef6b236b1440619ef4a9"
+  },
+  "findings_repaired_and_rechecked": [
+    {
+      "risk": "A caller could override the expected SHA256 without marking synthetic input, potentially mislabelling a fixture as original data.",
+      "repair": "Non-synthetic calls must use the pinned dump2731 hash. CLI provides no override.",
+      "recheck": "Custom digest without synthetic=True is rejected; synthetic reports explicitly state NOT_R7."
+    },
+    {
+      "risk": "HTML encodings that decode to only whitespace differed from producer rejection rules.",
+      "repair": "Independent canonicalizer rejects the resulting empty artist label.",
+      "recheck": "Four nbsp/numeric-space/double-encoded-space cases pass expected rejection tests."
+    },
+    {
+      "risk": "Prepared comparison ignored artist_label and track_key, which could hide a split track identity despite unchanged title totals.",
+      "repair": "Reads all seven meaningful prepared columns and independently validates canonical artist labels and compact JSON track keys before weighted-row comparison.",
+      "recheck": "Negative fixture with split/incorrect track identity is rejected."
+    },
+    {
+      "risk": "assert-based bridge mismatch check could disappear under optimized Python.",
+      "repair": "Explicit ValueError on a mismatch.",
+      "recheck": "Code inspection and successful current full weighted-row bridge run."
+    },
+    {
+      "risk": "List-valued credit contributions did not fit scalar-field snapshot addressing.",
+      "repair": "Whole-result addressing supports complete ordered contribution lists.",
+      "recheck": "Actual294-field snapshot maps to independent structures and agrees on prepared data."
+    }
+  ],
+  "checks": {
+    "synthetic_verifier_tests": {
+      "command": ".venv/bin/python -m pytest -q tests/test_original_verifier.py",
+      "passed": 14,
+      "duration_seconds": 0.26
+    },
+    "no_app_imports_in_independent_verifier": true,
+    "publisher_sha256_pin": "6013599005137266cea9ddbfc92eb1d24106298c4a7744f1f695a983735a0085",
+    "prepared_bridge_weighted_row_mismatches": 0,
+    "prepared_bridge_is_R7": false,
+    "actual_app_snapshot_fields_compared_on_prepared_input": 294,
+    "app_snapshot_schema_and_values_agree": true,
+    "snapshot_check_is_R7": false,
+    "further_guards": "Prepared IDs/counts must be positive integers; malformed snapshot rows fail cleanly; booleans cannot compare equal to numeric app values."
+  },
+  "remaining_requirement": "Original dump2731 member and its honest download provenance are still missing. Do not claim original-source recomputation, raw-to-prepared verification, or R7 completion until the pinned original file is supplied and the CLI comparisons are actually run.",
+  "conclusion": "No critical false-verification risk remains in the reviewed normal CLI paths after the fixes above. Unit/snapshot/bridge results remain explicitly separate from the blocked original-source requirement."
+}

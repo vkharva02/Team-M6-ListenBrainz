@@ -1,0 +1,9 @@
+{
+  "command": ".venv/bin/python -m pytest -q",
+  "checked_at_utc": "2026-12-01T04:55:58.861865+00:00",
+  "returncode": 0,
+  "stdout": "........................................................................ [ 85%]\n............                                                             [100%]\n84 passed in 5.68s\n",
+  "stderr": "",
+  "elapsed_seconds": 6.384,
+  "scope": "Serialized final-code test run. Prior concurrent AppTest runs had transient controller timeouts; failures were not hidden or fixed by increasing timeouts."
+}

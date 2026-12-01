@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-01T04:29:54.831663+00:00",
+  "checked_at_utc": "2026-12-01T04:56:35.161016+00:00",
   "reviewer": "Independent adversarial-review agent, separate from implementing agent",
   "base_commit_at_review": "676edc36de613ba327e59a7782e0ad0bbc291fca",
   "tested_source_sha256": {
@@ -7,7 +7,7 @@
     "src/analysis.py": "4b4781f7e6950e1ffee12f67eb3721325dd08e3c0760c5180965c0c74fec08d2",
     "src/contracts.py": "6f3cb79688013891b89eff0a8187e8fa1c90f7455ce6ef62ac554ecbacd77aac",
     "src/explore.py": "a92f36e33ef85b57377d075ff4c02cd254e3869b2b3aef863affea71c59a68a1",
-    "src/explore_views.py": "56f9f0bdc899113de3266716434b46fc72d506264cb774b7e466499dd6859aaa",
+    "src/explore_views.py": "d0a708c39d95ed1b0bc3da9b22bd9af8ccb0edbc778a51737cb1962d7bf4146b",
     "src/load_data.py": "be8376c23f8f6ae3594d33ba59c8c5f960c4f7d9b6aae3875d81bbab36ce9b09",
     "src/prepare_data.py": "3429aec1042a9bb9adda82bb95768ee26b5866a3013d832e782ebb1f7c8e1f24",
     "src/process_memory.py": "fe5a919ad4a95c8dc3b38324866bebf7ba5ca4436e68bb12dc224ee60fd9a593",
@@ -69,7 +69,27 @@
     "mutations_caught": 14,
     "mutations_attempted": 14,
     "mutation_record": "evidence/mutation-checks.json",
-    "mutation_method": "Source snapshots copied into disposable directories. Tests must fail assertions with exit1; collection errors are rejected, not counted as catches."
+    "mutation_method": "Source snapshots copied into disposable directories. Tests must fail assertions with exit1; collection errors are rejected, not counted as catches.",
+    "concurrent_full_suite_attempt": {
+      "command": ".venv/bin/python -m pytest -q",
+      "result": "1 AppTest timeout in test_dashboard_flow;83 passed. Implementing agent concurrently observed timeout in a different UI test. No numeric assertion mismatch.",
+      "status": "Followed by focused17-pass recheck and final serialized84-pass suite. Concurrent runner timing contention is consistent with observations, but no claim of proven cause is made. No timeout thresholds changed."
+    },
+    "focused_after_timeout": {
+      "command": ".venv/bin/python -m pytest -q tests/test_dashboard.py::test_dashboard_flow tests/test_final_app.py::test_unequal_periods_do_not_present_raw_total_percentage_as_comparable tests/test_adversarial_review.py::test_period_difference_uses_selected_period_counts tests/test_original_verifier.py",
+      "result": "17 passed in0.75s",
+      "exit_code": 0
+    },
+    "latest_local_real_data_panels": [
+      "Waxahatchee Remaining listeners rendered and the one-play/100% share caveat was asserted present.",
+      "Waxahatchee Compare periods rendered without app.exception or app.error."
+    ],
+    "final_serialized_full_suite": {
+      "result": "84 passed in5.68s",
+      "exit_code": 0,
+      "evidence": "evidence/final-tests.json",
+      "executor": "Implementing agent, serialized after independent test processes completed. Actual stdout/timestamps retained in referenced record."
+    }
   },
   "limitations": [
     "No real-browser or public hosted-app interactions performed by this reviewer; AppTest is not a substitute for the required final hosted screenshot and video checks.",
@@ -77,5 +97,5 @@
     "No cloud concurrency, long-running production capacity, future uptime or final video verification is claimed.",
     "This audit does not certify final PDFs, response letter or all required feedback points. It reports the tested application fixes."
   ],
-  "conclusion": "Two independently reproduced production state bugs were repaired and their rechecks pass. No additional production break was found in the exercised updated local app. All14 intentional calculation errors were caught. Remaining hosted/source-data requirements are explicit."
+  "conclusion": "Two independently reproduced production state bugs were repaired and their rechecks pass. No additional production break was found in the exercised updated local app. All14 intentional calculation errors were caught. Final serialized full suite passed84tests; prior concurrent-run timing failures are retained transparently. Hosted-browser and original-source requirements remain separate."
 }

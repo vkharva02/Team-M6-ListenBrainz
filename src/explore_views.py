@@ -45,6 +45,7 @@ def no_activity_message(context, artist):
 def remaining_panel(rows, context):
     st.subheader('Listeners beyond the original top 10')
     st.write('Inspect the retained audience. The original ten are removed once; they are not replaced or excluded again.')
+    st.caption('One observed play gives an account a 100% track share automatically. A high share in a small extract does not establish a listening preference.')
     artist = focus_artist(context, 'remaining_artist')
     detail = account_profiles(rows, artist, remaining=True)
     a, b = st.columns(2)
@@ -136,6 +137,8 @@ def periods_panel(first_rows, second_rows, context, second_dates):
         st.info('The periods overlap: some listening activity contributes to both columns.')
     comparison = period_comparison(first_rows, second_rows, context.selected_artists,
                                    (context.first_day, context.last_day), second_dates)
+    if ((comparison.period_1_accounts <= 10) | (comparison.period_2_accounts <= 10)).any():
+        st.warning('At least one period has ten or fewer observed accounts. A percentage difference may be driven by very few accounts or a missing observation day; inspect both counts before interpreting it.')
     shown = comparison.copy()
     for col in ['plays_change', 'accounts_change']:
         shown[col] = shown[col].map(percent)

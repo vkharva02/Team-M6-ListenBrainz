@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-12-01T04:43:31.404696+00:00",
+  "status": "blocked_missing_original_file",
+  "is_R7_original_run": false,
+  "required_original_member": "listenbrainz-listens-dump-2731-20261019-000003-incremental/listens/2026/10.listens",
+  "expected_sha256": "6013599005137266cea9ddbfc92eb1d24106298c4a7744f1f695a983735a0085",
+  "download_date": null,
+  "raw_source_size_bytes": null,
+  "actual_original_file_check_output": null,
+  "where_to_get": "A saved unchanged copy of publisher dump2731 (2026-10-19), extracted to listens/2026/10.listens; ask the original downloader/team backup. The course downloader chooses newest available dump, which would not verify this app.",
+  "command_when_recovered": "uv run python -m scripts.verify_original_data --raw /path/to/listens/2026/10.listens --downloaded-on YYYY-MM-DD --compare-prepared prepared/20261019-v2 --compare-app evidence/app-result-snapshot.json",
+  "collect_app_values_first": "uv run python -m scripts.collect_app_comparison",
+  "implemented": "Independent streaming verifier plus tests. Synthetic fixture tests and prepared-data bridge audits do not satisfy R7.",
+  "needed_from_team": "Original file/archive path or link, and an honest record of its download date (if recoverable). Do not invent a date."
+}
