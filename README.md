@@ -1,139 +1,193 @@
-# ListenBrainz audience analysis
+# ListenBrainz audience analysis - Team M6 final product
 
-**Public app (no sign-in): https://team-m6-listenbrainz.streamlit.app/**
+**Public app:** https://team-m6-listenbrainz.streamlit.app/
 
-The GitHub repository remains private. See the [public browser verification](evidence/public-verification.md) for hosted results and genuine screenshots.
+**Final status: working handoff, not ready to submit.** The required app fixes are
+implemented and tested. Original-publisher-file verification (R7) still needs the
+saved source file. The team will supply the real browser-address-bar recording
+required by R6. See [FINAL_STATUS.md](FINAL_STATUS.md) for the exact remaining work.
 
-Help an independent label's catalog analyst decide which audience patterns to
-investigate before planning a campaign. Compare observed reach with heavy-account
-concentration, then inspect whether accounts replay one track or explore a catalog.
-Use this evidence alongside the label's own reports: it cannot establish market
-reach, bot activity, campaign impact, or contactable audiences.
+An independent-label catalog analyst can use this app to decide which credit
+scope belongs in a listening report, inspect heavy-account dependence and check
+single-song activity before choosing what to investigate. For an analyst manually
+reconciling ListenBrainz credit CSVs in Excel, the app provides an exact-credit
+baseline and a reviewed account union without double counting. This is a proposed
+switch for that task, not evidence of adoption or a replacement for authorized
+platform reports, rights checks or campaign evaluation.
 
-**Start here:** [Team review guide](TEAM_REVIEW.md) · [Project file map](docs/README.md) · [Submission checklist](SUBMISSION_CHECKLIST.md)
+## Final deliverables and navigation
 
-**Live app:** [Open the public Streamlit dashboard](https://team-m6-listenbrainz.streamlit.app/).
-It uses `main`, `dashboard.py`, Python 3.14 and committed prepared data; no app
-login, secrets or external database are required.
+- [Validation PDF](validation.pdf): Design, Cases, Results, Tests and hardening.
+  [Editable source](validation.md). R7's unexecuted original-file check is explicit.
+- [Response letter](response-letter.pdf): R1-R11 and O1-O8, with point-level evidence.
+  [Editable source](response-letter.md).
+- [Five-minute AI-narrated demo](demo.mp4), newly recorded from the final public app.
+  [Timed script](demo-final-script.md) and [media checks](evidence/demo-verification.json).
+  The actual address-bar clip remains a team action; the old
+  [MVP YouTube video](https://youtu.be/GcXLDQwKaX4) is historical, not the final video.
+- [Independent review](evidence/independent-review.json),
+  [final test run](evidence/final-tests.json),
+  [public final checks](evidence/public-final-checks.json),
+  [file map](docs/README.md), [team review](TEAM_REVIEW.md),
+  [submission checklist](SUBMISSION_CHECKLIST.md).
 
-**Demo video:** [Watch the five-minute narrated demo on YouTube](https://youtu.be/GcXLDQwKaX4).
-The demo uses AI narration over recordings of the public app and follows a catalog
-analyst's research decision. Unlisted, five-minute playback was verified without
-signing in on November 8, 2026; see [verification](evidence/video-verification.md).
-See the [recording outline](demo-script.md).
+## Run the app and tests on a laptop
 
-**Validation:** [Read the complete PDF](validation.pdf) or edit
-[validation.md](validation.md). Section 2 includes all five member cases: Maya,
-Nora, Lena, Elena and Theo. [Case index](cases/README.md). Open interpretation
-improvements CR-11 to CR-14 are documented without claiming they are implemented.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), open a terminal
+in this repository and run these commands separately:
 
-To rebuild the PDF without adding authoring dependencies to the live app:
+```sh
+uv sync --locked --python 3.14
+uv run streamlit run dashboard.py
+```
+
+Open the local URL printed in the terminal. Stop with Ctrl+C. The app uses only
+committed prepared files; it needs no login, key, external database, sibling dataset
+repository or raw download. Local verification used Python 3.14.7. The Streamlit
+Community Cloud deployment uses `main`, `dashboard.py` and Python 3.14.
+
+Run all tests with:
+
+```sh
+uv run pytest -q
+```
+
+The final serialized recorded run passed **85 tests**. Prior concurrent AppTest
+controller timeouts are retained in the independent-review record; no test timeout
+was increased to obtain the final passing result.
+
+## Use the app
+
+Search for an exact artist credit or choose a labelled example on the opening
+screen. Select up to ten artists and inclusive UTC playback dates. Search returns
+at most 50 ranked matches plus existing selections. Select all is explicitly
+limited to ten shown options; it does not claim to select every search match.
+
+| Workspace | What it supports |
+|---|---|
+| Overview | Original plays/accounts, plays per observed account, top-ten concentration, optional retained counts and original-account track detail. |
+| Remaining listeners | Accounts after the original ten are removed once, readable column labels, pagination and a complete export. |
+| Credit groups | Exact baseline versus explicitly reviewed union, ordered credit contributions, candidate preview before inclusion, one-credit-per-line scope and scope differences. |
+| Compare periods | Both periods' counts/day lengths and differences. Percentage changes are undefined for zero baselines or unequal lengths; small counts and unknown coverage are explicit. |
+| Exclusion sensitivity | Original top 1/3/5/10 removal and majority-removal warnings. |
+| Daily activity | Weighted plays and distinct accounts per playback day; zero is no observation, not proof of no listening. |
+| Audience patterns | Original-audience single-song/one-play/repeat split, repeat share and complete repeat cohort. Small-count context is conditional, not market uncertainty. |
+
+Selected-result captions identify the actual dominant playback day. Heavy account-
+days remain counted and are not classified as bots. Grouping changes only the
+reviewed scope, not a global artist identity map. Reviewed selections persist
+across workspaces; open listener detail follows its selector. CSV exports preserve
+scope/dates/version; the Overview export includes selected zero rows and displayed
+retained values with an explicit exclusion flag. Integer counts use separators on
+screen; account identifiers and raw export values are preserved.
+
+## Data used by the final app
+
+The active version is **20261019-v2**, derived from the complete selected publisher
+increment `listenbrainz-listens-dump-2731-20261019-000003-incremental`.
+It contains **3,982,075 accepted listens**, **24,168 accounts** and **2,967,569
+weighted rows**. A row aggregates plays for a UTC playback day, exact canonical
+artist credit, account and track; sum `play_count`, not rows, for play totals.
+
+No accepted event in the selected increment was sampled out. Runtime v2 Parquet
+is approximately 56.7 MB. Raw JSON, unused attributes and the separate reference
+archive are not needed at runtime. Previous prepared v1 remains committed to
+reproduce the encoding-change audit; the app reads the `prepared/current` pointer,
+which selects v2.
+
+V2 decodes HTML entities and removes specified invisible formatting noise from
+artist credits, regrouping identical canonical rows. It preserves accepted plays
+and accounts; it does not automatically merge case-only names or collaborators.
+A full independent v1-to-v2 weighted-row audit found zero differences after the
+specified transformation. This is **not** proof that v1 equals the original file.
+
+Lady Gaga's six-credit example changed from 1,172 plays/478 accounts to
+**1,173/479**, because `Lady Gaga &amp; Bradley Cooper` contributes one play/account
+after decoding. Its exact baseline is unchanged at 1,105/441, so added scope is
+**68 plays and 38 accounts**. See [data change evidence](evidence/data-version-change.json).
+
+**One submission increment is not complete ListenBrainz history.** Submissions
+span October 18-19, 2026 UTC; observed playback bounds are February 13, 2005 through
+October 19, 2026 because histories may be imported. A 30-day playback selection does
+not establish 30 days of observation. Accounts are not verified people or a sample
+of the whole music market. No market reach, campus demand, bots, campaign impact,
+contactability or ownership is established by the counts.
+
+## Reproduce the evidence
+
+```sh
+uv run python -m scripts.validate_mvp
+uv run python -m scripts.validate_cases
+uv run python -m scripts.run_mutation_checks
+uv run python -m scripts.harden_final_app
+uv run python -m scripts.collect_app_comparison
+uv run python -m scripts.collect_final_evidence
+```
+
+The first two commands pass 15 and 14 independent prepared-data SQL/arithmetic
+checks. Mutation checks catch 14 deliberate errors in disposable copies; they do
+not edit the live app. The hardening command exercises 36 real-data AppTest checks,
+not a native/hosted browser. The app-comparison snapshot contains 294 actual app
+values across 19 result structures and is an input for comparison, not independent
+verification by itself.
+
+### R7: original file still needed
+
+The course dataset repository has download scripts and samples, not the saved
+original increment. Its downloader chooses the newest dump. Recover the unchanged
+`listens/2026/10.listens` member from the team's saved October 19 dump2731 archive.
+[Source status](evidence/source-data-status.json) records the pinned member hash
+and unknown download metadata. The exact publisher URL returned 404 during the
+recovery check; a newer dump would require changing and revalidating the app.
+
+Once the original file is available, record its true download date if known, then
+run the standalone independent verifier:
+
+```sh
+uv run python -m scripts.collect_app_comparison
+uv run python -m scripts.verify_original_data \
+  --raw /path/to/listens/2026/10.listens \
+  --downloaded-on YYYY-MM-DD \
+  --compare-prepared prepared/20261019-v2 \
+  --compare-app evidence/app-result-snapshot.json
+```
+
+Replace the path/date with actual provenance. If the download date cannot be
+recovered, omit that flag and report it unknown. The checker computes from
+original bytes without importing app code, checks source identity and only then
+compares prepared rows/app results. Synthetic tests, samples and the prepared
+encoding audit are explicitly not R7 completion. Do not claim a source check until
+the actual output is recorded and differences are resolved.
+
+### Rebuild the two PDFs
 
 ```sh
 uv run --with reportlab --with pypdf --with markdown-it-py python scripts/build_validation.py
 ```
 
-**Submission status:** the app, published demo and combined validation are available.
-November 8 checks passed: 37 tests, 15 independent MVP checks and 14 supplementary
-case checks. Team members must review the final materials, confirm the course
-submission deadline and upload the final repository ZIP. Each member separately
-submits their individual case PDF. See [submission checklist](SUBMISSION_CHECKLIST.md).
+Review the rendered pages. Final live screenshots are under `screenshots/final-*`;
+original individual MVP PDFs remain under `cases/` as historical sources. Authoring
+intermediates are ignored under `tmp/`. `change-requests.md` preserves the request
+history and distinguishes built final features from old case wording.
 
-Additional signed-out checks on November 7 confirmed all seven workspaces,
-listener/track detail and Mitski's independently checked counts. See
-[additional public checks](evidence/public-checks.json) and the
-[public screenshot](screenshots/public-mitski-patterns.png). Initial hosted
-interactions were slow; concurrent-user performance still needs review.
+## Submit and keep available
 
-## Run on a laptop
-
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), open a terminal
-in this repository, then run one command at a time:
+Before Friday, December 4, 2026 at **6:00 p.m. Pacific**, complete the remaining
+items in FINAL_STATUS, review the documents/video as a team and push all work.
+One teammate creates a ZIP from the final agreed commit:
 
 ```sh
-uv sync --locked
-uv run streamlit run dashboard.py
+git pull --ff-only
+git archive --format=zip -o team-final.zip HEAD
 ```
 
-Open the local URL printed in the terminal. Stop with Ctrl+C. Commands work in
-PowerShell and bash/zsh. Local verification used Python 3.14.7; select the same
-Python minor version on the host and verify its results. No API key, login,
-raw-data download, or sibling dataset repository is needed.
+The ZIP must contain root `README.md`, `validation.pdf`, `response-letter.pdf` and
+`demo.mp4` (or `.mov`) plus runnable code/data/dependencies/evidence. Aim to keep the
+video below 100 MB and commit it before archiving; the handout gives an append-to-
+ZIP method for a larger video. Inspect the ZIP; exclude environments, caches,
+credentials and unused raw downloads. A working handoff ZIP with unmet items is
+not a completed submission.
 
-## Use the app
-
-Start with a real-data example, or search for an artist in the sidebar. Search is
-literal and case-insensitive; only 50 ranked matches plus current selections go to
-the browser. Select up to ten artists and inclusive UTC playback dates.
-
-| Workspace | Decision evidence |
-|---|---|
-| Overview | Plays, distinct accounts, concentration numerator/account count and formula, optional top-ten exclusion, original listener detail and track breakdown. |
-| Remaining listeners | All retained accounts after removing the original ten once, ranked track detail, 50-account pages and a complete export. |
-| Credit groups | Review suggested credit variants; compare exact-credit counts with the account union of selected credits. No automatic identity merge. |
-| Compare periods | Two date ranges, inclusive interval lengths, counts, differences and percentage changes. Zero baselines have undefined percentage change. |
-| Exclusion sensitivity | Remaining activity after removing the original top 1, 3, 5 and 10; majority-removal warnings. |
-| Daily activity | Observed daily plays/accounts, including days with no observed events. Completeness is explicitly unknown. |
-| Audience patterns | Single-song accounts split into one-play and repeat accounts; inspect/export the complete repeat cohort. |
-
-Workspaces use original exact-credit activity unless explicitly labelled otherwise.
-Exclusion adds remaining counts in Overview; it never changes original concentration,
-audience patterns or period comparisons. Grouping is local to Credit groups.
-CSV exports include dates, scope, source and data version and contain complete
-bounded results, not only the visible page.
-
-## Data used by this version
-
-The committed runtime data condenses the **complete selected incremental dump**
-`listenbrainz-listens-dump-2731-20261019-000003-incremental`: 3,982,075 accepted
-events, zero rejected, 24,168 accounts, 2,967,629 grouped rows and approximately
-56.7 MB of runtime Parquet. Each row counts plays for one UTC day, artist credit,
-account and track. Measures sum `play_count`.
-
-There is no event sampling or artist/year restriction in preparation. Raw JSON,
-unused attributes and the separate reference archive are omitted from runtime
-files; these omissions do not change the implemented count-based metrics.
-See `prepared/20261019-v1/manifest.json` for checksums and coverage.
-
-**This is one incremental submission dump, not all ListenBrainz history.** Its
-submission window is October 18-19, 2026 UTC; playback bounds are February 13,
-2005 through October 19, 2026. Imported histories mean those bounds do not establish
-complete coverage. Zero means no observed events; differences do not establish
-growth. Accounts are not verified people or representative of the whole market.
-
-Credit-group accounts use a union and all reported plays are retained. Suggestions
-may include unrelated artists; review them. Identical track titles within a reviewed
-group share a track key and may conflate recordings. Exact-credit results remain available.
-
-## Reproduce verification
-
-```sh
-uv run pytest -q
-uv run python -m scripts.validate_mvp
-uv run python -m scripts.validate_cases
-```
-
-The second command compares app calculations with independent DuckDB SQL over
-committed Parquet, writing `evidence/number-checks.json`. This is local numerical
-evidence, not verification of a public app.
-
-The original build had 22 tests; the shared search fix added one. This MVP adds
-edge-case/workflow checks and includes Vishnu's three existing local gap tests.
-See `validation.md` for metric definitions, evidence and limitations.
-
-Requests exceeding 500,000 prepared rows are refused before loading. Two-period
-analysis also checks combined rows. Caches are bounded by entries and time.
-Narrow artist/date selections are the intended workflow; public concurrent-user
-capacity needs deployment testing.
-
-## Deploy and submit
-
-Follow `SUBMISSION_CHECKLIST.md` for deployment, cases, PDF/video and ZIP requirements.
-The public app must work without login through December 16, 2026; the team should
-recheck the URL and wake the app if Streamlit has hibernated. Both `README.md`
-and `validation.pdf` are in the repository root. `validation.md` is the editable
-source; `scripts/build_validation.py` combines it with the five case PDFs.
-
-Adopted from the professor's build with the shared search fix retained.
-`BUILD_REPORT.md` describes the starting build, not the new MVP features.
-`PROF_BUILD_README.md` covers optional preparation; `change-requests.md` logs requests.
+Check both deployed app and local ZIP results without signing in. Keep the public
+app running **unchanged until the grade arrives, December 16 at the latest**. Do
+not publish updates after the submitted final state while grading is pending.

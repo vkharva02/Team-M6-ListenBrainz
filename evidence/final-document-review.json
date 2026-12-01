@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-01T05:25:17.363169+00:00",
+  "status": "working_handoff_R6_R7_open",
+  "validation_headings": [
+    "1. Design",
+    "2. Cases",
+    "3. Results",
+    "4. Tests and hardening"
+  ],
+  "visual_review": "All rendered pages inspected; aligned tables, legible figures, continuous page numbering, no clipping, overlap or square substitution glyphs observed. Full-size source-window and dominant-day video frames checked separately.",
+  "pdfs": {
+    "validation.pdf": {
+      "pages": 19,
+      "sha256": "1eb85fb675a90a52e349eab78a3c5c451897100a26c0d2ffc59a4a94e3a82261",
+      "bytes": 1613785
+    },
+    "response-letter.pdf": {
+      "pages": 7,
+      "sha256": "42480d78c3b396feb9d55c25aa1917c8ade5a1e869624d334099dcef3a7d25e8",
+      "bytes": 44217
+    }
+  },
+  "original_individual_case_pdf_sha256": {
+    "cases/derek-theo-case-final.pdf": "fddd75ee86146da2890a3088b7ed074403b6a4bacaed1581f60849d2108aa52c",
+    "cases/elena-lady-gaga-case.pdf": "26ea979933745b660727dc443edad60ffb7c62159806cd5430990bcc0b6e9f33",
+    "cases/lena-mitski-study-case-final.pdf": "0fecfd99c6dd6067cdee78b3382650cb49a9f685ad019c742dee727d3877cd15",
+    "cases/nora-waxahatchee-study-case-final.pdf": "c7d9a12dbc879f2809dbf4ea63496c29eb136f18d8c1a90e66d92fd6ef46d8a4",
+    "cases/vishnu-maya-case.pdf": "dd64feba151a9cfd4e1e3219e89159c787eb148c38baad7560d8951f15cf4df1"
+  },
+  "individual_case_pdfs_unchanged_from_HEAD": true,
+  "R6": "unmet; team supplies actual address-bar opening",
+  "R7": "unmet; original publisher member missing"
+}

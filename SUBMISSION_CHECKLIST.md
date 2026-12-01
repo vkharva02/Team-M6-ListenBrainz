@@ -1,74 +1,131 @@
-# MVP submission checklist
+# Final-product submission checklist
 
-Prepared November 8, 2026. Due before Quiz 11; the course calendar / Brightspace
-is authoritative for the exact deadline. One member submits the repository ZIP
-for the whole team. Each member separately submits their Module 11 case PDF.
+**Due Friday, December 4, 2026, at 6:00 p.m. Pacific.** One teammate uploads the
+team repository ZIP to Brightspace -> Hand In Work. Only the version handed in by
+the deadline is graded. This checklist concerns the final product; the earlier
+Module 11 individual-PDF submission was a separate assignment.
 
-## Completed in the repository
+**Current readiness:** app fixes, fresh public case evidence and the final-code
+test records are available. The new root `demo.mp4` is 300 seconds with AI
+narration, but **R6 is still unmet** until the team supplies its real address-bar
+opening. **R7 is still unmet** because the unchanged publisher source file is
+missing. Do not describe the final as fully complete while these points remain open.
+See [FINAL_STATUS.md](FINAL_STATUS.md) and the [response letter](response-letter.md).
 
-- [x] Root [README.md](README.md) gives the intended user/decision, public app,
-  published demo, data coverage/reduction and laptop run instructions.
-- [x] Root [validation.pdf](validation.pdf) combines the introduction and exactly
-  four main sections: 1. Design, 2. Cases, 3. Numbers, 4. Tests.
-- [x] All five individual cases are included: Vishnu/Maya, Zimeng/Nora,
-  Amyle/Lena, Tara/Elena and Derek/Theo. Originals remain in [cases/](cases/README.md).
-- [x] Public-app screenshots, selections and author interpretations are included;
-  original evidence and provenance remain in `screenshots/`, `evidence/` and `cases/`.
-- [x] November 8 verification passed: 37 automated tests, 15 independent MVP
-  checks and 14 supplementary case checks. See `evidence/number-checks.json`,
-  `evidence/case-checks.json` and `evidence/final-validation-review.json`.
-- [x] Published [five-minute demo](https://youtu.be/GcXLDQwKaX4) is linked in README;
-  unlisted access and initial playback were checked without signing in.
-- [x] Runtime data and dependency files are committed; no external database,
-  viewer login, raw-data download or secrets are required by the app.
-- [x] CR-11 through CR-14 are recorded as open improvements. Elena's proposed
-  duplicate CR-11 is logged as CR-14; no new feature implementation is claimed.
+## Required root files
 
-## Team actions before hand-in
+- [ ] `README.md`: purpose/users/decision, live app, exact data scope/version,
+  laptop setup/run instructions and the test command. It must work by itself.
+- [ ] `validation.pdf`: introduction, then exactly **1. Design, 2. Cases,
+  3. Results, 4. Tests and hardening**, with final live-app captures and values.
+- [ ] `response-letter.pdf`: R1-R11 and O1-O8 in feedback order, preserving each
+  numbered point and lettered subcheck, with accurate evidence/status.
+- [ ] `demo.mp4` or `demo.mov`: the actual new approximately five-minute video
+  file, not merely the historical MVP YouTube link. Show the real browser address
+  bar with the README's public URL at least once.
 
-- [ ] Everyone reads their reproduced case and the shared metric definitions,
-  results and verdicts, and confirms they understand and can defend the reasoning.
-- [ ] Watch the full uploaded demo, including the AI narration and displayed results.
-- [ ] Open both public links in a private/incognito window. Check important controls
-  and downloads; wake the Streamlit app if necessary. Current checks do not prove
-  concurrent-user performance or future uptime.
-- [ ] Confirm the exact deadline and select the teammate who will submit the ZIP.
-- [ ] Stop editing while the final ZIP is being prepared. If anything changes,
-  commit/push, pull the latest version, rerun relevant checks and rebuild the PDF/ZIP.
-- [ ] One member uploads the final repository ZIP (under 2 GB) to
-  Brightspace -> Hand In Work, then verifies the uploaded file opens and contains
-  root `README.md`, root `validation.pdf` and the functioning public links.
-- [ ] Each member uploads their own individual case PDF separately to Brightspace.
+The files exist or are being finalized in the repository; boxes above mean the
+team has reviewed their final submitted content, not merely that a file is present.
 
-## Rebuild and package if the repository changes
+## Evidence already recorded
 
-From the team repository root:
+- [x] Runtime pointer selects `prepared/20261019-v2`; all required runtime Parquet
+  and dependencies are committed. Running the app needs no raw download or secrets.
+- [x] Final serialized suite: **85 passed in 5.77 seconds**, exit 0, recorded in
+  `evidence/final-tests.json`.
+- [x] Fourteen of fourteen intentional calculation errors caught in disposable
+  copies: `evidence/mutation-checks.json`. The delivered app is not mutated.
+- [x] Independent prepared-input checks: 15 MVP checks and 14 case checks in
+  `evidence/number-checks.json` and `evidence/case-checks.json`. These are NOT R7.
+- [x] Thirty-six real-data AppTest checks in `evidence/hardening-checks.json`,
+  alongside independent adversarial review and repaired-bug regression tests.
+- [x] Twenty-three checks on the final public app in a new unsigned-in Chromium
+  context: `evidence/public-final-checks.json`. Includes all five cases, empty/tiny
+  states, actual Select all, candidate preview, persistent scope, selector/detail
+  agreement, canonical names and public CSV resources. No native save/load guarantee.
+- [x] New direct public screenshots in `screenshots/final-*.png`; the refreshed
+  final cases are in root validation, not old individual-PDF appendices.
+- [x] Seven-column v1-to-v2 weighted-row encoding audit finds zero mismatches:
+  `evidence/data-version-change.json`. Gaga's reviewed group is now 1,173/479,
+  +68 plays/+38 accounts beyond exact scope. The encoding audit is NOT R7.
+
+## Required team inputs before final approval
+
+- [ ] **R6: record the real browser address bar.** The team chose to handle this.
+  Record approximately six seconds of the real Chrome window showing the public
+  URL and app; replace the prepared demo's first six visual seconds while keeping
+  coherent narration, readable results and the 300-second timeline. A drawn URL
+  banner, page screenshot or synthetic address bar does not meet the requirement.
+  Watch the complete resulting video, then update the media evidence/response.
+- [ ] **R7: recover the unchanged original data.** Locate dump2731's archive or
+  `listens/2026/10.listens`, preserve it unchanged, record its real download
+  metadata and provide a reproducible access route. Do not substitute a course
+  sample, a newer dump or prepared Parquet. Run the ready independent checker
+  and include its actual output/comparison in validation and the response letter.
+  Missing input is not an inherent-data excuse or a completed verification.
+- [ ] Each author reviews the refreshed final case, assumptions, metrics,
+  conclusions and next action. The team must understand and defend the evaluation.
+- [ ] Review optional-item choices: a declined feature must not be described as
+  built. Ensure the response letter accurately reflects each final behavior.
+
+## Reproduce checks and rebuild after changes
+
+From a current clone, save/commit local work before pulling:
 
 ```sh
 git pull --ff-only
+uv sync --locked
 uv run pytest -q
 uv run python -m scripts.validate_mvp
 uv run python -m scripts.validate_cases
+uv run python -m scripts.run_mutation_checks
+uv run python -m scripts.harden_final_app
+uv run python -m scripts.collect_app_comparison
 uv run --with reportlab --with pypdf --with markdown-it-py python scripts/build_validation.py
 ```
 
-Review the PDF visually. Commit and push all intended final files, then create the
-ZIP from that commit:
+The last command builds both PDFs. Inspect every rendered page and confirm that
+all case selections/results match the final live app. Automated checks are not a
+substitute for the actual address-bar video segment or original-file verification.
+
+After the source is recovered, use the actual known download date:
 
 ```sh
-git archive --format=zip -o team-repo.zip HEAD
+uv run python -m scripts.verify_original_data --raw /path/to/listens/2026/10.listens --downloaded-on YYYY-MM-DD --compare-prepared prepared/20261019-v2 --compare-app evidence/app-result-snapshot.json
 ```
 
-Inspect the ZIP: required root files, all five case PDFs, prepared runtime data,
-dependencies, application code and evidence must be included. Exclude `.venv`,
-`__pycache__`, other caches, raw downloads and credentials. Only committed files
-are archived. The generated ZIP is an upload artifact and should not be committed.
-GitHub's Code -> Download ZIP is another option after all work has been pushed.
+If the download date is unknown, omit that option and disclose the provenance gap;
+do not substitute the verification date. See `evidence/source-data-status.json`.
 
-## After submission
+## Freeze, package and submit
 
-- [ ] Keep the public app accessible without login through December 16, 2026;
-  check/wake it before reviews. Keep the unlisted video available.
-- [ ] Only the code, app and video state handed in by the deadline counts for grading.
-  Open change requests remain follow-up work unless the team implements, tests and
-  submits them before the deadline.
+- [ ] Designate the submitter and stop edits while packaging. Everyone commits
+  and pushes final intended work; then pull and check the combined version.
+- [ ] Open the README's public app in a private window and compare at least one
+  main result with the laptop app/ZIP data. The deployment must use the same code
+  and data as the submitted ZIP; do not change the deployed version after hand-in.
+- [ ] Commit the completed root video if it is under 100 MB, then archive the
+  final commit. The current prepared video is below that limit; recheck its size
+  after adding the team's address-bar clip.
+
+```sh
+git archive --format=zip -o ../team-m6-final.zip HEAD
+```
+
+- [ ] Inspect the ZIP: four required root deliverables, code, current runtime
+  data, dependencies, tests, independent checker and evidence are included. Retain
+  v1 if the submitted encoding-audit command uses it. Exclude `.venv`, caches,
+  credentials and raw downloads. Only committed files are archived.
+- [ ] If the completed video exceeds 100 MB, add the file at ZIP root using the
+  final handout's archive-update instructions rather than expecting git archive
+  to include an uncommitted file. Test the resulting archive and video.
+- [ ] One teammate uploads the ZIP to Brightspace by the deadline, then checks
+  the uploaded archive opens, the video plays and the root files/public link work.
+  GitHub storage and a local ZIP are not a Brightspace submission.
+
+## After hand-in
+
+Keep the public app anonymously accessible, running the submitted code/data
+**unchanged until the grade email arrives, December 16 at the latest**. Recheck
+and wake a hibernated app as needed. Do not substitute a later app/video revision
+for the version that was handed in and graded.

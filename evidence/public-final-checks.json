@@ -1,0 +1,125 @@
+{
+  "checked_on": "2026-11-30",
+  "app_url": "https://team-m6-listenbrainz.streamlit.app/",
+  "browser": "Official Playwright Chromium; new unsigned-in context",
+  "prepared_version": "20261019-v2",
+  "method": "Actual public-app controls, page screenshots and generated CSV resources fetched with credentials omitted. No native file-save claim.",
+  "checks": [
+    {
+      "check": "Maya public values and visible dominant day",
+      "passed": true,
+      "detail": "Taylor Swift3397/570;3232onOct18; intensity field present"
+    },
+    {
+      "check": "Public screenshot final-maya-overview.png",
+      "passed": true,
+      "detail": "Original browser pixels; selections retained in sidebar; current app."
+    },
+    {
+      "check": "Nora public two periods",
+      "passed": true,
+      "detail": "0/0 versus23/14; same15day lengths; undefinedzero-baselinechange"
+    },
+    {
+      "check": "Public screenshot final-nora-periods.png",
+      "passed": true,
+      "detail": "Original browser pixels; selections retained in sidebar; current app."
+    },
+    {
+      "check": "Lena public counts and separate repeat share",
+      "passed": true,
+      "detail": "195accounts;140singles=119oneplay+21repeat;10.8%repeatshare"
+    },
+    {
+      "check": "Public screenshot final-lena-patterns.png",
+      "passed": true,
+      "detail": "Original browser pixels; selections retained in sidebar; current app."
+    },
+    {
+      "check": "Elena public canonical-credit totals",
+      "passed": true,
+      "detail": "v2 exact1105/441; group1173/479; added68/38"
+    },
+    {
+      "check": "Public screenshot final-elena-credits.png",
+      "passed": true,
+      "detail": "Original browser pixels; selections retained in sidebar; current app."
+    },
+    {
+      "check": "Public screenshot final-elena-contributions.png",
+      "passed": true,
+      "detail": "Original browser pixels; selections retained in sidebar; current app."
+    },
+    {
+      "check": "Real-browser reviewed selection persists across workspaces",
+      "passed": true,
+      "detail": "Lady Gaga five added credits and1173groupplays preserved"
+    },
+    {
+      "check": "Theo public per-credit contribution",
+      "passed": true,
+      "detail": "The Arcade Fire352plays/4accounts/3new;326topplays; historicaldates"
+    },
+    {
+      "check": "Public screenshot final-theo-credits.png",
+      "passed": true,
+      "detail": "Original browser pixels; selections retained in sidebar; current app."
+    },
+    {
+      "check": "R10 real-browser tiny top-ten audience",
+      "passed": true,
+      "detail": "1account;100%share; explicit arithmetic explanation visible"
+    },
+    {
+      "check": "Public screenshot final-tiny-overview.png",
+      "passed": true,
+      "detail": "Original browser pixels; selections retained in sidebar; current app."
+    },
+    {
+      "check": "R10 real-browser single-song context",
+      "passed": true,
+      "detail": "Conditional small-count range; not a population confidence claim"
+    },
+    {
+      "check": "R3 real-browser empty Exclusion sensitivity",
+      "passed": true,
+      "detail": "The Arcade Fire;2005-02-13; clear named no-activity message"
+    },
+    {
+      "check": "R3 real-browser empty Audience patterns",
+      "passed": true,
+      "detail": "The Arcade Fire;2005-02-13; clear named no-activity message"
+    },
+    {
+      "check": "R11 real-browser pre-inclusion preview",
+      "passed": true,
+      "detail": "Unselected The Arcade Fire inspected; baseline/group remain1657/121"
+    },
+    {
+      "check": "Public screenshot final-theo-preview.png",
+      "passed": true,
+      "detail": "Original browser pixels; selections retained in sidebar; current app."
+    },
+    {
+      "check": "Real-browser Overview CSV matches retained counts",
+      "passed": true,
+      "detail": "Taylor Swift1840plays/560accounts; explicit exclusion flag"
+    },
+    {
+      "check": "Real-browser listener detail follows its selector",
+      "passed": true,
+      "detail": "Taylor Swift opened then selector changed toBTS; originaldetailCSV nowBTS"
+    },
+    {
+      "check": "R5 real-browser canonical encoded credit",
+      "passed": true,
+      "detail": "Mumford & Sons combined1244all-dateplays; no lost weighted activity"
+    },
+    {
+      "check": "R9 real-browser Select all cap",
+      "passed": true,
+      "detail": "50searchmatches;10selected; adjacent explicit10selected notice;10CSVrows"
+    }
+  ],
+  "native_address_bar_recorded": false
+}

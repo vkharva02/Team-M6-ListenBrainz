@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-01T05:22:42.093186+00:00",
+  "source_code_commit": "e3a2f09",
+  "public_app": "https://team-m6-listenbrainz.streamlit.app/",
+  "data_version": "20261019-v2",
+  "file": "demo.mp4",
+  "bytes": 18223729,
+  "sha256": "a159d913d8bab275a3f104d12c7b5e991ccbea36bdbf0742830ce16b67e462f1",
+  "duration_seconds": 300,
+  "video_frames_decoded": 9000,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "full_decode_exit_code": 0,
+  "audio_codec": "AAC",
+  "audio_volume_db": {
+    "mean_volume": -17.0,
+    "max_volume": -1.5
+  },
+  "narration_voice": "en-US-AvaNeural (AI-generated)",
+  "narration_cues": 19,
+  "cue_overlap": false,
+  "chapters": 5,
+  "transition_seconds": 2,
+  "native_address_bar_present": false,
+  "R6_complete": false,
+  "team_action": "Replace first six seconds of video picture with actual Chrome window showing app and real address bar. Preserve narration and 300-second timing, recheck export before submission.",
+  "editing": "Real public-app screen captures; chapter/URL text overlay, short last-frame holds and uniform action-speed compression where needed; two-second chapter cards. URL overlay is not a native address bar.",
+  "visual_qa": "Inspected 21 timestamped frames/contact sheets plus full-size dominant-day and source-window views; baseline, reviewed scope, contribution counts and chapter cards agree with timed script. Full-duration decode passed. Team must watch the final replacement and verify actual address bar before submission."
+}

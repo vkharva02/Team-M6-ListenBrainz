@@ -1,26 +1,38 @@
-# Individual Module 11 case PDFs
+# Historical individual cases and current final narratives
 
-| Member | Individual case | Person and decision |
+The five PDFs below are the authors' **Module 11 / MVP individual submissions**,
+preserved as supplied. Their screenshots, data version and open-change-request
+statements describe that earlier product. They are source history, not the final
+live-app evidence and not additional current submission instructions.
+
+The refreshed final cases, current public screenshots, interpretations and next
+actions are in root [validation.md](../validation.md) and
+[validation.pdf](../validation.pdf), Part 2. They are rewritten around the final
+app rather than appending outdated individual PDFs. Authors must review and own
+their refreshed judgments before final hand-in.
+
+| Author | Historical individual PDF | Final case location and decision |
 |---|---|---|
-| Vishnu Kharva | [Download Vishnu's Maya case](vishnu-maya-case.pdf) | Maya Chen, campus radio host choosing artists to research for a featured-artist segment. |
-| Zimeng Yang | [Download Nora's Waxahatchee study case](nora-waxahatchee-study-case-final.pdf) | Nora, a catalog analyst deciding whether an observed Waxahatchee difference warrants commissioning a deeper audience study. |
-| Amyle Duong | [Download Lena's Mitski study case](lena-mitski-study-case-final.pdf) | Lena Ortiz, a music-marketing analyst deciding whether Mitski's observed single-song listening warrants catalog-discovery campaign research. |
-| Tara Afshari | [Download Elena's Lady Gaga case](elena-lady-gaga-case.pdf) | Elena, music marketing coordinator deciding whether to include selected collaboration credits in a Lady Gaga listening report. |
-| Derek Wu | [Download Derek's Theo Arcade Fire case](derek-theo-case-final.pdf) | Theo Marsh, a catalog analyst deciding whether to combine Arcade Fire's reviewed credit variants before ranking it for a catalog campaign. |
+| Vishnu Kharva | [Maya case](vishnu-maya-case.pdf) | Part 2.1: campus-radio host choosing artists to research; distinguish account breadth/intensity without claiming campus demand. |
+| Zimeng Yang | [Nora/Waxahatchee case](nora-waxahatchee-study-case-final.pdf) | Part 2.2: whether to commission a study from a period difference; check existing reports first. |
+| Amyle Duong | [Lena/Mitski case](lena-mitski-study-case-final.pdf) | Part 2.3: whether repeated single-song activity warrants catalog-discovery research; do not authorize a campaign from it alone. |
+| Tara Afshari | [Elena/Lady Gaga case](elena-lady-gaga-case.pdf) | Part 2.4: report reviewed collaboration scope beside the exact-credit baseline. |
+| Derek Wu | [Theo/Arcade Fire case](derek-theo-case-final.pdf) | Part 2.5: how reviewed credit variants and historical activity affect a provisional artist comparison. |
 
-All five PDFs are included in Section 2 of the root [validation.pdf](../validation.pdf).
-The individual PDFs in this folder are preserved as supplied. The combined copy adds
-navigation, continuous page numbers, a reflowed Lena code excerpt and a repaired Nora
-local-file link. Request-number corrections are explained in the combined document.
+Current runtime data is `20261019-v2`. Elena's reviewed group is now **1,173 plays
+from 479 accounts**, a +68-play/+38-account scope difference from exact Lady Gaga.
+The older PDF's 1,172/478 belongs to v1; one encoded Bradley Cooper-credit play
+and account now join the canonical scope. The migration is explained in final
+validation and `evidence/data-version-change.json`.
 
-Vishnu's four-page portrait PDF includes the logged CR-11 reference and the
-coverage-completeness wording correction. This is the individual Module 11 case,
-also reproduced in the team's root `validation.pdf`.
+CR-11, CR-12, CR-13 and CR-14 are implemented in final code and recorded in the
+root change-request log. The original PDFs' request text remains historical.
+Elena's proposed duplicate CR-11 is tracked as CR-14. The restored
+[Theo check command](check_theo_credits.py) reads current data; maintained final
+cross-checks are in `scripts/validate_cases.py`.
 
-Each member uploads their own case PDF to Brightspace before Quiz 11. The team
-also incorporates the case into validation Section 2. Check the individual PDF
-before uploading; storing it on GitHub is not a Brightspace submission.
-
-Teammates: claim your person and decision in [CLAIMS.md](CLAIMS.md), then put your
-case here with a clear name such as `member-person-case.pdf`. Tell the team which
-version you approve for the combined validation.
+The final deliverable is one team ZIP with root README, validation, response
+letter and actual video file. The earlier individual PDF upload was a separate
+Module 11 requirement, not a newly imposed final submission step. See the
+[final checklist](../SUBMISSION_CHECKLIST.md). R6's real address-bar video opening
+and R7's original-file verification remain outstanding.

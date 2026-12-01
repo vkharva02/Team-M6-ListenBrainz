@@ -1,172 +1,110 @@
-"""Build root validation.pdf from editable Markdown and included case PDFs.
+"""Render final validation and response letter with portable repository evidence links.
 
-Authoring-only dependencies, separate from the deployed app:
+Authoring only:
 uv run --with reportlab --with pypdf --with markdown-it-py python scripts/build_validation.py
-Individual case PDFs stay unchanged; the combined copy adds navigation and pagination.
 """
 from html import escape
 from io import BytesIO
 from pathlib import Path
-import re
-
+import re,textwrap
 from markdown_it import MarkdownIt
-from pypdf import PdfReader, PdfWriter
-from pypdf.generic import NameObject, TextStringObject
+from pypdf import PdfReader,PdfWriter
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen.canvas import Canvas
-from reportlab.platypus import (CondPageBreak, Image, KeepTogether, Paragraph,
-                               SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak)
-
-ROOT = Path(__file__).resolve().parents[1]
-TMP = ROOT / 'tmp/pdfs/validation'
-WIDTH = 520
-INK = colors.HexColor('#24292f')
-STYLES = {
-    'body': ParagraphStyle('body', fontName='Helvetica', fontSize=10.5, leading=14.3, spaceAfter=8, textColor=INK, allowWidows=0, allowOrphans=0),
-    'h1': ParagraphStyle('h1', fontName='Helvetica-Bold', fontSize=18, leading=23, spaceAfter=10, textColor=INK, keepWithNext=True),
-    'h2': ParagraphStyle('h2', fontName='Helvetica-Bold', fontSize=15, leading=19, spaceBefore=14, spaceAfter=8, textColor=INK, keepWithNext=True),
-    'h3': ParagraphStyle('h3', fontName='Helvetica-Bold', fontSize=11.5, leading=15, spaceBefore=10, spaceAfter=6, textColor=INK, keepWithNext=True),
-    'cell': ParagraphStyle('cell', fontName='Helvetica', fontSize=9, leading=12, textColor=INK, spaceAfter=0),
-    'caption': ParagraphStyle('caption', fontName='Helvetica-Oblique', fontSize=8.5, leading=11.2, textColor=INK, spaceAfter=12),
+from reportlab.platypus import (CondPageBreak,Image,KeepTogether,Paragraph,SimpleDocTemplate,
+                               Spacer,Table,TableStyle,PageBreak,Preformatted)
+ROOT=Path(__file__).resolve().parents[1]
+TMP=ROOT/'tmp/pdfs/final';WIDTH=520;INK=colors.HexColor('#24292f')
+STYLES={
+ 'body':ParagraphStyle('body',fontName='Helvetica',fontSize=10.3,leading=14,spaceAfter=8,textColor=INK,allowWidows=0,allowOrphans=0),
+ 'h1':ParagraphStyle('h1',fontName='Helvetica-Bold',fontSize=18,leading=23,spaceAfter=12,textColor=INK,keepWithNext=True),
+ 'h2':ParagraphStyle('h2',fontName='Helvetica-Bold',fontSize=14.5,leading=19,spaceBefore=14,spaceAfter=8,textColor=INK,keepWithNext=True),
+ 'h3':ParagraphStyle('h3',fontName='Helvetica-Bold',fontSize=11.5,leading=15,spaceBefore=10,spaceAfter=6,textColor=INK,keepWithNext=True),
+ 'cell':ParagraphStyle('cell',fontName='Helvetica',fontSize=8.8,leading=11.7,textColor=INK),
+ 'caption':ParagraphStyle('caption',fontName='Helvetica-Oblique',fontSize=8.5,leading=11.2,textColor=INK,spaceAfter=12),
+ 'code':ParagraphStyle('code',fontName='Courier',fontSize=7.7,leading=10.3,textColor=INK,spaceAfter=10),
 }
 
-
 def inline(children):
-    result=[]
-    for child in children or []:
-        kind=child.type
-        if kind=='text': result.append(escape(child.content))
-        elif kind=='code_inline': result.append('<font name="Courier" size="8.7">'+escape(child.content)+'</font>')
-        elif kind=='strong_open': result.append('<b>')
-        elif kind=='strong_close': result.append('</b>')
-        elif kind=='em_open': result.append('<i>')
-        elif kind=='em_close': result.append('</i>')
-        elif kind=='link_open':
-            href=child.attrGet('href')
-            # Keep repository evidence paths relative to the submitted root PDF.
-            # Peer reviewers receive the ZIP, not access to the private GitHub repo.
-            result.append('<link href="'+escape(href,quote=True)+'" color="#24292f"><u>')
-        elif kind=='link_close': result.append('</u></link>')
-        elif kind in ('softbreak','hardbreak'): result.append(' ' if kind=='softbreak' else '<br/>')
-    return ''.join(result)
+ result=[]
+ for child in children or []:
+  kind=child.type
+  if kind=='text':result.append(escape(child.content))
+  elif kind=='code_inline':result.append('<font name="Courier" size="8.5">'+escape(child.content)+'</font>')
+  elif kind in ['strong_open','strong_close','em_open','em_close']:
+   result.append({'strong_open':'<b>','strong_close':'</b>','em_open':'<i>','em_close':'</i>'}[kind])
+  elif kind=='link_open':result.append('<link href="'+escape(child.attrGet('href'),quote=True)+'" color="#184e65"><u>')
+  elif kind=='link_close':result.append('</u></link>')
+  elif kind in ['softbreak','hardbreak']:result.append(' ' if kind=='softbreak' else '<br/>')
+ return ''.join(result)
 
+def render_segment(markdown,path,new_page_sections=True):
+ tokens=MarkdownIt('default').parse(markdown);story=[];i=0;bullet=False
+ while i<len(tokens):
+  token=tokens[i]
+  if token.type=='heading_open':
+   level=token.tag
+   if level=='h2' and story:story.append(PageBreak() if new_page_sections else CondPageBreak(120))
+   story.append(Paragraph(inline(tokens[i+1].children),STYLES.get(level,STYLES['h3'])));i+=3;continue
+  if token.type=='list_item_open':bullet=True
+  if token.type=='paragraph_open':
+   node=tokens[i+1];images=[c for c in node.children or [] if c.type=='image']
+   if images:
+    for img in images:
+     filename=ROOT/img.attrGet('src')
+     if not filename.exists():
+      story.append(Paragraph('<b>Final live capture pending:</b> '+escape(img.content)+' ('+escape(img.attrGet('src'))+').',STYLES['caption']));continue
+     picture=Image(str(filename));scale=min(WIDTH/picture.imageWidth,540/picture.imageHeight)
+     picture.drawWidth=picture.imageWidth*scale;picture.drawHeight=picture.imageHeight*scale
+     caption=Paragraph(escape(img.content),STYLES['caption'])
+     story.append(KeepTogether([picture,Spacer(1,5),caption]))
+   else:story.append(Paragraph(inline(node.children),STYLES['body'],bulletText='-' if bullet else None))
+   bullet=False;i+=3;continue
+  if token.type=='fence':
+   lines=[]
+   for line in token.content.rstrip().splitlines():
+    lines.extend(textwrap.wrap(line,width=108,replace_whitespace=False,drop_whitespace=False,break_on_hyphens=False) or [''])
+   story.append(Preformatted('\n'.join(lines),STYLES['code']));i+=1;continue
+  if token.type=='table_open':
+   rows=[];row=[];i+=1
+   while tokens[i].type!='table_close':
+    t=tokens[i]
+    if t.type=='tr_open':row=[]
+    if t.type in ['th_open','td_open']:
+     text=inline(tokens[i+1].children);row.append(Paragraph('<b>'+text+'</b>' if t.type=='th_open' else text,STYLES['cell']))
+    if t.type=='tr_close':rows.append(row)
+    i+=1
+   cols=len(rows[0]);widths={2:[155,365],3:[125,220,175],4:[75,145,155,145]}.get(cols,[WIDTH/cols]*cols)
+   table=Table(rows,colWidths=widths,repeatRows=1,hAlign='LEFT')
+   table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#edf2f1')),('LINEBELOW',(0,0),(-1,0),.6,colors.HexColor('#83918c')),('LINEBELOW',(0,1),(-1,-1),.3,colors.HexColor('#d9dcdf')),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+   story.extend([table,Spacer(1,10)])
+  i+=1
+ if not story:raise ValueError('Document is empty')
+ SimpleDocTemplate(str(path),pagesize=letter,leftMargin=46,rightMargin=46,topMargin=44,bottomMargin=46).build(story)
 
-def render_segment(markdown, path):
-    tokens=MarkdownIt('default').parse(markdown)
-    story=[];i=0
-    while i<len(tokens):
-        token=tokens[i]
-        if token.type=='heading_open':
-            level=token.tag
-            if level=='h2':
-                if story: story.append(PageBreak())
-            story.append(Paragraph(inline(tokens[i+1].children),STYLES.get(level,STYLES['h3'])))
-            i+=3;continue
-        if token.type=='paragraph_open':
-            node=tokens[i+1]
-            images=[c for c in node.children or [] if c.type=='image']
-            if images:
-                for img in images:
-                    image=Image(str(ROOT/img.attrGet('src')))
-                    ratio=WIDTH/image.imageWidth
-                    image.drawWidth=WIDTH;image.drawHeight=image.imageHeight*ratio
-                    caption=Paragraph(escape(img.content),STYLES['caption'])
-                    story.append(KeepTogether([image,Spacer(1,5),caption]))
-            else:
-                story.append(Paragraph(inline(node.children),STYLES['body']))
-            i+=3;continue
-        if token.type=='table_open':
-            rows=[];row=[];i+=1
-            while tokens[i].type!='table_close':
-                t=tokens[i]
-                if t.type=='tr_open': row=[]
-                if t.type in ('th_open','td_open'):
-                    text=inline(tokens[i+1].children)
-                    row.append(Paragraph('<b>'+text+'</b>' if t.type=='th_open' else text,STYLES['cell']))
-                if t.type=='tr_close': rows.append(row)
-                i+=1
-            columns=len(rows[0])
-            widths={2:[160,360],3:[118,230,172]}.get(columns,[WIDTH/columns]*columns)
-            if columns==3 and 'Member and case' in rows[0][0].getPlainText():
-                widths=[105,145,270]
-            table=Table(rows,colWidths=widths,repeatRows=1,hAlign='LEFT')
-            table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#f1f2f3')),('LINEBELOW',(0,0),(-1,0),.6,colors.HexColor('#83888d')),('LINEBELOW',(0,1),(-1,-1),.3,colors.HexColor('#d9dcdf')),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
-            story.extend([table,Spacer(1,10)])
-        i+=1
-    if not story:return False
-    doc=SimpleDocTemplate(str(path),pagesize=letter,leftMargin=46,rightMargin=46,topMargin=44,bottomMargin=46)
-    doc.build(story)
-    return True
-
+def build_one(name,labels):
+ source=(ROOT/(name+'.md')).read_text();part=TMP/(name+'-body.pdf')
+ render_segment(source,part,new_page_sections=name=='validation')
+ writer=PdfWriter();writer.append(str(part),import_outline=False)
+ for label in labels:
+  matches=[i for i,page in enumerate(writer.pages) if any(line.strip()==label for line in page.extract_text().splitlines())]
+  if not matches:raise ValueError('Missing section: '+label)
+  writer.add_outline_item(title=label,page_number=matches[0])
+ for index,page in enumerate(writer.pages):
+  buf=BytesIO();canvas=Canvas(buf,pagesize=letter);canvas.setFillColor(colors.white);canvas.rect(0,0,612,36,fill=1,stroke=0)
+  canvas.setFillColor(colors.HexColor('#58645f'));canvas.setFont('Helvetica',8)
+  canvas.drawString(46,21,'WORKING FINAL | Team M6 | November 30, 2026 | see evidence status')
+  canvas.drawRightString(566,21,f'{index+1} / {len(writer.pages)}');canvas.save();buf.seek(0);page.merge_page(PdfReader(buf).pages[0])
+ writer.add_metadata({'/Title':'Team M6 '+name.replace('-',' ')+' - working final','/Author':'Team M6','/Subject':'Final project evidence; original source verification pending'})
+ target=ROOT/(name+'.pdf')
+ with target.open('wb') as stream:writer.write(stream)
+ print(f'Built {target.name}: {len(writer.pages)} pages')
 
 def build():
-    TMP.mkdir(parents=True,exist_ok=True)
-    source=(ROOT/'validation.md').read_text(encoding='utf-8')
-    parts=re.split(r'<!--\s*INCLUDE_PDF:\s*([^>]+?)\s*-->',source)
-    writer=PdfWriter();case_starts=[]
-    cases = {
-        'vishnu-maya-case.pdf': '2.1 Maya Chen - Vishnu Kharva',
-        'nora-waxahatchee-study-case-final.pdf': '2.2 Nora - Zimeng Yang',
-        'lena-mitski-study-case-final.pdf': '2.3 Lena Ortiz - Amyle Duong',
-        'elena-lady-gaga-case.pdf': '2.4 Elena - Tara Afshari',
-        'derek-theo-case-final.pdf': '2.5 Theo Marsh - Derek Wu',
-    }
-    for index,part in enumerate(parts):
-        if index%2:
-            filename=ROOT/part.strip()
-            case_starts.append((cases[filename.name],len(writer.pages)))
-            reader=PdfReader(filename)
-            first_page=len(writer.pages)
-            writer.append(reader,import_outline=False)
-            if filename.name=='lena-mitski-study-case-final.pdf':
-                # Reflow the source export's clipped code lines in this compiled copy.
-                buf=BytesIO();c=Canvas(buf,pagesize=letter)
-                c.setFillColor(colors.white);c.rect(30,122,582,158,fill=1,stroke=0)
-                c.setFillColor(INK);c.setFont('Courier',8.2)
-                lines=[
-                    'all_accounts = 195',
-                    'single_song_accounts = 140',
-                    'one_play_accounts = 119',
-                    'repeat_single_song_accounts = 21',
-                    'print("One-play plus repeat accounts:",',
-                    '      one_play_accounts + repeat_single_song_accounts)',
-                    'print("Single-song share: 140 / 195 =",',
-                    '      f"{single_song_accounts / all_accounts:.1%}")',
-                    'print("Repeat single-song share: 21 / 195 =",',
-                    '      f"{repeat_single_song_accounts / all_accounts:.1%}")',
-                    'print("Source: lena-summary.png; screenshot arithmetic only.")',
-                ]
-                for n,line in enumerate(lines):c.drawString(42,265-n*11.8,line)
-                c.save();buf.seek(0);writer.pages[first_page+3].merge_page(PdfReader(buf).pages[0])
-            for page in list(writer.pages)[first_page:]:
-                for ref in page.get('/Annots',[]):
-                    action=ref.get_object().get('/A',{})
-                    if str(action.get('/URI','')).startswith('file:'):
-                        action[NameObject('/URI')]=TextStringObject('validation.md')
-        else:
-            path=TMP/f'segment-{index}.pdf'
-            if render_segment(part,path):writer.append(str(path),import_outline=False)
-    labels=['1. Design','2. Cases','3. Numbers','4. Tests']
-    section_nodes={}
-    for label in labels:
-        matches=[n for n,p in enumerate(writer.pages) if label in p.extract_text()]
-        if not matches:raise ValueError('Missing required section: '+label)
-        section_nodes[label]=writer.add_outline_item(label,matches[0])
-    for label,start in case_starts:
-        writer.add_outline_item(label,start,parent=section_nodes['2. Cases'])
-    for index,page in enumerate(writer.pages):
-        buf=BytesIO();c=Canvas(buf,pagesize=letter)
-        c.setFillColor(colors.white);c.rect(0,0,612,38,fill=1,stroke=0)
-        c.setFont('Helvetica',8);c.setFillColor(colors.HexColor('#656b71'))
-        c.drawString(46,22,'Team M6 | ListenBrainz MVP validation | November 8, 2026')
-        c.drawRightString(566,22,f'{index+1} / {len(writer.pages)}')
-        c.save();buf.seek(0);page.merge_page(PdfReader(buf).pages[0])
-    writer.add_metadata({'/Title':'ListenBrainz audience analysis - MVP validation','/Author':'Team M6','/Subject':'Design, five member cases, independent numerical checks and tests'})
-    target=ROOT/'validation.pdf'
-    with target.open('wb') as stream:writer.write(stream)
-    print(f'Built {target} ({len(writer.pages)} portrait pages; five member cases)')
-
+ TMP.mkdir(parents=True,exist_ok=True)
+ build_one('validation',['1. Design','2. Cases','3. Results','4. Tests and hardening'])
+ build_one('response-letter',[])
 
 if __name__=='__main__':build()

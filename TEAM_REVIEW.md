@@ -1,15 +1,20 @@
-# Start here: review and edit the MVP
+# Start here: review the final product
 
 **Public app:** https://team-m6-listenbrainz.streamlit.app/ (no sign-in required).
-See [public verification and screenshots](evidence/public-verification.md).
+The latest public checks and case captures are in
+[evidence/public-final-checks.json](evidence/public-final-checks.json). The current
+runtime pointer selects **20261019-v2**. Older MVP verification files are retained
+as history; they do not certify the final deployment.
 
-The working app is in this repository. You do not need the professor-build folder
-or a separate dataset download. The README also links to the public app at the top.
+The final app, refreshed cases, response letter and new video are in this
+repository. Read [FINAL_STATUS.md](FINAL_STATUS.md) and the
+[submission checklist](SUBMISSION_CHECKLIST.md) before hand-in: **R6's actual
+address-bar segment and R7's original-source run remain unmet**. Do not interpret
+file presence or passing unit tests as completion of those required points.
 
-## Open the app
+## Run from the repository
 
-For an existing clone, first save/commit your own work before pulling. In a terminal
-inside your team repository, run one command per line:
+For an existing clone, save/commit your work before pulling. Run one command per line:
 
 ```sh
 git pull --ff-only
@@ -27,78 +32,83 @@ uv sync --locked
 uv run streamlit run dashboard.py
 ```
 
-Open the URL printed in your terminal, usually `http://localhost:8501`.
-That address runs on YOUR computer; sending it to someone else does not share
-your session. Stop the app with Ctrl+C. These commands work in PowerShell and bash/zsh.
+Open the local URL printed by Streamlit, usually `http://localhost:8501`.
+It is your laptop session, not the public deployment. Stop it with Ctrl+C.
+The runtime data is committed: launching the app needs no raw-data download,
+external database, viewer login or application secrets. This does not remove
+R7's separate requirement for the original publisher file and independent check.
 
-## Suggested review walkthrough
+## Review the actual final behavior
 
-Use September 20-October 19, 2026 inclusive unless stated otherwise.
+Use September 20-October 19, 2026 inclusive UTC and v2 unless another range is listed.
 
-| Review question | Where to look | Expected result from local checks |
+| Question | Selections/action | Expected recorded result |
 |---|---|---|
-| Can we explain concentration? | Taylor Swift -> Overview -> expand calculation | 3,397 plays; 570 accounts; top ten contribute 1,557 plays (45.8%). |
-| Can we inspect the retained audience? | Taylor Swift -> Remaining listeners | 1,840 plays / 560 accounts; page 12 has 10 rows; CSV contains all 560 accounts. |
-| How sensitive is a small audience to exclusion? | Waxahatchee -> Exclusion sensitivity | Remaining accounts: 13, 11, 9, 4 at cutoffs 1, 3, 5, 10. |
-| Can we review fragmented credits? | Arcade Fire -> Credit groups; add `The Arcade Fire`, `Arcade Fire, Owen Pallett`, `Arcade Fire & Owen Pallett` | Exact 237 plays / 106 accounts; reviewed union 243 / 110. |
-| Can we compare without claiming growth? | Waxahatchee -> Compare periods; first Sep 20-Oct 4, second Oct 5-19 | 0 versus 23 plays, 0 versus 14 accounts; undefined percentage change. |
-| Do daily totals reconcile? | BTS -> Daily activity | 177,913 plays; October 18-19 contributes 172,979; completeness remains unknown. |
-| Can we inspect more than one top track? | BTS, Oct 18-19 -> Overview -> Top 10 listeners -> inspect tracks -> account 139798 | 37 tracks / 6,056 plays; top track 736 plays. |
-| Do patterns cover all accounts? | Mitski -> Audience patterns | 140 of 195 single-song accounts: 119 one-play and 21 repeat. Complete repeat CSV has 21 rows. |
+| Are volume, breadth and date coverage distinguishable? | Taylor Swift/BTS, Overview | 3,397/570 versus 177,913/727 plays/accounts; intensity 5.96 versus 244.72. October 18 supplies 95.1% and 97.2% of plays, explicitly beside results. |
+| Does exclusion preserve the original denominator? | Enable top-ten exclusion | Taylor retained 1,840/560; BTS retained 158,709/717. Original shares remain 45.8% and 10.8%; CSV includes retained columns and an exclusion flag. |
+| Does open detail follow the selector? | Open Taylor's Top 10 listeners, then change selector to BTS | Open detail and exported original-detail scope change to BTS without an extra button press. |
+| Does reviewed scope survive navigation? | Lady Gaga, Credit groups; select the case's five added labels, visit Overview and return | Exact 1,105/441; six-credit group 1,173/479 remains selected. Added scope is +68/+38, not newly acquired fans. |
+| Can a credit be inspected before inclusion? | Arcade Fire, all observed dates; preview The Arcade Fire without adding it | Exact/group both stay 1,657/121. Candidate: 352 plays/4 accounts, 3 new accounts, top 326 plays (92.6%), observed credit dates 2007-01-09 to 2026-10-18. |
+| Do included credits expose contributions? | Same all-date Arcade Fire range; add the three case variants | Reviewed group 2,014/127; contributions, dates, overlap and one-credit-per-line scope are visible. |
+| Does period comparison avoid a growth claim? | Waxahatchee, Sep 20-Oct 4 versus Oct 5-19 | 0/0 versus 23/14; +23 plays/+14 accounts; zero-baseline percentage N/A. Unequal-length percentages are also N/A. |
+| Are single encounters separated from repetition? | Mitski, Audience patterns | 195 accounts; 140 single-song=119 one-play+21 repeat; shares 71.8% and 10.8%. Complete repeat CSV contains 21 accounts. |
+| Are tiny and empty audiences explained? | The Arcade Fire, default dates; then 2005-02-13 only | One-account top-ten share is 100% with arithmetic context. Empty Exclusion sensitivity/Audience patterns give a named artist/date message. |
+| Is Select all honest about its cap? | Search a broad term with 50 matches, choose Select all | At most ten artists, adjacent explicit cap notice, ten selected/exported rows. It does not claim all 50 are selected. |
 
-Also try no artists, an artist/date range with no observed events, a small audience,
-changing artists while detail is open, search with no matches, and CSV downloads.
-Review credit identities carefully: a match containing "Spoon" may be a different
-artist such as "Jam & Spoon". Suggestions are never verified identity mappings.
+The final public record reports 23 passing checks including these exercised
+cases and downloads. It does not guarantee simultaneous-user capacity, every
+possible input, future uptime or native file saving. The full video still needs
+the team's real browser address-bar segment; page screenshots do not supply it.
 
-## Find the code you want to edit
+## Find the implementation and evidence
 
-| File | Responsibility |
+| Area | Where |
 |---|---|
-| [dashboard.py](dashboard.py) | Search, selection state, navigation and coordination. |
-| [src/analysis.py](src/analysis.py) | Original weighted comparison, ranking and top-ten metrics. |
-| [src/explore.py](src/explore.py) | Remaining-account profiles, grouping, daily/period measures, sensitivity and single-song cohorts. |
-| [src/views.py](src/views.py) | Original comparison/detail rendering and coverage information. |
-| [src/explore_views.py](src/explore_views.py) | New workspace rendering, pagination, chart and CSVs. |
-| [src/load_data.py](src/load_data.py) | Prepared-data boundary, query validation and row limits. |
-| [settings.toml](settings.toml) | Defaults, data pointer and cache settings. |
-| [.streamlit/config.toml](.streamlit/config.toml) | Visual theme and server/client settings. |
+| Controls, navigation and durable scope | `dashboard.py` |
+| Weighted comparison, ranking, exclusions and export alignment | `src/analysis.py` |
+| Credit contributions, track/daily/period calculations and cohorts | `src/explore.py` |
+| Visible context, plain tables, pagination and exports | `src/views.py`, `src/explore_views.py` |
+| Bounded data access and normalization | `src/load_data.py`, `src/prepare_data.py` |
+| Settings and current data | `settings.toml`, `prepared/current`, `prepared/20261019-v2/` |
+| Final case narratives and evidence | Root `validation.md`/`validation.pdf`, `screenshots/final-*.png`, `evidence/` |
+| Response to every feedback item | Root `response-letter.md`/`response-letter.pdf` |
+| Historical individual cases | `cases/`; these MVP PDFs are preserved, not final screenshots |
 
-Keep calculations in analysis/exploration functions; keep display code separate.
-Do not edit generated Parquet to change a result. Add a small independently worked
-test when changing a definition or calculation.
+The current final code implements CR-11 through CR-14. The original case PDFs may
+say those requests are open because they describe the MVP. Use the final validation
+and the change-request log for current status, not an old screenshot or statement.
 
-## Share edits
+## Check, share and freeze changes
 
-Pull before starting, use a feature branch for larger changes, and coordinate if
-two people are editing the same file. Run checks from the repository root:
+Keep calculations separate from display code. Do not edit generated Parquet to
+force a result. When changing a definition or fixing a bug, add a meaningful
+hand-worked/regression test and rerun relevant independent checks.
 
 ```sh
 uv run pytest -q
 uv run python -m scripts.validate_mvp
+uv run python -m scripts.validate_cases
+uv run python -m scripts.run_mutation_checks
+uv run python -m scripts.harden_final_app
 ```
 
-Local MVP verification: 37 tests and 15 independent numerical checks passed.
-Browser evidence in `evidence/browser-checks.json` describes local checks only.
-Hosted checks and genuine public-session screenshots are recorded separately in
-`evidence/public-verification.md`.
-Commit the files you changed and push your branch for review. Never commit `.venv`,
-raw downloads, caches, credentials or `.streamlit/secrets.toml`.
+Current recorded evidence: 85 tests pass, 14/14 deliberate errors are caught,
+36 real-data AppTest checks pass and 23 final public-browser checks pass. The two
+prepared-data numerical scripts have 15 and 14 checks. These are distinct evidence
+sets, not a combined test count, and none establishes R7 from missing original data.
 
-Report a problem in [change-requests.md](change-requests.md): include artist,
-dates, workspace, what you selected, expected/actual behavior and evidence. Keep
-existing requests and record follow-up fixes rather than deleting their history.
+Use feature branches for further work and coordinate shared-file edits. Commit
+and push intended final files; never commit `.venv`, raw downloads, caches,
+credentials or `.streamlit/secrets.toml`. Describe findings in `change-requests.md`
+with inputs, expected/actual behavior and evidence; preserve request history.
 
-## Keep the public app available
+Before submitting, each author reviews their refreshed case judgments and the
+team watches the completed video. R6 is team-owned: replace approximately the
+first six visual seconds with a real Chrome URL/app recording, preserving narration
+and the 300-second timeline. R7 requires the unchanged dump2731 member and an
+actual independent run. See [FINAL_STATUS.md](FINAL_STATUS.md) for commands and
+unmet requirements.
 
-The app is deployed from `Zimeng-Yang/Team-M6-ListenBrainz`, branch `main`, entry
-point `dashboard.py`, with Python 3.14. Its viewing setting is public and searchable.
-The repository stays private. [Official Streamlit guidance](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app)
-explains app management. Recheck the public URL without signing in through
-December 16, 2026; Streamlit may hibernate an idle app, which a viewer can wake.
-
-The [submission checklist](SUBMISSION_CHECKLIST.md) tracks the final team review,
-ZIP upload and separate individual PDF uploads. Root `validation.pdf` includes all
-five cases, numerical cross-checks and the test summary. Read it before submission;
-open CR-11 through CR-14 describe follow-up work, not current features. Existing
-local screenshots must not be described as public-app evidence.
+After the final push, freeze the app and data used in the submitted ZIP. Keep the
+public app accessible without login and unchanged until the grade email arrives,
+December 16 at the latest. A viewer may need to wake an idle Streamlit app.

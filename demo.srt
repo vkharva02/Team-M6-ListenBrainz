@@ -1,0 +1,75 @@
+1
+00:00:00,150 --> 00:00:13,682
+Imagine you're a catalog analyst preparing a Lady Gaga report. Your brief includes collaborations with Bruno Mars and Bradley Cooper. Should you report the exact credit alone, or include those reviewed collaborations?
+
+2
+00:00:14,150 --> 00:00:31,675
+Open the public app, search for Lady Gaga, and select her exact credit. Keep September twentieth through October nineteenth, twenty twenty-six. These are playback dates within one submission extract, not a complete month of listening.
+
+3
+00:00:32,150 --> 00:00:44,682
+The overview shows one thousand one hundred five plays from four hundred forty-one accounts. Accounts are observed identifiers, not verified people or the artist's whole audience.
+
+4
+00:00:45,150 --> 00:00:57,671
+This is our baseline. Manually adding collaboration account counts could count the same account twice. We'll use the app to compare an exact credit with an explicitly reviewed union.
+
+5
+00:01:00,150 --> 00:01:11,685
+Open Credit groups. The exact result stays available while we define the report's broader scope. Text matches are suggestions, so review the actual release credits before including them.
+
+6
+00:01:12,150 --> 00:01:31,832
+For this example brief, add the five displayed credit labels naming Bruno Mars or Bradley Cooper. These labels distinguish different written credit forms. Inclusion defines reporting scope; it does not establish which recordings the label owns or can promote.
+
+7
+00:01:38,150 --> 00:01:47,684
+The six-credit group shows one thousand one hundred seventy-three plays from four hundred seventy-nine accounts. The exact-credit baseline remains beside it.
+
+8
+00:01:48,150 --> 00:01:57,672
+The app counts each account once across the group. That makes this a usable comparison for the report, rather than a sum of separate audience counts.
+
+9
+00:02:00,150 --> 00:02:14,873
+Scroll to Review each added credit. Each row shows reported plays, accounts, accounts new to the group so far, top-account concentration, and the first and last observed playback dates.
+
+10
+00:02:16,150 --> 00:02:29,005
+New to group means absent from the exact credit and all preceding rows. Changing the order can change an individual row's contribution, while the final union stays the same.
+
+11
+00:02:30,150 --> 00:02:41,938
+The included credits are also listed one per line. That matters because some names contain commas. Anyone reading the report needs to know which strings were included.
+
+12
+00:02:43,150 --> 00:02:57,366
+The added reporting scope contributes sixty-eight plays and thirty-eight distinct accounts. Those are differences between selections in the same period, not newly acquired fans or evidence that the audience grew.
+
+13
+00:03:00,150 --> 00:03:14,072
+Switch to Overview, then return to Credit groups. Our reviewed selection remains in place. The report's scope should stay stable when an analyst moves between screens to inspect the evidence.
+
+14
+00:03:18,150 --> 00:03:35,352
+Download the reviewed-credit CSV. It preserves both scopes, included credits, selected dates, data version, and the scope differences. The exported values agree with the screen, so teammates can trace the comparison.
+
+15
+00:03:36,150 --> 00:03:46,686
+Before interpreting the result, open Data source and coverage. This extract received submissions during October eighteenth to nineteenth. Imported histories may have much older playback dates.
+
+16
+00:03:47,150 --> 00:03:57,688
+For this group, one thousand one hundred three of one thousand one hundred seventy-three plays fall on October eighteenth. A thirty-day filter does not create complete observation.
+
+17
+00:04:00,150 --> 00:04:21,858
+For this brief, my choice is to include the reviewed collaborations beside the exact-credit baseline. Report both rows: one thousand one hundred five plays from four hundred forty-one accounts, and one thousand one hundred seventy-three plays from four hundred seventy-nine accounts.
+
+18
+00:04:24,150 --> 00:04:41,272
+Label the six-credit scope and its sixty-eight additional plays and thirty-eight additional accounts. Keep the one-extract warning with the result. This supports a clearly scoped report; it does not measure total fan reach or campaign impact.
+
+19
+00:04:42,150 --> 00:04:57,680
+Next, confirm track-level credits and promotional rights with the label's metadata owner, then put the paired scopes in the report. Use authorized platform evidence for spending decisions. Try the same workflow with your own artist and reporting brief.

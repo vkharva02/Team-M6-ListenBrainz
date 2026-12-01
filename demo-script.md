@@ -1,3 +1,5 @@
+> Historical MVP script. For the final product use [demo-final-script.md](demo-final-script.md) and root [demo.mp4](demo.mp4). The actual browser address-bar opening remains a team action; see [FINAL_STATUS.md](FINAL_STATUS.md).
+
 # Five-minute recording outline - after deployment
 
 Use the public app. This is a recording plan, not a completed video. Adopt the
