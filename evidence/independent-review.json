@@ -1,17 +1,18 @@
 {
-  "checked_at_utc": "2026-12-01T04:56:35.161016+00:00",
+  "checked_at_utc": "2026-12-01T05:06:11.135187+00:00",
   "reviewer": "Independent adversarial-review agent, separate from implementing agent",
   "base_commit_at_review": "676edc36de613ba327e59a7782e0ad0bbc291fca",
   "tested_source_sha256": {
-    "dashboard.py": "db4077c327f7f93bace512a4783cd3ecf50f2d2228bc896026cd7d60ed39d899",
+    "dashboard.py": "e2b90f09aea184965fafb4381f760e6af2228c4e87d2e91ef4cfef3c53849f74",
     "src/analysis.py": "4b4781f7e6950e1ffee12f67eb3721325dd08e3c0760c5180965c0c74fec08d2",
     "src/contracts.py": "6f3cb79688013891b89eff0a8187e8fa1c90f7455ce6ef62ac554ecbacd77aac",
+    "src/display.py": "045c4c13cfbdb458ed752ff3c6c01c8c42a18faefd7e2ab7e1c30e6a149362fd",
     "src/explore.py": "a92f36e33ef85b57377d075ff4c02cd254e3869b2b3aef863affea71c59a68a1",
-    "src/explore_views.py": "d0a708c39d95ed1b0bc3da9b22bd9af8ccb0edbc778a51737cb1962d7bf4146b",
+    "src/explore_views.py": "9c2e416dd23b5d7ea408aa97ff463992efbdaa78735eb2e3e2b05088db7627bd",
     "src/load_data.py": "be8376c23f8f6ae3594d33ba59c8c5f960c4f7d9b6aae3875d81bbab36ce9b09",
     "src/prepare_data.py": "3429aec1042a9bb9adda82bb95768ee26b5866a3013d832e782ebb1f7c8e1f24",
     "src/process_memory.py": "fe5a919ad4a95c8dc3b38324866bebf7ba5ca4436e68bb12dc224ee60fd9a593",
-    "src/views.py": "f56ef20e918462063bcf8775f740f47b1d37b34927e1ecffb75b7270463e6bfb"
+    "src/views.py": "b141ce071bb22c3b237c5e63174d59e414704d0a9a1b30380ae95078cd443e5e"
   },
   "scope": "Local independent source review, Streamlit AppTest callbacks/state transitions, hand-worked metric fixtures, actual prepared-data cross-check and isolated mutation tests. No public hosted-browser or source-publisher validation is claimed.",
   "baseline": {
@@ -89,7 +90,21 @@
       "exit_code": 0,
       "evidence": "evidence/final-tests.json",
       "executor": "Implementing agent, serialized after independent test processes completed. Actual stdout/timestamps retained in referenced record."
-    }
+    },
+    "final_table_and_empty_state_pass": {
+      "targeted_tests": {
+        "command": ".venv/bin/python -m pytest -q tests/test_readable_tables.py tests/test_dashboard.py tests/test_final_app.py tests/test_adversarial_review.py",
+        "result": "29 passed in4.04s"
+      },
+      "empty_state_tests": {
+        "command": ".venv/bin/python -m pytest -q tmp/adversarial-review/test_second_pass.py tests/test_explore_empty_states.py",
+        "result": "6 passed in1.96s",
+        "scope": "Two temporary independent probes exercise all seven empty-date views and reviewed-scope persistence. Four committed regression cases cover no-activity handling."
+      },
+      "format_review": "Installed Streamlit NumberColumn documentation explicitly supports %,d for grouped integer formatting. Display wrapper leaves calculation/export frames and account IDs unchanged.",
+      "finding": "No new failure found in the exercised UI formatting and empty-state changes."
+    },
+    "final_serialized_full_suite_after_table_change": "Pending implementing agent serialized run; previous84-pass record remains historical."
   },
   "limitations": [
     "No real-browser or public hosted-app interactions performed by this reviewer; AppTest is not a substitute for the required final hosted screenshot and video checks.",
@@ -97,5 +112,15 @@
     "No cloud concurrency, long-running production capacity, future uptime or final video verification is claimed.",
     "This audit does not certify final PDFs, response letter or all required feedback points. It reports the tested application fixes."
   ],
-  "conclusion": "Two independently reproduced production state bugs were repaired and their rechecks pass. No additional production break was found in the exercised updated local app. All14 intentional calculation errors were caught. Final serialized full suite passed84tests; prior concurrent-run timing failures are retained transparently. Hosted-browser and original-source requirements remain separate."
+  "conclusion": "Two independently reproduced production state bugs were repaired and their rechecks pass. No additional production break was found in the exercised updated local app. All14 intentional calculation errors were caught. Final serialized full suite passed84tests; prior concurrent-run timing failures are retained transparently. Hosted-browser and original-source requirements remain separate.",
+  "final_serialized_test_run": {
+    "command": ".venv/bin/python -m pytest -q",
+    "checked_at_utc": "2026-12-01T05:07:05.274849+00:00",
+    "returncode": 0,
+    "stdout": "........................................................................ [ 84%]\n.............                                                            [100%]\n85 passed in 5.77s\n",
+    "stderr": "",
+    "elapsed_seconds": 6.425,
+    "scope": "Serialized final-code run; prior concurrent AppTest timeouts remain documented. No test timeout was raised to obtain this result."
+  },
+  "final_test_status": "85 passed in 5.77 seconds; exit0; serialized final run after formatting/empty-state refinements."
 }

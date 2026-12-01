@@ -3,6 +3,7 @@ import math
 
 import pandas as pd
 import streamlit as st
+from src.display import readable_dataframe
 
 from src.explore import (account_profiles, daily_activity, exclusion_sensitivity,
                          period_comparison, repeated_single_song,
@@ -52,7 +53,11 @@ def remaining_panel(rows, context):
     a.metric('Remaining plays', f'{int(detail.plays.sum()):,}')
     b.metric('Remaining accounts', f'{len(detail):,}')
     if detail.empty:
-        st.info('No accounts remain. There may be no observed activity, or the original ten cover every observed account.')
+        if not (rows.artist_key == artist).any():
+            no_activity_message(context,artist)
+            st.caption('Change the artist or playback dates to inspect other observed activity.')
+        else:
+            st.info('No accounts remain because the original ten cover every observed account. Open Overview for the original audience or Exclusion sensitivity for a smaller cutoff.')
     else:
         pages = max(1, math.ceil(len(detail)/50))
         if st.session_state.get('remaining_page', 1) > pages:
@@ -60,7 +65,7 @@ def remaining_panel(rows, context):
         page = st.number_input('Page (50 accounts per page)', 1, pages, key='remaining_page')
         shown = detail.iloc[(page-1)*50:page*50].copy()
         shown['most_played_track_share'] = shown.most_played_track_share.map(percent)
-        st.dataframe(shown.rename(columns={'rank': 'Rank after exclusion', 'user_id': 'Account ID', 'plays': 'Plays', 'distinct_tracks': 'Distinct tracks', 'most_played_track_label': 'Most-played track', 'most_played_track_plays': 'Most-played track plays', 'most_played_track_share': 'Track share'}).drop(columns=['artist_key', 'artist_label', 'most_played_track_key']), hide_index=True, width='stretch')
+        readable_dataframe(shown.rename(columns={'rank': 'Rank after exclusion', 'user_id': 'Account ID', 'plays': 'Plays', 'distinct_tracks': 'Distinct tracks', 'most_played_track_label': 'Most-played track', 'most_played_track_plays': 'Most-played track plays', 'most_played_track_share': 'Track share'}).drop(columns=['artist_key', 'artist_label', 'most_played_track_key']), hide_index=True, width='stretch')
         st.caption(f'Page {page} of {pages}. Download includes all {len(detail):,} retained accounts.')
     export_table(detail, context, 'remaining_listeners', 'Original top 10 removed once, per artist')
 
@@ -79,7 +84,7 @@ def patterns_panel(rows, context):
         display['single_song_share_range'] = [('Undefined' if pd.isna(low) else f'{low:.1%} to {high:.1%}')
                                               for low, high in zip(summary.single_song_share_low, summary.single_song_share_high)]
         display = display.drop(columns=['single_song_share_low', 'single_song_share_high'])
-        st.dataframe(display.rename(columns={'artist_key': 'Artist', 'all_accounts': 'All accounts', 'single_song_accounts': 'Single-song accounts', 'one_play_accounts': 'One-play accounts', 'repeat_single_song_accounts': 'Repeat single-song accounts', 'repeat_single_song_share': 'Repeat single-song share of all accounts', 'single_song_share': 'Single-song share', 'single_song_share_range': 'Single-song share range (95%)'}), hide_index=True, width='stretch')
+        readable_dataframe(display.rename(columns={'artist_key': 'Artist', 'all_accounts': 'All accounts', 'single_song_accounts': 'Single-song accounts', 'one_play_accounts': 'One-play accounts', 'repeat_single_song_accounts': 'Repeat single-song accounts', 'repeat_single_song_share': 'Repeat single-song share of all accounts', 'single_song_share': 'Single-song share', 'single_song_share_range': 'Single-song share range (95%)'}), hide_index=True, width='stretch')
         st.caption('Single-song share range (95%): an illustrative Wilson calculation assuming independent accounts, shown to expose small counts. '
                    'One account with one observed track gives 100% and about 21%–100%; one account with multiple tracks gives 0% and about 0%–79%. '
                    'This is not uncertainty about the music market: these are not a random audience sample, and the range does not measure missing submission coverage.')
@@ -90,7 +95,7 @@ def patterns_panel(rows, context):
     cohort = repeated_single_song(rows, artist)
     st.markdown('**Repeated single-song accounts**')
     st.caption('Exactly one observed track and at least two plays. Complete cohort; ordered by plays descending, then numeric account ID. These IDs do not imply contactability.')
-    st.dataframe(cohort.rename(columns={'artist_key': 'Artist', 'user_id': 'Account ID', 'most_played_track_label': 'Track', 'plays': 'Plays'}), hide_index=True, width='stretch')
+    readable_dataframe(cohort.rename(columns={'artist_key': 'Artist', 'user_id': 'Account ID', 'most_played_track_label': 'Track', 'plays': 'Plays'}), hide_index=True, width='stretch')
     export_table(cohort, context, 'repeat_single_song_accounts')
 
 
@@ -99,12 +104,15 @@ def daily_panel(rows, context):
     artist = focus_artist(context, 'daily_artist')
     st.warning('Coverage completeness and comparability are unknown for every playback day. A zero means no events observed in this dump, not no listening. A spike may reflect which histories were submitted.')
     daily = daily_activity(rows, artist, context.first_day, context.last_day)
+    if not daily.plays.sum():
+        no_activity_message(context,artist)
+        st.caption('Change the artist or playback dates to inspect other observed activity.')
     a, b = st.columns(2)
     a.metric('Observed plays', f'{int(daily.plays.sum()):,}')
     b.metric('Days with observed activity', f'{int((daily.plays > 0).sum()):,} / {len(daily):,}')
     st.line_chart(daily.set_index('playback_day_utc')[['plays']], x_label='Playback day (UTC)', y_label='Observed plays')
     st.caption('Daily accounts count each account once per day; adding daily account counts does not give distinct accounts for the whole period.')
-    st.dataframe(daily.rename(columns={'playback_day_utc': 'Playback day (UTC)', 'plays': 'Observed plays', 'accounts': 'Observed accounts', 'coverage': 'Coverage'}), hide_index=True, width='stretch')
+    readable_dataframe(daily.rename(columns={'playback_day_utc': 'Playback day (UTC)', 'plays': 'Observed plays', 'accounts': 'Observed accounts', 'coverage': 'Coverage'}), hide_index=True, width='stretch')
     daily['artist_key'] = artist
     export_table(daily, context, 'daily_activity')
 
@@ -120,7 +128,7 @@ def sensitivity_panel(rows, context):
         st.warning('At least one cutoff removes a majority of observed accounts. Interpret the remaining audience alongside the original counts.')
     display = sensitivity.copy()
     display['accounts_removed_share'] = display.accounts_removed_share.map(percent)
-    st.dataframe(display.rename(columns={'cutoff': 'Top accounts removed', 'removed_accounts': 'Actual accounts removed', 'remaining_accounts': 'Remaining accounts', 'remaining_plays': 'Remaining plays', 'accounts_removed_share': 'Share of accounts removed', 'majority_removed': 'Majority removed'}), hide_index=True, width='stretch')
+    readable_dataframe(display.rename(columns={'cutoff': 'Top accounts removed', 'removed_accounts': 'Actual accounts removed', 'remaining_accounts': 'Remaining accounts', 'remaining_plays': 'Remaining plays', 'accounts_removed_share': 'Share of accounts removed', 'majority_removed': 'Majority removed'}), hide_index=True, width='stretch')
     st.caption('Each cutoff starts with the same original ranking. This sensitivity view never changes the original top-10 concentration.')
     sensitivity['artist_key'] = artist
     export_table(sensitivity, context, 'exclusion_sensitivity')
@@ -142,7 +150,7 @@ def periods_panel(first_rows, second_rows, context, second_dates):
     shown = comparison.copy()
     for col in ['plays_change', 'accounts_change']:
         shown[col] = shown[col].map(percent)
-    st.dataframe(shown.rename(columns={'artist_key': 'Artist', 'period_1_days': 'Days: period 1', 'period_2_days': 'Days: period 2', 'period_1_plays': 'Plays: period 1', 'period_2_plays': 'Plays: period 2', 'plays_difference': 'Plays: difference', 'plays_change': 'Plays: % change', 'period_1_accounts': 'Accounts: period 1', 'period_2_accounts': 'Accounts: period 2', 'accounts_difference': 'Accounts: difference', 'accounts_change': 'Accounts: % change'}), hide_index=True, width='stretch')
+    readable_dataframe(shown.rename(columns={'artist_key': 'Artist', 'period_1_days': 'Days: period 1', 'period_2_days': 'Days: period 2', 'period_1_plays': 'Plays: period 1', 'period_2_plays': 'Plays: period 2', 'plays_difference': 'Plays: difference', 'plays_change': 'Plays: % change', 'period_1_accounts': 'Accounts: period 1', 'period_2_accounts': 'Accounts: period 2', 'accounts_difference': 'Accounts: difference', 'accounts_change': 'Accounts: % change'}), hide_index=True, width='stretch')
     comparison['period_2_first_day_utc'] = str(second_dates[0])
     comparison['period_2_last_day_utc'] = str(second_dates[1])
     export_table(comparison, context, 'period_comparison', 'Original exact credit; period 1 and period 2 as labelled')
@@ -161,7 +169,7 @@ def track_panel(rows, artist, context):
         st.caption(f'Account {user}: {len(tracks):,} tracks, {int(tracks.play_count.sum()):,} plays. Shares use this account’s original plays for this artist.')
         shown = tracks.copy()
         shown['share'] = shown.share.map(percent)
-        st.dataframe(shown[['track_label', 'play_count', 'share']].rename(columns={'track_label': 'Track', 'play_count': 'Plays', 'share': 'Share of account plays'}), hide_index=True, width='stretch')
+        readable_dataframe(shown[['track_label', 'play_count', 'share']].rename(columns={'track_label': 'Track', 'play_count': 'Plays', 'share': 'Share of account plays'}), hide_index=True, width='stretch')
         tracks['artist_key'] = artist
         tracks['user_id'] = user
         export_table(tracks, context, 'account_tracks')

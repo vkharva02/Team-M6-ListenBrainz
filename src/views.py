@@ -1,6 +1,7 @@
 """Formatting and rendering only; metrics arrive from analysis."""
 import pandas as pd
 import streamlit as st
+from src.display import readable_dataframe
 from src.contracts import DisplayContext
 from src.analysis import comparison_for_selection
 from src.explore import observation_summary
@@ -53,7 +54,7 @@ def render_comparison(comparison_table,remaining_table_or_none,context):
     display['top_10_share']=display.top_10_share.map(lambda x:'N/A' if pd.isna(x) else f'{x:.1%}')
     display['equal_listening_top_10_share']=display.equal_listening_top_10_share.map(lambda x:'N/A' if pd.isna(x) else f'{x:.1%}')
     display['original_plays_per_account']=display.original_plays_per_account.map(lambda x:'N/A' if pd.isna(x) else f'{x:,.2f}')
-    st.dataframe(display[columns].rename(columns={'artist_label':'Artist','total_plays':'Total plays','distinct_accounts':'Distinct accounts','original_plays_per_account':'Original plays per observed account','top_account_plays':'Top-account plays','top_account_count':'Top-account count','top_10_share':'Original top-10 share','equal_listening_top_10_share':'Equal-listening top-10 share','remaining_plays':'Remaining plays','remaining_accounts':'Remaining accounts'}),hide_index=True,width='stretch')
+    readable_dataframe(display[columns].rename(columns={'artist_label':'Artist','total_plays':'Total plays','distinct_accounts':'Distinct accounts','original_plays_per_account':'Original plays per observed account','top_account_plays':'Top-account plays','top_account_count':'Top-account count','top_10_share':'Original top-10 share','equal_listening_top_10_share':'Equal-listening top-10 share','remaining_plays':'Remaining plays','remaining_accounts':'Remaining accounts'}),hide_index=True,width='stretch')
     st.caption('Equal-listening top-10 share: the top-10 share this artist would show if every account played the same amount (10 divided by the accounts, at most 100%). '
                'It is the lowest the top-10 share can be for this audience size. The closer the two shares are, the more the top-10 share is set by the small audience, not by heavy listeners; with 10 or fewer accounts both are always 100%.')
     with st.expander('How concentration is calculated'):
@@ -77,5 +78,5 @@ def render_listener_detail(detail_table,context):
     display=detail_table.copy()
     display['Account']=display.user_id.map(lambda u:f'{labels[int(u)]} ({u})' if int(u) in labels else str(u))
     display['most_played_track_share']=display.most_played_track_share.map(lambda x:f'{x:.1%}')
-    st.dataframe(display[['rank','Account','plays','distinct_tracks','most_played_track_label','most_played_track_share']].rename(columns={'rank':'Rank','plays':'Plays','distinct_tracks':'Distinct tracks','most_played_track_label':'Most-played track','most_played_track_share':'Track share'}),hide_index=True,width='stretch')
+    readable_dataframe(display[['rank','Account','plays','distinct_tracks','most_played_track_label','most_played_track_share']].rename(columns={'rank':'Rank','plays':'Plays','distinct_tracks':'Distinct tracks','most_played_track_label':'Most-played track','most_played_track_share':'Track share'}),hide_index=True,width='stretch')
     st.caption('Original accounts remain in this table when exclusion is enabled. Track share is the most-played track’s share of that account’s plays for this artist.')

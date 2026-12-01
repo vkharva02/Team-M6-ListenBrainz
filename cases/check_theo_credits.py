@@ -12,7 +12,7 @@ from src.load_data import resolve_source, load_startup, load_rows
 from src.contracts import LoadRequest
 from datetime import date
 pd.set_option("display.width", 200)
-ROWS = "prepared/20261019-v1/counts/*.parquet"
+ROWS = str(resolve_source("prepared/current").rows_path)
 db = duckdb.connect()
 EXACT = "Arcade Fire"
 GROUP = ["Arcade Fire", "The Arcade Fire", "Arcade Fire, Owen Pallett", "Arcade Fire & Owen Pallett"]

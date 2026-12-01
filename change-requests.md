@@ -140,7 +140,7 @@ A filled request (from the class lottery app):
 - **Change:** Add an original "plays per observed account" column beside plays and accounts. Immediately above the table, show: "Activity in one submission extract; playback-date completeness is unknown. Accounts are not verified people or your target audience." Keep existing totals, original concentration and exclusion results unchanged.
 - **Acceptance:** Define the ratio as original total plays / original distinct accounts. The selection above shows Taylor Swift 5.96 and BTS 244.72; it remains explicitly original when exclusion is enabled. Zero accounts gives N/A. Keep the coverage statement visible without an expander. The addition helps catalog planners and other comparison users without changing their existing answers; it does not claim to estimate campus demand.
 - **Priority:** medium
-- **Status:** open - logged from Vishnu's case; not implemented. Maya's verdict and the limits on using the app for campus decisions remain unchanged.
+- **Status:** built in `a996ae4` (2026-11-30): original plays per observed account and visible selected-day concentration; tests/test_final_app.py. See final response letter for hosted evidence and remaining source-verification dependency.
 
 ### CR-12: Show repeated single-song share separately from single-song share
 
@@ -150,7 +150,7 @@ A filled request (from the class lottery app):
 - **Change:** Add "Repeat single-song share of all observed accounts", with numerator and denominator, to the summary and summary CSV. Define it as original accounts with exactly one observed track and at least two plays divided by all original observed accounts for the artist/date selection.
 - **Acceptance:** Mitski shows 21 / 195 = 10.8% alongside the unchanged 140 / 195 = 71.8%, counts and warnings. Zero accounts gives N/A; exclusion does not change this original-audience measure. Apply the definition consistently to every artist.
 - **Priority:** medium
-- **Status:** open - recorded from the submitted case; not implemented or deployment-tested.
+- **Status:** built in `a996ae4` (2026-11-30): separate repeated-single-song share of all original accounts, included in CSV; tests/test_final_app.py. See final response letter for hosted evidence and remaining source-verification dependency.
 
 ### CR-14: Make reviewed-credit scope clear when sharing grouped results
 
@@ -160,7 +160,7 @@ A filled request (from the class lottery app):
 - **Change:** Show one credit per line and explicit scope labels ("1 exact credit" and "6 selected credits" for this case). Show the difference as "+67 plays and +37 distinct accounts from the added credits". Use the same display for other artists while preserving exact/group results and the account-union method.
 - **Acceptance:** Elena's six specified credits produce the unchanged exact and group counts, visibly distinct scope labels, separately listed credits and the +67/+37 scope difference. Do not describe the difference as audience growth or newly acquired fans.
 - **Priority:** medium
-- **Status:** open - logged from the submitted proposal; not implemented.
+- **Status:** built in `a996ae4` (2026-11-30): one credit per line, explicit selected-credit count and scope differences, preserved exact/group totals; tests/test_final_app.py. See final response letter for hosted evidence and remaining source-verification dependency.
 
 
 ### CR-13: Show what each credit would add before it joins a reviewed group
@@ -171,4 +171,4 @@ A filled request (from the class lottery app):
 - **Change:** In Credit groups, show a table of every suggested or searched credit, before it is added, with: plays and accounts in the selected dates, accounts not already in the exact credit, share of its plays from its top account, and first and last playback day. Keep the exact-credit and reviewed-group results and the text-match warning unchanged.
 - **Acceptance:** For Arcade Fire, all observed dates, "The Arcade Fire" shows 352 plays, 4 accounts, 3 new accounts, 92.6% from its top account, 2007-01-09 to 2026-10-18; for Sep 20-Oct 19 it shows 1 play, 1 account, 1 new account. Values match independent SQL. Existing exact and group totals for every artist are unchanged; the table only adds information before a choice, so it does not change any teammate's case numbers.
 - **Priority:** medium
-- **Status:** open
+- **Status:** built in `a996ae4` (2026-11-30): ordered credit contributions plus candidate preview before inclusion; tests/test_dashboard.py and tests/test_adversarial_review.py. See final response letter for hosted evidence and remaining source-verification dependency.
