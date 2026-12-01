@@ -58,6 +58,26 @@ def single_song_summary(rows, artist_keys):
                         'one_play_accounts': int((singles.plays == 1).sum()), 'repeat_single_song_accounts': int((singles.plays >= 2).sum()),
                         'single_song_share': len(singles) / len(selected) if len(selected) else float('nan')})
         records[-1]['single_song_share_low'], records[-1]['single_song_share_high'] = wilson_interval(len(singles), len(selected))
+    result = pd.DataFrame(records)
+    result['repeat_single_song_share'] = result.repeat_single_song_accounts.div(result.all_accounts.replace(0, float('nan')))
+    return result
+
+
+def observation_summary(rows, artist_keys):
+    """Descriptive coverage of this selection, never a completeness estimate."""
+    records = []
+    for artist in artist_keys:
+        selected = rows[rows.artist_key == artist]
+        daily = selected.groupby('playback_day_utc').play_count.sum().sort_index()
+        total = int(daily.sum())
+        account_days = selected.groupby(['playback_day_utc', 'user_id']).play_count.sum()
+        heavy = account_days[account_days > 960]
+        records.append({'artist_key': artist, 'plays': total,
+                        'peak_day': daily.idxmax() if total else None,
+                        'peak_day_plays': int(daily.max()) if total else 0,
+                        'peak_day_share': float(daily.max() / total) if total else float('nan'),
+                        'observed_days': len(daily), 'heavy_account_days': len(heavy),
+                        'heavy_account_day_plays': int(heavy.sum())})
     return pd.DataFrame(records)
 
 
@@ -95,6 +115,7 @@ def period_comparison(first_rows, second_rows, artist_keys, first_dates, second_
     first = compare_artists(first_rows).set_index('artist_key')
     second = compare_artists(second_rows).set_index('artist_key')
     records = []
+    equal_lengths = (first_dates[1]-first_dates[0]) == (second_dates[1]-second_dates[0])
     for artist in artist_keys:
         a = first.loc[artist] if artist in first.index else None
         b = second.loc[artist] if artist in second.index else None
@@ -103,9 +124,9 @@ def period_comparison(first_rows, second_rows, artist_keys, first_dates, second_
         records.append({'artist_key': artist, 'period_1_days': (first_dates[1]-first_dates[0]).days+1,
                         'period_2_days': (second_dates[1]-second_dates[0]).days+1,
                         'period_1_plays': p1, 'period_2_plays': p2, 'plays_difference': p2-p1,
-                        'plays_change': (p2-p1)/p1 if p1 else float('nan'),
+                        'plays_change': (p2-p1)/p1 if p1 and equal_lengths else float('nan'),
                         'period_1_accounts': u1, 'period_2_accounts': u2, 'accounts_difference': u2-u1,
-                        'accounts_change': (u2-u1)/u1 if u1 else float('nan')})
+                        'accounts_change': (u2-u1)/u1 if u1 and equal_lengths else float('nan')})
     return pd.DataFrame(records)
 
 

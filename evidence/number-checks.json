@@ -1,5 +1,5 @@
 {
-  "prepared_version": "20261019-v1",
+  "prepared_version": "20261019-v2",
   "first_day_utc": "2026-09-20",
   "last_day_utc": "2026-10-19",
   "scope": "Local app functions independently checked against SQL over committed Parquet; no live-app verification claimed",

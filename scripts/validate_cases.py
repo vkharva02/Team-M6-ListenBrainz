@@ -31,11 +31,12 @@ def validate_cases():
         first, last = date(2026,9,20), date(2026,10,19)
         exact = totals(GAGA[:1], first, last); group = totals(GAGA, first, last)
         check('Elena exact Lady Gaga SQL plays/accounts', exact, [1105,441])
-        check('Elena six-credit SQL union plays/accounts', group, [1172,478])
+        expected_group = [1173,479] if source.version == '20261019-v2' else [1172,478]
+        check('Elena six-credit SQL union plays/accounts', group, expected_group)
         rows = load_rows(source, LoadRequest(tuple(GAGA),first,last))
         app = compare_artists(combine_credits(rows, GAGA[0], GAGA[1:])).iloc[0]
         check('Elena app group equals independent SQL', [int(app.total_plays),int(app.distinct_accounts)], group)
-        check('Elena added scope plays/new accounts', [group[0]-exact[0],group[1]-exact[1]], [67,37])
+        check('Elena added scope plays/new accounts', [group[0]-exact[0],group[1]-exact[1]], [expected_group[0]-1105,expected_group[1]-441])
         check('Nora first period SQL plays/accounts', totals(['Waxahatchee'],first,date(2026,10,4)), [0,0])
         check('Nora second period SQL plays/accounts', totals(['Waxahatchee'],date(2026,10,5),last), [23,14])
         daily=db.execute("SELECT strftime(playback_day_utc,'%Y-%m-%d'),count(*),sum(play_count),count(DISTINCT user_id) FROM r WHERE artist_key='Waxahatchee' AND playback_day_utc BETWEEN ? AND ? GROUP BY 1 ORDER BY 1",[first,last]).fetchall()

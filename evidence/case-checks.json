@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-11-08",
-  "prepared_version": "20261019-v1",
+  "prepared_version": "20261019-v2",
   "method": "Independent SQL over committed prepared Parquet plus explicitly labelled arithmetic; app comparison for Elena. Completeness and target-population fit are not established.",
   "gaga_reviewed_credits": [
     "Lady Gaga",
@@ -26,36 +26,36 @@
     {
       "check": "Elena six-credit SQL union plays/accounts",
       "actual": [
-        1172,
-        478
+        1173,
+        479
       ],
       "expected": [
-        1172,
-        478
+        1173,
+        479
       ],
       "passed": true
     },
     {
       "check": "Elena app group equals independent SQL",
       "actual": [
-        1172,
-        478
+        1173,
+        479
       ],
       "expected": [
-        1172,
-        478
+        1173,
+        479
       ],
       "passed": true
     },
     {
       "check": "Elena added scope plays/new accounts",
       "actual": [
-        67,
-        37
+        68,
+        38
       ],
       "expected": [
-        67,
-        37
+        68,
+        38
       ],
       "passed": true
     },

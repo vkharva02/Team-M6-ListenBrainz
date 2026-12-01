@@ -1,0 +1,81 @@
+{
+  "checked_at_utc": "2026-12-01T04:29:54.831663+00:00",
+  "reviewer": "Independent adversarial-review agent, separate from implementing agent",
+  "base_commit_at_review": "676edc36de613ba327e59a7782e0ad0bbc291fca",
+  "tested_source_sha256": {
+    "dashboard.py": "db4077c327f7f93bace512a4783cd3ecf50f2d2228bc896026cd7d60ed39d899",
+    "src/analysis.py": "4b4781f7e6950e1ffee12f67eb3721325dd08e3c0760c5180965c0c74fec08d2",
+    "src/contracts.py": "6f3cb79688013891b89eff0a8187e8fa1c90f7455ce6ef62ac554ecbacd77aac",
+    "src/explore.py": "a92f36e33ef85b57377d075ff4c02cd254e3869b2b3aef863affea71c59a68a1",
+    "src/explore_views.py": "56f9f0bdc899113de3266716434b46fc72d506264cb774b7e466499dd6859aaa",
+    "src/load_data.py": "be8376c23f8f6ae3594d33ba59c8c5f960c4f7d9b6aae3875d81bbab36ce9b09",
+    "src/prepare_data.py": "3429aec1042a9bb9adda82bb95768ee26b5866a3013d832e782ebb1f7c8e1f24",
+    "src/process_memory.py": "fe5a919ad4a95c8dc3b38324866bebf7ba5ca4436e68bb12dc224ee60fd9a593",
+    "src/views.py": "f56ef20e918462063bcf8775f740f47b1d37b34927e1ecffb75b7270463e6bfb"
+  },
+  "scope": "Local independent source review, Streamlit AppTest callbacks/state transitions, hand-worked metric fixtures, actual prepared-data cross-check and isolated mutation tests. No public hosted-browser or source-publisher validation is claimed.",
+  "baseline": {
+    "existing_suite": "46 passed in 3.59s",
+    "reproduced_production_bugs": [
+      {
+        "id": "IR-1",
+        "problem": "Open listener detail remains on artist A after its visible selector changes to artist B",
+        "steps": [
+          "Select A and B",
+          "Open original top-ten detail for A",
+          "Change Listener detail artist to B without pressing the button again"
+        ],
+        "observed": "detail_artist stayed A while selector displayed B",
+        "fix": "Open detail now follows the selected artist on every rerun",
+        "recheck": "PASS: detail_artist is B and the one-row/one-play B fixture replaces the two-account A table",
+        "permanent_regression": "tests/test_adversarial_review.py::test_open_listener_detail_follows_artist_selector"
+      },
+      {
+        "id": "IR-2",
+        "problem": "Reviewed credits are silently forgotten when leaving and returning to Credit groups",
+        "steps": [
+          "Select A",
+          "In Credit groups search B and include B",
+          "Open Overview",
+          "Return to Credit groups"
+        ],
+        "observed": "credits_A changed from [B] to []; group dropped from 3 to 2 fixture plays",
+        "fix": "Reviewed groups have durable per-session storage independent of widget lifecycle",
+        "recheck": "PASS after workspace changes, switching group artist, and changing date selection",
+        "permanent_regression": "tests/test_adversarial_review.py::test_reviewed_scope_survives_workspace_artist_and_date_changes"
+      }
+    ],
+    "additional_wording_finding": "Single-account Wilson example originally described21%-100% even when the account played multiple tracks. Final caption distinguishes0%-79% and21%-100% and disclaims market/coverage inference.",
+    "synthetic_probe_not_counted_as_production_bug": "A U+2060 word-joiner normalization probe fails. This codepoint was not present in the actual v1 artist index; retaining it is not evidence that the reported actual-data encoding fix failed. Actual joiners may carry linguistic/emoji meaning."
+  },
+  "recheck": {
+    "full_suite": {
+      "command": ".venv/bin/python -m pytest -q",
+      "result": "70 passed in 5.19s",
+      "exit_code": 0
+    },
+    "independent_regressions": {
+      "command": ".venv/bin/python -m pytest -q tests/test_adversarial_review.py",
+      "result": "13 passed in 1.05s",
+      "exit_code": 0
+    },
+    "extra_local_interactions": [
+      "All seven workspaces with artist B and an empty selected playback date completed without exception or error.",
+      "Reviewed group survived workspace, group artist, playback-date and clear/reselect changes in additional ignored probes.",
+      "Candidate-preview implementation reviewed: preview is not included in group totals and new-account count is relative to already-included credits.",
+      "Ten-artist notice, export zero rows/remaining columns and coverage-by-selected-artist tests are included in the full suite maintained by the implementing agent."
+    ],
+    "mutation_command": ".venv/bin/python -m scripts.run_mutation_checks",
+    "mutations_caught": 14,
+    "mutations_attempted": 14,
+    "mutation_record": "evidence/mutation-checks.json",
+    "mutation_method": "Source snapshots copied into disposable directories. Tests must fail assertions with exit1; collection errors are rejected, not counted as catches."
+  },
+  "limitations": [
+    "No real-browser or public hosted-app interactions performed by this reviewer; AppTest is not a substitute for the required final hosted screenshot and video checks.",
+    "Original publisher dump2731 is missing. Actual Parquet checks and mutation tests do not satisfy R7 source-to-prepared verification.",
+    "No cloud concurrency, long-running production capacity, future uptime or final video verification is claimed.",
+    "This audit does not certify final PDFs, response letter or all required feedback points. It reports the tested application fixes."
+  ],
+  "conclusion": "Two independently reproduced production state bugs were repaired and their rechecks pass. No additional production break was found in the exercised updated local app. All14 intentional calculation errors were caught. Remaining hosted/source-data requirements are explicit."
+}

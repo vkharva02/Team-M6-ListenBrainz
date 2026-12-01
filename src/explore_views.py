@@ -59,7 +59,7 @@ def remaining_panel(rows, context):
         page = st.number_input('Page (50 accounts per page)', 1, pages, key='remaining_page')
         shown = detail.iloc[(page-1)*50:page*50].copy()
         shown['most_played_track_share'] = shown.most_played_track_share.map(percent)
-        st.dataframe(shown.rename(columns={'user_id': 'Account ID', 'plays': 'Plays', 'distinct_tracks': 'Distinct tracks', 'most_played_track_label': 'Most-played track', 'most_played_track_share': 'Track share'}).drop(columns=['artist_key', 'artist_label', 'most_played_track_key']), hide_index=True, width='stretch')
+        st.dataframe(shown.rename(columns={'rank': 'Rank after exclusion', 'user_id': 'Account ID', 'plays': 'Plays', 'distinct_tracks': 'Distinct tracks', 'most_played_track_label': 'Most-played track', 'most_played_track_plays': 'Most-played track plays', 'most_played_track_share': 'Track share'}).drop(columns=['artist_key', 'artist_label', 'most_played_track_key']), hide_index=True, width='stretch')
         st.caption(f'Page {page} of {pages}. Download includes all {len(detail):,} retained accounts.')
     export_table(detail, context, 'remaining_listeners', 'Original top 10 removed once, per artist')
 
@@ -74,12 +74,14 @@ def patterns_panel(rows, context):
     if not summary.empty:
         display = summary.copy()
         display['single_song_share'] = display.single_song_share.map(percent)
+        display['repeat_single_song_share'] = display.repeat_single_song_share.map(percent)
         display['single_song_share_range'] = [('Undefined' if pd.isna(low) else f'{low:.1%} to {high:.1%}')
                                               for low, high in zip(summary.single_song_share_low, summary.single_song_share_high)]
         display = display.drop(columns=['single_song_share_low', 'single_song_share_high'])
-        st.dataframe(display.rename(columns={'artist_key': 'Artist', 'all_accounts': 'All accounts', 'single_song_accounts': 'Single-song accounts', 'one_play_accounts': 'One-play accounts', 'repeat_single_song_accounts': 'Repeat single-song accounts', 'single_song_share': 'Single-song share', 'single_song_share_range': 'Single-song share range (95%)'}), hide_index=True, width='stretch')
-        st.caption('Single-song share range (95%): the shares that are consistent with what we observed, given how many accounts there are. '
-                   'Few accounts give a wide range, so the share says little; for example, one account always shows 0% or 100%, with a range of about 21% to 100%.')
+        st.dataframe(display.rename(columns={'artist_key': 'Artist', 'all_accounts': 'All accounts', 'single_song_accounts': 'Single-song accounts', 'one_play_accounts': 'One-play accounts', 'repeat_single_song_accounts': 'Repeat single-song accounts', 'repeat_single_song_share': 'Repeat single-song share of all accounts', 'single_song_share': 'Single-song share', 'single_song_share_range': 'Single-song share range (95%)'}), hide_index=True, width='stretch')
+        st.caption('Single-song share range (95%): an illustrative Wilson calculation assuming independent accounts, shown to expose small counts. '
+                   'One account with one observed track gives 100% and about 21%–100%; one account with multiple tracks gives 0% and about 0%–79%. '
+                   'This is not uncertainty about the music market: these are not a random audience sample, and the range does not measure missing submission coverage.')
         export_table(summary, context, 'audience_patterns')
     artist = focus_artist(context, 'cohort_artist')
     if artist not in summary.artist_key.values:
@@ -126,7 +128,10 @@ def sensitivity_panel(rows, context):
 def periods_panel(first_rows, second_rows, context, second_dates):
     st.subheader('Two playback periods, side by side')
     st.write(f'Period 1: {context.first_day} through {context.last_day}. Period 2: {second_dates[0]} through {second_dates[1]}. Both endpoints inclusive, UTC.')
-    st.warning('Differences describe observed events in this one submission dump. Coverage may differ between periods; these are not estimates of audience growth or campaign impact. Percentage change is undefined when the first value is zero.')
+    st.warning('Differences describe observed events in this one submission dump. Coverage may differ between periods; these are not estimates of audience growth or campaign impact. Percentage change is undefined when the first value is zero or the periods have different lengths.')
+    from dataclasses import replace
+    from src.views import render_observation_context
+    render_observation_context(second_rows,replace(context,first_day=second_dates[0],last_day=second_dates[1]),'Period 2')
     if second_dates[0] <= context.last_day and second_dates[1] >= context.first_day:
         st.info('The periods overlap: some listening activity contributes to both columns.')
     comparison = period_comparison(first_rows, second_rows, context.selected_artists,

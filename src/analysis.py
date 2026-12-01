@@ -45,6 +45,24 @@ def remaining_activity(rows,top_n=10):
     comparison=compare_artists(rows,top_n)
     return table([[r.artist_key,r.artist_label,r.total_plays-r.top_account_plays,r.distinct_accounts-r.top_account_count,r.top_account_plays,r.top_account_count,r.top_10_share] for r in comparison.itertuples()],REMAIN)
 
+
+def comparison_for_selection(comparison, remaining, selected_artists):
+    """The same complete, unformatted comparison feeds the screen and CSV."""
+    selected = pd.DataFrame([{'artist_key': key, 'selected_label': label}
+                             for key, label in selected_artists.items()])
+    result = selected.merge(comparison, on='artist_key', how='left')
+    result['artist_label'] = result.artist_label.fillna(result.selected_label)
+    for col in ['total_plays', 'distinct_accounts', 'top_account_plays', 'top_account_count']:
+        result[col] = result[col].fillna(0).astype('int64')
+    result['original_plays_per_account'] = result.total_plays.div(result.distinct_accounts.replace(0, float('nan')))
+    result['observation'] = result.total_plays.map(lambda n: 'Observed activity' if n else 'No observed activity in selected dates.')
+    result['top_ten_exclusion_applied'] = remaining is not None
+    if remaining is not None:
+        result = result.merge(remaining[['artist_key', 'remaining_plays', 'remaining_accounts']], on='artist_key', how='left')
+        for col in ['remaining_plays', 'remaining_accounts']:
+            result[col] = result[col].fillna(0).astype('int64')
+    return result.drop(columns='selected_label')
+
 def listener_detail(rows,artist_key,top_n=10):
     validate(rows,top_n)
     if not isinstance(artist_key,str) or not artist_key: raise ValueError('Detail artist key is required')

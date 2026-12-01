@@ -7,7 +7,7 @@ import streamlit as st
 from src.contracts import DisplayContext,LoadRequest
 from src.load_data import resolve_source,load_startup,load_rows,load_account_labels
 from src.analysis import compare_artists,remaining_activity,listener_detail
-from src.views import render_comparison,render_listener_detail,render_coverage
+from src.views import render_comparison,render_listener_detail,render_coverage,render_observation_context
 from src.explore import combine_credits, credit_candidates
 from src.explore_views import (daily_panel, export_table, patterns_panel, periods_panel,
                                remaining_panel, sensitivity_panel, track_panel)
@@ -16,12 +16,18 @@ WORKSPACES = ['Overview', 'Remaining listeners', 'Credit groups', 'Compare perio
               'Exclusion sensitivity', 'Daily activity', 'Audience patterns']
 
 
-def choose_example(keys, dates):
+def choose_example(keys, dates, workspace='Overview'):
     st.session_state.artist_keys = keys
     st.session_state.dates = dates
     st.session_state.artist_search = ''
     st.session_state.detail_open = False
-    st.session_state.workspace = 'Overview'
+    st.session_state.workspace = workspace
+
+
+def remember_credits(artist, widget_key):
+    groups = dict(st.session_state.get('reviewed_credit_groups', {}))
+    groups[artist] = list(st.session_state.get(widget_key, []))
+    st.session_state.reviewed_credit_groups = groups
 
 
 def valid_dates(dates, first, last):
@@ -87,7 +93,10 @@ def main():
         # Only bounded matches and existing selections go to the browser widget.
         options=list(dict.fromkeys([*state.artist_keys,*matches.artist_key.tolist()]))
         collisions=metadata.artists.artist_label.value_counts()
+        st.caption('Select up to 10 artists. “Select all” keeps at most 10 shown options, not every search match.')
         keys=st.multiselect('Artists',options=options,format_func=lambda k:artists[k]+(f' [{k}]' if collisions[artists[k]]>1 else ''),key='artist_keys',max_selections=10)
+        if len(keys)==10 and len(options)>10:
+            st.warning(f'Only 10 of the {len(options):,} shown options are selected. Other matches are not included. Remove an artist to choose another.')
         if match_count>50:
             st.caption('Showing the 50 most-played matches. Refine your search to find more artists. Selected artists stay available.')
         elif not match_count:
@@ -103,11 +112,11 @@ def main():
         st.info('Choose at least one artist to compare')
         st.markdown('### Start with a decision')
         st.write('Search for a catalog artist in the sidebar, or try one of these real-data examples. Then open a workspace to inspect the evidence.')
-        examples=[('Compare concentration', ['Taylor Swift','BTS']), ('Inspect a small audience', ['Waxahatchee']), ('Explore single-song listening', ['Mitski'])]
-        for col,(label,example) in zip(st.columns(3),examples):
+        examples=[('Compare concentration', ['Taylor Swift','BTS'], 'Overview'), ('Inspect a small audience', ['Waxahatchee'], 'Exclusion sensitivity'), ('Explore single-song listening', ['Mitski'], 'Audience patterns')]
+        for col,(label,example,target) in zip(st.columns(3),examples):
             available=[k for k in example if k in artists]
             if available:
-                col.button(label,on_click=choose_example,args=(available,default_dates),width='stretch')
+                col.button(label,on_click=choose_example,args=(available,default_dates,target),width='stretch')
         render_coverage(context)
         return
     if len(dates)!=2 or dates[0]>dates[1] or dates[0]<first or dates[1]>last:
@@ -115,6 +124,7 @@ def main():
     second_dates=None
     extra_credits=[]
     group_artist=None
+    preview_credit=None
     if workspace=='Compare periods':
         second_dates=st.date_input('Period 2 playback dates (UTC)', value=default_dates, min_value=first, max_value=last, key='second_dates')
         if not valid_dates(second_dates,first,last):
@@ -129,21 +139,33 @@ def main():
         credit_search=st.text_input('Search credit variants (optional)', key='credit_search', placeholder='Leave blank for suggested variants')
         candidates=credit_candidates(metadata.artists,group_artist,credit_search)
         credit_key='credits_'+group_artist
-        previous=[k for k in state.get(credit_key,[]) if k in artists and k!=group_artist]
+        stored=state.get('reviewed_credit_groups',{}).get(group_artist, state.get(credit_key,[]))
+        previous=[k for k in stored if k in artists and k!=group_artist]
         if state.get(credit_key,[])!=previous:
             state[credit_key]=previous
         credit_options=list(dict.fromkeys([*previous,*candidates.artist_key.head(50).tolist()]))
         credit_options=[k for k in credit_options if k!=group_artist and k in artists]
-        extra_credits=st.multiselect('Include these reviewed credits', credit_options, key=credit_key, max_selections=20)
+        extra_credits=st.multiselect('Include these reviewed credits', credit_options, key=credit_key, max_selections=20,
+                                    on_change=remember_credits,args=(group_artist,credit_key))
         st.caption(f'Showing up to 50 matching credits. Always included: {group_artist}. Review names before adding them; exact track titles are combined within the reviewed group. No global identity mapping is changed.')
+        if st.checkbox('Inspect a candidate before including it',key='preview_credit_enabled'):
+            preview_options=[credit for credit in credit_options if credit not in extra_credits]
+            if preview_options:
+                if state.get('preview_credit_key') not in preview_options:
+                    state.preview_credit_key=preview_options[0]
+                preview_credit=st.selectbox('Candidate credit to inspect',preview_options,key='preview_credit_key')
+            else:
+                st.info('No unselected candidate is shown. Search for another credit to inspect it.')
     try:
         with st.spinner('Loading selected activity and calculating audience measures…'):
-            loaded=rows_cached(source,tuple(sorted(set([*keys,*extra_credits]))),dates[0],dates[1])
+            loaded=rows_cached(source,tuple(sorted(set([*keys,*extra_credits,*([preview_credit] if preview_credit else [])]))),dates[0],dates[1])
             rows=loaded[loaded.artist_key.isin(keys)]
             comparison=compare_artists(rows)
             remaining=remaining_activity(rows) if exclude else None
         if workspace!='Overview':
             render_coverage(context)
+        if workspace!='Credit groups':
+            render_observation_context(rows,context)
         if workspace=='Remaining listeners':
             remaining_panel(rows,context)
             return
@@ -163,7 +185,10 @@ def main():
             return
         if workspace=='Credit groups':
             exact=compare_artists(rows[rows.artist_key==group_artist])
-            grouped=compare_artists(combine_credits(loaded,group_artist,extra_credits))
+            group_rows=combine_credits(loaded,group_artist,extra_credits)
+            group_context=replace(context,selected_artists={group_artist:artists[group_artist]})
+            render_observation_context(group_rows,group_context,'Reviewed group, selected dates')
+            grouped=compare_artists(group_rows)
             import pandas as pd
             records=[]
             for label,result in [('Exact credit',exact),('Reviewed credit group',grouped)]:
@@ -179,18 +204,34 @@ def main():
                 st.caption('New accounts are absent from the exact credit and all preceding credits in this table, in the selected dates. Changing the order can change each credit’s new-account count. Top-account share is that account’s share of the credit’s plays. Dates are observed playback dates, not complete listening history.')
                 st.dataframe(shown.rename(columns={'credit': 'Added credit', 'plays': 'Plays', 'accounts': 'Accounts', 'new_accounts': 'New to group so far', 'top_account_plays': 'Top account plays', 'top_account_share': 'Top account share', 'first_playback_day': 'First playback day (UTC)', 'last_playback_day': 'Last playback day (UTC)'}), hide_index=True, width='stretch')
                 export_table(review, context, 'credit_review', 'Added credits in order; new accounts relative to exact credit and preceding credits')
-            st.write('Included credits: '+', '.join([group_artist,*extra_credits]))
+            if preview_credit:
+                from src.explore import credit_review
+                preview=credit_review(loaded,group_artist,[*extra_credits,preview_credit]).tail(1).copy()
+                st.subheader('Candidate preview — not included in the group')
+                st.caption('New accounts are absent from the exact credit and every credit already selected. The candidate changes neither total above. Check identity and campaign rights before including it.')
+                shown_preview=preview.copy()
+                shown_preview['top_account_share']=shown_preview.top_account_share.map(lambda value:'N/A' if pd.isna(value) else f'{value:.1%}')
+                st.dataframe(shown_preview.rename(columns={'credit':'Candidate credit','plays':'Candidate plays','accounts':'Candidate accounts','new_accounts':'Accounts new to current group','top_account_plays':'Top account plays','top_account_share':'Top account share','first_playback_day':'First playback day (UTC)','last_playback_day':'Last playback day (UTC)'}),hide_index=True,width='stretch')
+            st.write('Included credits (one per line):')
+            st.code('\n'.join([group_artist,*extra_credits]),language=None)
             st.caption('Accounts are counted once across included credits. Reported plays are summed; repeated events are retained. Track titles that differ remain distinct; identical titles may still refer to different recordings.')
             output=pd.DataFrame(records)
+            output['credit_count']=[1,1+len(extra_credits)]
+            output['added_scope_plays']=[0,records[1]['Plays']-records[0]['Plays']]
+            output['added_scope_accounts']=[0,records[1]['Distinct accounts']-records[0]['Distinct accounts']]
+            st.info(f"Added reporting scope: +{output.added_scope_plays.iloc[1]:,} plays and +{output.added_scope_accounts.iloc[1]:,} distinct accounts across {1+len(extra_credits)} selected credits. This is not audience growth or newly acquired fans.")
             output['included_credits']=[group_artist,' | '.join([group_artist,*extra_credits])]
             export_table(output,context,'reviewed_credit_group','Exact credit and user-reviewed group; scope column identifies each row')
             return
-        render_comparison(comparison,remaining,context)
-        export_table(comparison,context,'audience_comparison')
+        displayed_comparison=render_comparison(comparison,remaining,context)
+        export_table(displayed_comparison,context,'audience_comparison',
+                     'Original exact credits with selected zero rows; remaining columns apply only when top_ten_exclusion_applied is true')
         st.divider()
         if state.get('detail_selector') not in keys:
             state.detail_selector=keys[0]
         detail=st.selectbox('Listener detail artist',options=keys,key='detail_selector',format_func=lambda k:artists[k])
+        if state.detail_open:
+            state.detail_artist=detail
         if st.button('Top 10 listeners',key='open_detail'):
             state.detail_artist=detail; state.detail_open=True
         if state.detail_open:
