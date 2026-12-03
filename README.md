@@ -17,6 +17,9 @@ platform reports, rights checks or campaign evaluation.
 
 ## Final deliverables and navigation
 
+- [December 3 rubric audit and remaining actions](docs/FINAL_RUBRIC_AUDIT.md):
+  all 12 criteria, required-feedback status and final hand-in sequence.
+
 - [Validation PDF](validation.pdf): Design, Cases, Results, Tests and hardening.
   [Editable source](validation.md). R7's unexecuted original-file check is explicit.
 - [Response letter](response-letter.pdf): R1-R11 and O1-O8, with point-level evidence.

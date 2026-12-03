@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-12-03T19:03:59.627234+00:00",
+  "app_url": "https://team-m6-listenbrainz.streamlit.app/",
+  "repository_commit": "b576774deed6eb91e7a111523ea9bd9921a2c8f2",
+  "method": "Fresh anonymous Playwright Chromium session, real example button and generated CSV fetched without credentials. This is a focused pre-submission smoke check, not a rerun of all23 prior public checks.",
+  "checks": [
+    {
+      "check": "App loaded without authentication",
+      "passed": true
+    },
+    {
+      "check": "Expected data version and visible selected-result caveat",
+      "passed": true,
+      "data_version": "20261019-v2"
+    },
+    {
+      "check": "Public opening-case values and CSV match submitted prepared-data result",
+      "passed": true,
+      "values": {
+        "Taylor Swift": [
+          3397,
+          570
+        ],
+        "BTS": [
+          177913,
+          727
+        ]
+      },
+      "reference": "evidence/number-checks.json"
+    },
+    {
+      "check": "No displayed app exception in exercised flow",
+      "passed": true
+    }
+  ],
+  "woke_sleeping_app": true,
+  "status": "passed",
+  "scope_limit": "Does not complete R6 address-bar recording or R7 original-source verification; team must recheck after last changes and review final video."
+}

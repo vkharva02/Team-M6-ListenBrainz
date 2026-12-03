@@ -1,6 +1,6 @@
 # Final-product status
 
-Updated November 30, 2026. This is an implementation/evidence tracker, not a claim
+Reviewed December 3, 2026; implementation/evidence completed November 30. This is an implementation/evidence tracker, not a claim
 that the final is ready to submit. Required hand-in: Friday, December 4, 2026,
 6:00 p.m. Pacific; one teammate submits the team ZIP to Brightspace.
 
@@ -37,6 +37,13 @@ that the final is ready to submit. Required hand-in: Friday, December 4, 2026,
   historical source material rather than final-live-app screenshots.
 
 ## Active finalization work
+
+See the [December 3 rubric audit](docs/FINAL_RUBRIC_AUDIT.md) for all 12 criteria.
+A fresh anonymous public-app check on December 3 passed: loaded after waking the
+sleeping app; v2 source, visible caveat, Maya comparison counts and public CSV
+matched the submitted prepared-data result. No app exception was shown in that
+flow. [Four focused checks](evidence/pre-submission-smoke.json); not a rerun of
+the earlier full suite or all 23 public checks. R6/R7 remain unmet.
 
 - [x] Final serialized test run recorded in `evidence/final-tests.json`: 85 passed
   in 5.77 seconds, exit code 0. This replaces the MVP's old 37-test status.

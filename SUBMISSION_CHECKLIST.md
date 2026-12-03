@@ -11,6 +11,8 @@ narration, but **R6 is still unmet** until the team supplies its real address-ba
 opening. **R7 is still unmet** because the unchanged publisher source file is
 missing. Do not describe the final as fully complete while these points remain open.
 See [FINAL_STATUS.md](FINAL_STATUS.md) and the [response letter](response-letter.md).
+The [December 3 rubric audit](docs/FINAL_RUBRIC_AUDIT.md) checks all 12 criteria;
+[four fresh public-app checks](evidence/pre-submission-smoke.json) passed that day.
 
 ## Required root files
 
