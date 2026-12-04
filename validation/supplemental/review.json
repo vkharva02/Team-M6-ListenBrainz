@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-12-04T04:27:11.212626+00:00",
+  "pdf": "r7-supplemental-dump-2828.pdf",
+  "pages": 1,
+  "pdf_sha256": "b8cff8b6d71fe70b89de7c7a2de619dbca9e162ca2b594dcfd845f8372de459a",
+  "final_comparisons_passed": 40,
+  "final_comparisons_failed": 0,
+  "initial_scope_mismatches_retained": 11,
+  "original_2731_R7_complete": false,
+  "all_147_existing_tracked_file_hashes_unchanged": true,
+  "validation_insertion": "Page1 of addendum after existing validation.pdf page15, before4.Tests and hardening (current page16). Original validation.pdf remains19pages and unchanged.",
+  "raw_retained_outside_git": true,
+  "raw_original_member_sha256": "cd515102721363fc49b1b3b77f096ff9d32f2272e6eca71438eb768e14b31e6a",
+  "script_sha256": {
+    "check_raw.py": "c4be23f954bbea934eb38472aedb8c3dd3ece1e8d42524884704f3c11ee598c3",
+    "capture_app.py": "733228dd1dae9f1917c06a0288fab5d0f1023b2a02f3f0a50009d2e9585dbfa9",
+    "compare.py": "ff571aa66cae55902491f9b6bc264fcb4db7ac5ad54c95979cc7066d8d595b78"
+  },
+  "visual_review": "Inspected final rendered page at2x: one page, readable five-column table, no clipping/overlap/black squares; exact source metadata, retained initial failures, reproducible commands and original2731limitation visible."
+}

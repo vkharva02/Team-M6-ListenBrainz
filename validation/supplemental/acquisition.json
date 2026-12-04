@@ -1,0 +1,46 @@
+{
+  "status": "verified",
+  "downloaded_at_utc": "2026-12-04T04:16:14.678544+00:00",
+  "dump_id": 2828,
+  "folder_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2828-20261204-000003-incremental/",
+  "filename": "listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst",
+  "archive_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2828-20261204-000003-incremental/listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst",
+  "checksum_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2828-20261204-000003-incremental/listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst.sha256",
+  "publisher_checksum_text": "8ef9e7880905c1cd2c3b8e45b67d02f18ef1c61f88850af238af28d90ad651b9",
+  "publisher_sha256": "8ef9e7880905c1cd2c3b8e45b67d02f18ef1c61f88850af238af28d90ad651b9",
+  "actual_sha256": "8ef9e7880905c1cd2c3b8e45b67d02f18ef1c61f88850af238af28d90ad651b9",
+  "archive_bytes": 938843768,
+  "archive_path": "/Users/vishnukharva/dso576/supplemental-r7-data/listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst",
+  "raw_storage_outside_git": "/Users/vishnukharva/dso576/supplemental-r7-data",
+  "attempts": [
+    {
+      "folder_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2829-20261204-000003-incremental/",
+      "status": "Prior verified metadata-only archive retained; no listens members, not used."
+    },
+    {
+      "folder_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2796-20261119-000002-incremental/",
+      "status": "HTTP Error 404: Not Found"
+    },
+    {
+      "folder_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2829-20261204-000003-incremental/",
+      "status": "Metadata-sized archive; no useful daily listens payload"
+    },
+    {
+      "folder_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2828-20261204-000003-incremental/",
+      "status": "official listing andSHA256 obtained"
+    }
+  ],
+  "original_2731_R7_complete": false,
+  "source_root": "/Users/vishnukharva/dso576/supplemental-r7-data/extracted/listenbrainz-listens-dump-2828-20261204-000003-incremental",
+  "raw_files": [
+    {
+      "file": "listens/0.listens",
+      "bytes": 9563615298,
+      "sha256": "cd515102721363fc49b1b3b77f096ff9d32f2272e6eca71438eb768e14b31e6a"
+    }
+  ],
+  "submission_timestamps": {
+    "START_TIMESTAMP": "2026-12-03 00:00:03.522224+00:00",
+    "END_TIMESTAMP": "2026-12-04 00:00:03.530789+00:00"
+  }
+}

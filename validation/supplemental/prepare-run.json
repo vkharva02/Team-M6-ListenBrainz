@@ -1,0 +1,16 @@
+{
+  "phase": "prepare",
+  "started_at_utc": "2026-12-04T04:17:11.095458+00:00",
+  "command_argv": [
+    "/Users/vishnukharva/dso576/Team-M6-ListenBrainz/.venv/bin/python",
+    "src/prepare_data.py",
+    "--source",
+    "/Users/vishnukharva/dso576/supplemental-r7-data/extracted/listenbrainz-listens-dump-2828-20261204-000003-incremental",
+    "--output",
+    "/Users/vishnukharva/dso576/supplemental-r7-data/prepared/dump-2828-supplemental"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 128.544,
+  "prepared_path": "/Users/vishnukharva/dso576/supplemental-r7-data/prepared/dump-2828-supplemental",
+  "log": "prepare.log"
+}

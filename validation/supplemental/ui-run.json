@@ -1,0 +1,20 @@
+{
+  "phase": "ui",
+  "started_at_utc": "2026-12-04T04:22:21.331521+00:00",
+  "command_argv": [
+    "/Users/vishnukharva/dso576/Team-M6-ListenBrainz/.venv/bin/python",
+    "/Users/vishnukharva/dso576/Team-M6-ListenBrainz/validation/supplemental/capture_app.py",
+    "--prepared",
+    "/Users/vishnukharva/dso576/supplemental-r7-data/prepared/dump-2828-supplemental",
+    "--start",
+    "2026-11-05",
+    "--end",
+    "2026-12-03",
+    "--output",
+    "/Users/vishnukharva/dso576/Team-M6-ListenBrainz/validation/supplemental/app-ui.json"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 7.14,
+  "prepared_path": "/Users/vishnukharva/dso576/supplemental-r7-data/prepared/dump-2828-supplemental",
+  "log": "ui.log"
+}

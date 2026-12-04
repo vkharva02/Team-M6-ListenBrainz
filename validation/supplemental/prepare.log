@@ -1,0 +1,25 @@
+{
+  "version": "dump-2828-supplemental",
+  "schema_version": 1,
+  "preparation_version": 1,
+  "mapping_version": "identity-v1",
+  "source_dump": "listenbrainz-listens-dump-2828-20261204-000003-incremental",
+  "source_files": {
+    "listens/0.listens": "cd515102721363fc49b1b3b77f096ff9d32f2272e6eca71438eb768e14b31e6a"
+  },
+  "raw_bytes": 9563615298,
+  "submission_window": "2026-12-03 00:00:03.522224+00:00 through 2026-12-04 00:00:03.530789+00:00",
+  "first_day_utc": "2005-02-13",
+  "last_day_utc": "2026-12-03",
+  "coverage": "Observed ListenBrainz accounts, not the whole music market. A submission dump may include imported history; observed playback bounds do not imply complete date coverage. Artist and track names are client-supplied text. Repeated listens are retained.",
+  "raw_events": 20806693,
+  "accepted_events": 20806693,
+  "rejected_events": 0,
+  "rejection_reasons": {},
+  "grouped_rows": 17220899,
+  "distinct_accounts": 26394,
+  "validation_passed": true,
+  "elapsed_seconds": 128.14027024999996,
+  "peak_rss_mb": 1272.046875,
+  "prepared_bytes": 176854029
+}

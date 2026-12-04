@@ -1,0 +1,549 @@
+{
+  "checked_at_utc": "2026-12-04T04:23:48.160265+00:00",
+  "dump_id": 2828,
+  "case": "Maya Chen, Taylor Swift/BTS",
+  "dates": [
+    "2026-11-05",
+    "2026-12-03"
+  ],
+  "date_scope_asserted": true,
+  "initial_mismatched_scope_attempt_retained": "initial-attempt.json",
+  "checks": [
+    {
+      "metric": "raw_events",
+      "independent": 20806693,
+      "app": 20806693,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Preparation manifest; backend acceptance count, not a displayed UI number"
+    },
+    {
+      "metric": "accepted_events",
+      "independent": 20806693,
+      "app": 20806693,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Preparation manifest; backend acceptance count, not a displayed UI number"
+    },
+    {
+      "metric": "rejected_events",
+      "independent": 0,
+      "app": 0,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Preparation manifest; backend acceptance count, not a displayed UI number"
+    },
+    {
+      "metric": "rejection_reasons",
+      "independent": {},
+      "app": {},
+      "difference": "none",
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Preparation manifest, backend"
+    },
+    {
+      "metric": "global_first_playback_day",
+      "independent": "2005-02-13",
+      "app": "2005-02-13",
+      "difference": "none",
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Preparation manifest, backend"
+    },
+    {
+      "metric": "global_last_playback_day",
+      "independent": "2026-12-03",
+      "app": "2026-12-03",
+      "difference": "none",
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Preparation manifest, backend"
+    },
+    {
+      "metric": "Taylor Swift:total_plays",
+      "independent": 2218,
+      "app": 2218,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:distinct_accounts",
+      "independent": 555,
+      "app": 555,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:top_account_plays",
+      "independent": 769,
+      "app": 769,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:top_account_count",
+      "independent": 10,
+      "app": 10,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:top_10_share",
+      "independent": "34.7%",
+      "app": "34.7%",
+      "difference": 0.0,
+      "pass": true,
+      "kind": "percent",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:equal_listening_top_10_share",
+      "independent": "1.8%",
+      "app": "1.8%",
+      "difference": 0.0,
+      "pass": true,
+      "kind": "percent",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:original_plays_per_account",
+      "independent": "4.00",
+      "app": "4.00",
+      "difference": 0.0,
+      "pass": true,
+      "kind": "decimal",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:remaining_plays",
+      "independent": 1449,
+      "app": 1449,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:remaining_accounts",
+      "independent": 545,
+      "app": 545,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:original_metrics_preserved_with_exclusion",
+      "independent": true,
+      "app": true,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:ordered_top10_IDs_and_plays",
+      "independent": [
+        [
+          249180,
+          253
+        ],
+        [
+          136479,
+          105
+        ],
+        [
+          204650,
+          98
+        ],
+        [
+          260991,
+          50
+        ],
+        [
+          240266,
+          49
+        ],
+        [
+          260331,
+          48
+        ],
+        [
+          26845,
+          46
+        ],
+        [
+          138397,
+          46
+        ],
+        [
+          260931,
+          38
+        ],
+        [
+          260194,
+          36
+        ]
+      ],
+      "app": [
+        [
+          249180,
+          253
+        ],
+        [
+          136479,
+          105
+        ],
+        [
+          204650,
+          98
+        ],
+        [
+          260991,
+          50
+        ],
+        [
+          240266,
+          49
+        ],
+        [
+          260331,
+          48
+        ],
+        [
+          26845,
+          46
+        ],
+        [
+          138397,
+          46
+        ],
+        [
+          260931,
+          38
+        ],
+        [
+          260194,
+          36
+        ]
+      ],
+      "difference": "none",
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "Taylor Swift:peak_day_plays",
+      "independent": 1926,
+      "app": 1926,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "Taylor Swift:caption_original_plays",
+      "independent": 2218,
+      "app": 2218,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "Taylor Swift:peak_day_share",
+      "independent": "86.8%",
+      "app": "86.8%",
+      "difference": 0.0,
+      "pass": true,
+      "kind": "percent",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "Taylor Swift:peak_day",
+      "independent": "2026-12-03",
+      "app": "2026-12-03",
+      "difference": "none",
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "Taylor Swift:observed_days",
+      "independent": 29,
+      "app": 29,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "BTS:total_plays",
+      "independent": 110427,
+      "app": 110427,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:distinct_accounts",
+      "independent": 763,
+      "app": 763,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:top_account_plays",
+      "independent": 12656,
+      "app": 12656,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:top_account_count",
+      "independent": 10,
+      "app": 10,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:top_10_share",
+      "independent": "11.5%",
+      "app": "11.5%",
+      "difference": 0.0,
+      "pass": true,
+      "kind": "percent",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:equal_listening_top_10_share",
+      "independent": "1.3%",
+      "app": "1.3%",
+      "difference": 0.0,
+      "pass": true,
+      "kind": "percent",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:original_plays_per_account",
+      "independent": "144.73",
+      "app": "144.73",
+      "difference": 0.0,
+      "pass": true,
+      "kind": "decimal",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:remaining_plays",
+      "independent": 97771,
+      "app": 97771,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:remaining_accounts",
+      "independent": 753,
+      "app": 753,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:original_metrics_preserved_with_exclusion",
+      "independent": true,
+      "app": true,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:ordered_top10_IDs_and_plays",
+      "independent": [
+        [
+          139798,
+          3994
+        ],
+        [
+          139619,
+          1619
+        ],
+        [
+          141847,
+          1176
+        ],
+        [
+          254622,
+          1077
+        ],
+        [
+          137627,
+          1065
+        ],
+        [
+          137451,
+          865
+        ],
+        [
+          139590,
+          749
+        ],
+        [
+          136341,
+          729
+        ],
+        [
+          136683,
+          721
+        ],
+        [
+          137098,
+          661
+        ]
+      ],
+      "app": [
+        [
+          139798,
+          3994
+        ],
+        [
+          139619,
+          1619
+        ],
+        [
+          141847,
+          1176
+        ],
+        [
+          254622,
+          1077
+        ],
+        [
+          137627,
+          1065
+        ],
+        [
+          137451,
+          865
+        ],
+        [
+          139590,
+          749
+        ],
+        [
+          136341,
+          729
+        ],
+        [
+          136683,
+          721
+        ],
+        [
+          137098,
+          661
+        ]
+      ],
+      "difference": "none",
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Streamlit AppTest displayed table"
+    },
+    {
+      "metric": "BTS:peak_day_plays",
+      "independent": 108464,
+      "app": 108464,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "BTS:caption_original_plays",
+      "independent": 110427,
+      "app": 110427,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "BTS:peak_day_share",
+      "independent": "98.2%",
+      "app": "98.2%",
+      "difference": 0.0,
+      "pass": true,
+      "kind": "percent",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "BTS:peak_day",
+      "independent": "2026-12-03",
+      "app": "2026-12-03",
+      "difference": "none",
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "BTS:observed_days",
+      "independent": 6,
+      "app": 6,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "BTS:heavy_account_days",
+      "independent": 5,
+      "app": 5,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    },
+    {
+      "metric": "BTS:heavy_account_day_plays",
+      "independent": 8860,
+      "app": 8860,
+      "difference": 0,
+      "pass": true,
+      "kind": "exact",
+      "app_surface": "Displayed caption"
+    }
+  ],
+  "comparison_count": 40,
+  "passed": 40,
+  "failed": 0,
+  "not_checked": [
+    "Taylor Swift: no numeric heavy-day caption displayed; no UI zero asserted"
+  ],
+  "source_member_hashes_match_both_paths": true,
+  "protected_files_unchanged": true,
+  "protected_file_count": 147,
+  "rounding": "Counts exact. Independent shares formatted to1decimal percent; intensity to2decimals. Difference for displayed values uses equivalently rounded independent value; unrounded independent values are in raw-result.json.",
+  "statement": "This run independently checks the preparation-to-app workflow for the documented case on dump #2828. It does not independently verify the original video's numerical results on dump #2731.",
+  "original_2731_R7_complete": false
+}

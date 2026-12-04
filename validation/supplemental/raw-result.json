@@ -1,0 +1,181 @@
+{
+  "method": "Independent raw JSONL; Python standard library only; no project functions, prepared files, or app answers read.",
+  "source": "/Users/vishnukharva/dso576/supplemental-r7-data/extracted/listenbrainz-listens-dump-2828-20261204-000003-incremental",
+  "first_day": "2026-11-05",
+  "last_day": "2026-12-03",
+  "raw_events": 20806693,
+  "accepted_events": 20806693,
+  "data_playback_bounds": [
+    "2005-02-13",
+    "2026-12-03"
+  ],
+  "rejected_events": 0,
+  "rejection_reasons": {},
+  "members": [
+    {
+      "file": "listens/0.listens",
+      "raw_lines": 20806693,
+      "sha256": "cd515102721363fc49b1b3b77f096ff9d32f2272e6eca71438eb768e14b31e6a"
+    }
+  ],
+  "artists": {
+    "Taylor Swift": {
+      "total_plays": 2218,
+      "distinct_accounts": 555,
+      "top_account_plays": 769,
+      "top_account_count": 10,
+      "top_10_share": 0.3467087466185753,
+      "equal_listening_top_10_share": 0.018018018018018018,
+      "original_plays_per_account": 3.9963963963963964,
+      "remaining_plays": 1449,
+      "remaining_accounts": 545,
+      "top_10_ranked_ids_plays": [
+        [
+          249180,
+          253
+        ],
+        [
+          136479,
+          105
+        ],
+        [
+          204650,
+          98
+        ],
+        [
+          260991,
+          50
+        ],
+        [
+          240266,
+          49
+        ],
+        [
+          260331,
+          48
+        ],
+        [
+          26845,
+          46
+        ],
+        [
+          138397,
+          46
+        ],
+        [
+          260931,
+          38
+        ],
+        [
+          260194,
+          36
+        ]
+      ],
+      "peak_day": "2026-12-03",
+      "peak_day_plays": 1926,
+      "peak_day_share": 0.8683498647430117,
+      "observed_days": 29,
+      "heavy_account_days": 0,
+      "heavy_account_day_plays": 0,
+      "plays_by_day": {
+        "2026-11-05": 16,
+        "2026-11-06": 6,
+        "2026-11-07": 4,
+        "2026-11-08": 29,
+        "2026-11-09": 9,
+        "2026-11-10": 4,
+        "2026-11-11": 4,
+        "2026-11-12": 7,
+        "2026-11-13": 8,
+        "2026-11-14": 5,
+        "2026-11-15": 6,
+        "2026-11-16": 3,
+        "2026-11-17": 7,
+        "2026-11-18": 9,
+        "2026-11-19": 23,
+        "2026-11-20": 6,
+        "2026-11-21": 4,
+        "2026-11-22": 9,
+        "2026-11-23": 3,
+        "2026-11-24": 3,
+        "2026-11-25": 25,
+        "2026-11-26": 3,
+        "2026-11-27": 11,
+        "2026-11-28": 12,
+        "2026-11-29": 6,
+        "2026-11-30": 9,
+        "2026-12-01": 15,
+        "2026-12-02": 46,
+        "2026-12-03": 1926
+      }
+    },
+    "BTS": {
+      "total_plays": 110427,
+      "distinct_accounts": 763,
+      "top_account_plays": 12656,
+      "top_account_count": 10,
+      "top_10_share": 0.11460965162505547,
+      "equal_listening_top_10_share": 0.01310615989515072,
+      "original_plays_per_account": 144.72739187418085,
+      "remaining_plays": 97771,
+      "remaining_accounts": 753,
+      "top_10_ranked_ids_plays": [
+        [
+          139798,
+          3994
+        ],
+        [
+          139619,
+          1619
+        ],
+        [
+          141847,
+          1176
+        ],
+        [
+          254622,
+          1077
+        ],
+        [
+          137627,
+          1065
+        ],
+        [
+          137451,
+          865
+        ],
+        [
+          139590,
+          749
+        ],
+        [
+          136341,
+          729
+        ],
+        [
+          136683,
+          721
+        ],
+        [
+          137098,
+          661
+        ]
+      ],
+      "peak_day": "2026-12-03",
+      "peak_day_plays": 108464,
+      "peak_day_share": 0.9822235503998117,
+      "observed_days": 6,
+      "heavy_account_days": 5,
+      "heavy_account_day_plays": 8860,
+      "plays_by_day": {
+        "2026-11-05": 1,
+        "2026-11-12": 1,
+        "2026-11-27": 2,
+        "2026-12-01": 6,
+        "2026-12-02": 1953,
+        "2026-12-03": 108464
+      }
+    }
+  },
+  "original_2731_R7_complete": false
+}

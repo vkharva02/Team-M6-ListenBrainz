@@ -1,0 +1,53 @@
+{
+  "recorded_before_download": "2026-12-04T04:13:17.757841+00:00",
+  "case": "Maya Chen (validation.md2.1; opening lookup case)",
+  "question": "Whether plays alone justify choosing Taylor Swift or BTS for a campus-radio feature, or both remain candidates for editorial research. Counts do not measure campus demand.",
+  "artists": [
+    "Taylor Swift",
+    "BTS"
+  ],
+  "workspace": "Overview; exclusion off, then on; top10 per artist",
+  "original_playback_dates": [
+    "2026-09-20",
+    "2026-10-19"
+  ],
+  "original_reference_from_case_not_expected_for_later_dump": {
+    "Taylor Swift": {
+      "plays": 3397,
+      "accounts": 570,
+      "top10_plays": 1557,
+      "top10_share_display": "45.8%",
+      "remaining_plays": 1840,
+      "remaining_accounts": 560,
+      "plays_per_account_display": "5.96"
+    },
+    "BTS": {
+      "plays": 177913,
+      "accounts": 727,
+      "top10_plays": 19204,
+      "top10_share_display": "10.8%",
+      "remaining_plays": 158709,
+      "remaining_accounts": 717,
+      "plays_per_account_display": "244.72"
+    }
+  },
+  "date_selection_rule_before_comparison": "Reuse original dates if both artists have at least10 observed accounts. Otherwise retain both artists and30inclusive UTC playback dates, shift only dates to the30calendar days ending on the publisher END_TIMESTAMP UTC date. This is a minimum useful workflow-exercise rule, not statistical reliability or a claim of complete coverage. Fix selected dates before app run; never choose by agreement.",
+  "definitions": {
+    "plays": "One accepted publisher JSONL listen = one play; repeated listens retained. Positive int64 user_id; integer Unix timestamp converted UTC; nonblank artist and track; no custom aliases. Exact canonical credit only, no co-credits.",
+    "accounts": "Distinct numeric user_id per artist over whole selected interval; not sum of daily counts.",
+    "top10": "Sum plays per user_id; descending plays then ascending numeric user_id; take up to10; share divides by all original selected artist plays.",
+    "remaining": "Remove original top10 account IDs once; do not rerank or remove ten repeatedly.",
+    "intensity": "Original plays divided by original observed accounts; displayed with2decimals.",
+    "peak": "Weighted UTC daily plays; max day, earliest breaks ties; show count/total/one-decimal percent.",
+    "heavy": "Account-UTC-day with >960 plays retained and counted."
+  },
+  "scope": "Supplemental later-dump workflow check only. No rebaseline; original #2731 numerical results remain independently unverified.",
+  "reviewed_sources": [
+    "R7.1a-d in professor feedback",
+    "05-final.pdf Section3 Results",
+    "prepared/20261019-v1/manifest.json:3982075raw events",
+    "validation.md2.1 andPart3",
+    "demo-final-script.md:separate Gaga video case, not changed"
+  ],
+  "fallback_policy": "Try2796first; if unavailable use one accessible later official daily listens archive. Verify publisher SHA256 before extraction/preparation."
+}

@@ -1,0 +1,282 @@
+{
+  "method": "Actual displayed Streamlit AppTest dataframe/caption values, not only backend output. Local isolated source injection only; no public app interaction.",
+  "dashboard_sha256": "e2b90f09aea184965fafb4381f760e6af2228c4e87d2e91ef4cfef3c53849f74",
+  "source_redirection": "mock src.load_data.resolve_source to isolated PreparedSource; all loading/preparation/analysis/rendering real and unchanged",
+  "data_version": "dump-2828-supplemental",
+  "dates": [
+    "2026-11-05",
+    "2026-12-03"
+  ],
+  "requested_dates": [
+    "2026-11-05",
+    "2026-12-03"
+  ],
+  "date_scope_asserted": true,
+  "selected_artists": [
+    "Taylor Swift",
+    "BTS"
+  ],
+  "workspace": "Overview",
+  "original_displayed_rows": [
+    {
+      "Artist": "Taylor Swift",
+      "Total plays": 2218,
+      "Distinct accounts": 555,
+      "Original plays per observed account": "4.00",
+      "Top-account plays": 769,
+      "Top-account count": 10,
+      "Original top-10 share": "34.7%",
+      "Equal-listening top-10 share": "1.8%",
+      "Observation": "Observed activity"
+    },
+    {
+      "Artist": "BTS",
+      "Total plays": 110427,
+      "Distinct accounts": 763,
+      "Original plays per observed account": "144.73",
+      "Top-account plays": 12656,
+      "Top-account count": 10,
+      "Original top-10 share": "11.5%",
+      "Equal-listening top-10 share": "1.3%",
+      "Observation": "Observed activity"
+    }
+  ],
+  "exclusion_on_displayed_rows": [
+    {
+      "Artist": "Taylor Swift",
+      "Total plays": 2218,
+      "Distinct accounts": 555,
+      "Original plays per observed account": "4.00",
+      "Top-account plays": 769,
+      "Top-account count": 10,
+      "Original top-10 share": "34.7%",
+      "Equal-listening top-10 share": "1.8%",
+      "Remaining plays": 1449,
+      "Remaining accounts": 545,
+      "Observation": "Observed activity"
+    },
+    {
+      "Artist": "BTS",
+      "Total plays": 110427,
+      "Distinct accounts": 763,
+      "Original plays per observed account": "144.73",
+      "Top-account plays": 12656,
+      "Top-account count": 10,
+      "Original top-10 share": "11.5%",
+      "Equal-listening top-10 share": "1.3%",
+      "Remaining plays": 97771,
+      "Remaining accounts": 753,
+      "Observation": "Observed activity"
+    }
+  ],
+  "top10_displayed_rows": {
+    "Taylor Swift": [
+      {
+        "Rank": 1,
+        "Account": "Marking (249180)",
+        "Plays": 253,
+        "Distinct tracks": 87,
+        "Most-played track": "The Fate of Ophelia",
+        "Track share": "18.6%"
+      },
+      {
+        "Rank": 2,
+        "Account": "rintisell (136479)",
+        "Plays": 105,
+        "Distinct tracks": 78,
+        "Most-played track": "Anti-Hero",
+        "Track share": "3.8%"
+      },
+      {
+        "Rank": 3,
+        "Account": "angie128 (204650)",
+        "Plays": 98,
+        "Distinct tracks": 73,
+        "Most-played track": "Wildest Dreams",
+        "Track share": "6.1%"
+      },
+      {
+        "Rank": 4,
+        "Account": "cbva (260991)",
+        "Plays": 50,
+        "Distinct tracks": 11,
+        "Most-played track": "exile (feat. Bon Iver)",
+        "Track share": "40.0%"
+      },
+      {
+        "Rank": 5,
+        "Account": "Anitta (240266)",
+        "Plays": 49,
+        "Distinct tracks": 42,
+        "Most-played track": "Bad Blood",
+        "Track share": "4.1%"
+      },
+      {
+        "Rank": 6,
+        "Account": "dieanothaday (260331)",
+        "Plays": 48,
+        "Distinct tracks": 38,
+        "Most-played track": "Guilty as Sin?",
+        "Track share": "8.3%"
+      },
+      {
+        "Rank": 7,
+        "Account": "chris_mc1 (26845)",
+        "Plays": 46,
+        "Distinct tracks": 46,
+        "Most-played track": "22",
+        "Track share": "2.2%"
+      },
+      {
+        "Rank": 8,
+        "Account": "EvNerdfighter (138397)",
+        "Plays": 46,
+        "Distinct tracks": 46,
+        "Most-played track": "All You Had To Do Was Stay",
+        "Track share": "2.2%"
+      },
+      {
+        "Rank": 9,
+        "Account": "tonicforest (260931)",
+        "Plays": 38,
+        "Distinct tracks": 5,
+        "Most-played track": "Everything Has Changed (feat. Ed Sheeran)",
+        "Track share": "71.1%"
+      },
+      {
+        "Rank": 10,
+        "Account": "kosikaira (260194)",
+        "Plays": 36,
+        "Distinct tracks": 7,
+        "Most-played track": "You\u2019re Losing Me (From the Vault)",
+        "Track share": "72.2%"
+      }
+    ],
+    "BTS": [
+      {
+        "Rank": 1,
+        "Account": "Ateeteeee (139798)",
+        "Plays": 3994,
+        "Distinct tracks": 65,
+        "Most-played track": "SWIM",
+        "Track share": "6.5%"
+      },
+      {
+        "Rank": 2,
+        "Account": "veruskaas (139619)",
+        "Plays": 1619,
+        "Distinct tracks": 37,
+        "Most-played track": "SWIM",
+        "Track share": "37.5%"
+      },
+      {
+        "Rank": 3,
+        "Account": "koya_rm (141847)",
+        "Plays": 1176,
+        "Distinct tracks": 66,
+        "Most-played track": "SWIM",
+        "Track share": "18.1%"
+      },
+      {
+        "Rank": 4,
+        "Account": "mh_81 (254622)",
+        "Plays": 1077,
+        "Distinct tracks": 73,
+        "Most-played track": "SWIM",
+        "Track share": "6.1%"
+      },
+      {
+        "Rank": 5,
+        "Account": "elsptrss (137627)",
+        "Plays": 1065,
+        "Distinct tracks": 161,
+        "Most-played track": "SWIM",
+        "Track share": "10.0%"
+      },
+      {
+        "Rank": 6,
+        "Account": "koorumiw (137451)",
+        "Plays": 865,
+        "Distinct tracks": 21,
+        "Most-played track": "SWIM",
+        "Track share": "16.4%"
+      },
+      {
+        "Rank": 7,
+        "Account": "kimday (139590)",
+        "Plays": 749,
+        "Distinct tracks": 23,
+        "Most-played track": "SWIM",
+        "Track share": "16.0%"
+      },
+      {
+        "Rank": 8,
+        "Account": "TaeTempation (136341)",
+        "Plays": 729,
+        "Distinct tracks": 87,
+        "Most-played track": "SWIM",
+        "Track share": "18.0%"
+      },
+      {
+        "Rank": 9,
+        "Account": "chochocoki (136683)",
+        "Plays": 721,
+        "Distinct tracks": 25,
+        "Most-played track": "SWIM",
+        "Track share": "33.1%"
+      },
+      {
+        "Rank": 10,
+        "Account": "hobirock (137098)",
+        "Plays": 661,
+        "Distinct tracks": 99,
+        "Most-played track": "SWIM",
+        "Track share": "11.8%"
+      }
+    ]
+  },
+  "displayed_captions": [
+    "LISTENBRAINZ / CATALOG PLANNING",
+    "Selected dates \u2014 Taylor Swift: 1,926 of 2,218 plays (86.8%) are dated 2026-12-03. Activity is observed on 29 playback days; completeness is unknown.",
+    "Selected dates \u2014 BTS: 108,464 of 110,427 plays (98.2%) are dated 2026-12-03. Activity is observed on 6 playback days; completeness is unknown.",
+    "BTS: 5 account-days with more than 960 reported plays contribute 8,860 plays. These submissions remain counted; this does not establish continuous listening, intent or bots.",
+    "Top-account exclusion: off. Accounts are ranked separately for each artist using original activity.",
+    "Playback dates (UTC): 2026-11-05 through 2026-12-03, inclusive \u00b7 Data version: dump-2828-supplemental",
+    "Playback-date completeness is unknown. No observed activity does not mean no listening.",
+    "Equal-listening top-10 share: the top-10 share this artist would show if every account played the same amount (10 divided by the accounts, at most 100%). It is the lowest the top-10 share can be for this audience size. The closer the two shares are, the more the top-10 share is set by the small audience, not by heavy listeners; with 10 or fewer accounts both are always 100%.",
+    "Select up to 10 artists. \u201cSelect all\u201d keeps at most 10 shown options, not every search match.",
+    "Showing the 50 most-played matches. Refine your search to find more artists. Selected artists stay available.",
+    "Rank accounts separately for each artist before exclusion. Original concentration and listener detail stay visible.",
+    "Other workspaces use original exact-credit activity unless labelled otherwise. Exclusion adds remaining counts in Overview."
+  ],
+  "displayed_warnings": [
+    "One incremental submission extract, not a complete listening period. A long playback-date range can contain almost all its plays on one day. The selected results below show that day explicitly; missing days do not mean no listening."
+  ],
+  "preparation_manifest": {
+    "version": "dump-2828-supplemental",
+    "schema_version": 1,
+    "preparation_version": 1,
+    "mapping_version": "identity-v1",
+    "source_dump": "listenbrainz-listens-dump-2828-20261204-000003-incremental",
+    "source_files": {
+      "listens/0.listens": "cd515102721363fc49b1b3b77f096ff9d32f2272e6eca71438eb768e14b31e6a"
+    },
+    "raw_bytes": 9563615298,
+    "submission_window": "2026-12-03 00:00:03.522224+00:00 through 2026-12-04 00:00:03.530789+00:00",
+    "first_day_utc": "2005-02-13",
+    "last_day_utc": "2026-12-03",
+    "coverage": "Observed ListenBrainz accounts, not the whole music market. A submission dump may include imported history; observed playback bounds do not imply complete date coverage. Artist and track names are client-supplied text. Repeated listens are retained.",
+    "raw_events": 20806693,
+    "accepted_events": 20806693,
+    "rejected_events": 0,
+    "rejection_reasons": {},
+    "grouped_rows": 17220899,
+    "distinct_accounts": 26394,
+    "validation_passed": true,
+    "elapsed_seconds": 128.14027024999996,
+    "peak_rss_mb": 1272.046875,
+    "prepared_bytes": 176854029
+  },
+  "app_exception_count": 0,
+  "original_2731_R7_complete": false
+}

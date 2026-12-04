@@ -1,0 +1,165 @@
+{
+  "method": "Independent raw JSONL; Python standard library only; no project functions, prepared files, or app answers read.",
+  "source": "/Users/vishnukharva/dso576/supplemental-r7-data/extracted/listenbrainz-listens-dump-2828-20261204-000003-incremental",
+  "first_day": "2026-09-20",
+  "last_day": "2026-10-19",
+  "raw_events": 20806693,
+  "accepted_events": 20806693,
+  "rejected_events": 0,
+  "rejection_reasons": {},
+  "members": [
+    {
+      "file": "listens/0.listens",
+      "raw_lines": 20806693,
+      "sha256": "cd515102721363fc49b1b3b77f096ff9d32f2272e6eca71438eb768e14b31e6a"
+    }
+  ],
+  "artists": {
+    "Taylor Swift": {
+      "total_plays": 283,
+      "distinct_accounts": 27,
+      "top_account_plays": 251,
+      "top_account_count": 10,
+      "top_10_share": 0.8869257950530035,
+      "equal_listening_top_10_share": 0.37037037037037035,
+      "original_plays_per_account": 10.481481481481481,
+      "remaining_plays": 32,
+      "remaining_accounts": 17,
+      "top_10_ranked_ids_plays": [
+        [
+          260331,
+          141
+        ],
+        [
+          212872,
+          31
+        ],
+        [
+          260931,
+          30
+        ],
+        [
+          259050,
+          11
+        ],
+        [
+          253910,
+          9
+        ],
+        [
+          244023,
+          6
+        ],
+        [
+          259017,
+          6
+        ],
+        [
+          260613,
+          6
+        ],
+        [
+          261002,
+          6
+        ],
+        [
+          260471,
+          5
+        ]
+      ],
+      "peak_day": "2026-09-26",
+      "peak_day_plays": 70,
+      "peak_day_share": 0.24734982332155478,
+      "observed_days": 28,
+      "heavy_account_days": 0,
+      "heavy_account_day_plays": 0,
+      "plays_by_day": {
+        "2026-09-20": 5,
+        "2026-09-21": 6,
+        "2026-09-22": 5,
+        "2026-09-23": 4,
+        "2026-09-24": 4,
+        "2026-09-25": 21,
+        "2026-09-26": 70,
+        "2026-09-27": 11,
+        "2026-09-28": 11,
+        "2026-09-29": 9,
+        "2026-09-30": 1,
+        "2026-10-01": 2,
+        "2026-10-02": 66,
+        "2026-10-03": 3,
+        "2026-10-04": 7,
+        "2026-10-06": 1,
+        "2026-10-07": 5,
+        "2026-10-08": 2,
+        "2026-10-09": 3,
+        "2026-10-10": 7,
+        "2026-10-11": 7,
+        "2026-10-13": 6,
+        "2026-10-14": 2,
+        "2026-10-15": 1,
+        "2026-10-16": 10,
+        "2026-10-17": 5,
+        "2026-10-18": 6,
+        "2026-10-19": 3
+      }
+    },
+    "BTS": {
+      "total_plays": 18,
+      "distinct_accounts": 6,
+      "top_account_plays": 18,
+      "top_account_count": 6,
+      "top_10_share": 1.0,
+      "equal_listening_top_10_share": 1.0,
+      "original_plays_per_account": 3.0,
+      "remaining_plays": 0,
+      "remaining_accounts": 0,
+      "top_10_ranked_ids_plays": [
+        [
+          212872,
+          9
+        ],
+        [
+          260471,
+          3
+        ],
+        [
+          259674,
+          2
+        ],
+        [
+          261002,
+          2
+        ],
+        [
+          260331,
+          1
+        ],
+        [
+          261087,
+          1
+        ]
+      ],
+      "peak_day": "2026-10-18",
+      "peak_day_plays": 6,
+      "peak_day_share": 0.3333333333333333,
+      "observed_days": 11,
+      "heavy_account_days": 0,
+      "heavy_account_day_plays": 0,
+      "plays_by_day": {
+        "2026-09-20": 1,
+        "2026-09-26": 1,
+        "2026-09-27": 1,
+        "2026-09-30": 1,
+        "2026-10-03": 1,
+        "2026-10-07": 2,
+        "2026-10-09": 1,
+        "2026-10-12": 1,
+        "2026-10-15": 2,
+        "2026-10-16": 1,
+        "2026-10-18": 6
+      }
+    }
+  },
+  "original_2731_R7_complete": false
+}

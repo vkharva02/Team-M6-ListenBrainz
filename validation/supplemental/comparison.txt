@@ -1,0 +1,46 @@
+Metric | Independent result from raw records | App result on the same dump | Difference | Pass/Fail
+raw_events | 20806693 | 20806693 | 0 | PASS
+accepted_events | 20806693 | 20806693 | 0 | PASS
+rejected_events | 0 | 0 | 0 | PASS
+rejection_reasons | {} | {} | none | PASS
+global_first_playback_day | 2005-02-13 | 2005-02-13 | none | PASS
+global_last_playback_day | 2026-12-03 | 2026-12-03 | none | PASS
+Taylor Swift:total_plays | 2218 | 2218 | 0 | PASS
+Taylor Swift:distinct_accounts | 555 | 555 | 0 | PASS
+Taylor Swift:top_account_plays | 769 | 769 | 0 | PASS
+Taylor Swift:top_account_count | 10 | 10 | 0 | PASS
+Taylor Swift:top_10_share | 34.7% | 34.7% | 0.0 | PASS
+Taylor Swift:equal_listening_top_10_share | 1.8% | 1.8% | 0.0 | PASS
+Taylor Swift:original_plays_per_account | 4.00 | 4.00 | 0.0 | PASS
+Taylor Swift:remaining_plays | 1449 | 1449 | 0 | PASS
+Taylor Swift:remaining_accounts | 545 | 545 | 0 | PASS
+Taylor Swift:original_metrics_preserved_with_exclusion | True | True | 0 | PASS
+Taylor Swift:ordered_top10_IDs_and_plays | [[249180, 253], [136479, 105], [204650, 98], [260991, 50], [240266, 49], [260331, 48], [26845, 46], [138397, 46], [260931, 38], [260194, 36]] | [[249180, 253], [136479, 105], [204650, 98], [260991, 50], [240266, 49], [260331, 48], [26845, 46], [138397, 46], [260931, 38], [260194, 36]] | none | PASS
+Taylor Swift:peak_day_plays | 1926 | 1926 | 0 | PASS
+Taylor Swift:caption_original_plays | 2218 | 2218 | 0 | PASS
+Taylor Swift:peak_day_share | 86.8% | 86.8% | 0.0 | PASS
+Taylor Swift:peak_day | 2026-12-03 | 2026-12-03 | none | PASS
+Taylor Swift:observed_days | 29 | 29 | 0 | PASS
+BTS:total_plays | 110427 | 110427 | 0 | PASS
+BTS:distinct_accounts | 763 | 763 | 0 | PASS
+BTS:top_account_plays | 12656 | 12656 | 0 | PASS
+BTS:top_account_count | 10 | 10 | 0 | PASS
+BTS:top_10_share | 11.5% | 11.5% | 0.0 | PASS
+BTS:equal_listening_top_10_share | 1.3% | 1.3% | 0.0 | PASS
+BTS:original_plays_per_account | 144.73 | 144.73 | 0.0 | PASS
+BTS:remaining_plays | 97771 | 97771 | 0 | PASS
+BTS:remaining_accounts | 753 | 753 | 0 | PASS
+BTS:original_metrics_preserved_with_exclusion | True | True | 0 | PASS
+BTS:ordered_top10_IDs_and_plays | [[139798, 3994], [139619, 1619], [141847, 1176], [254622, 1077], [137627, 1065], [137451, 865], [139590, 749], [136341, 729], [136683, 721], [137098, 661]] | [[139798, 3994], [139619, 1619], [141847, 1176], [254622, 1077], [137627, 1065], [137451, 865], [139590, 749], [136341, 729], [136683, 721], [137098, 661]] | none | PASS
+BTS:peak_day_plays | 108464 | 108464 | 0 | PASS
+BTS:caption_original_plays | 110427 | 110427 | 0 | PASS
+BTS:peak_day_share | 98.2% | 98.2% | 0.0 | PASS
+BTS:peak_day | 2026-12-03 | 2026-12-03 | none | PASS
+BTS:observed_days | 6 | 6 | 0 | PASS
+BTS:heavy_account_days | 5 | 5 | 0 | PASS
+BTS:heavy_account_day_plays | 8860 | 8860 | 0 | PASS
+
+PASSED: 40/40 comparisons.
+FAILED: 0 comparisons.
+COULD NOT CHECK: Taylor Swift: no numeric heavy-day caption displayed; no UI zero asserted
+This run independently checks the preparation-to-app workflow for the documented case on dump #2828. It does not independently verify the original video's numerical results on dump #2731.

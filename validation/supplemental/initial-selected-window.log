@@ -1,0 +1,39 @@
+Raw scan: 1,000,000 records
+Raw scan: 2,000,000 records
+Raw scan: 3,000,000 records
+Raw scan: 4,000,000 records
+Raw scan: 5,000,000 records
+Raw scan: 6,000,000 records
+Raw scan: 7,000,000 records
+Raw scan: 8,000,000 records
+Raw scan: 9,000,000 records
+Raw scan: 10,000,000 records
+Raw scan: 11,000,000 records
+Raw scan: 12,000,000 records
+Raw scan: 13,000,000 records
+Raw scan: 14,000,000 records
+Raw scan: 15,000,000 records
+Raw scan: 16,000,000 records
+Raw scan: 17,000,000 records
+Raw scan: 18,000,000 records
+Raw scan: 19,000,000 records
+Raw scan: 20,000,000 records
+{
+  "method": "Independent raw JSONL; Python standard library only; no project functions, prepared files, or app answers read.",
+  "source": "/Users/vishnukharva/dso576/supplemental-r7-data/extracted/listenbrainz-listens-dump-2828-20261204-000003-incremental",
+  "first_day": "2026-11-05",
+  "last_day": "2026-12-04",
+  "raw_events": 20806693,
+  "accepted_events": 20806693,
+  "rejected_events": 0,
+  "rejection_reasons": {},
+  "members": [
+    {
+      "file": "listens/0.listens",
+      "raw_lines": 20806693,
+      "sha256": "cd515102721363fc49b1b3b77f096ff9d32f2272e6eca71438eb768e14b31e6a"
+    }
+  ],
+  "original_2731_R7_complete": false
+}
+ARTIST_TOTALS {"Taylor Swift": [2218, 555], "BTS": [110427, 763]}

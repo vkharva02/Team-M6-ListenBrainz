@@ -1,0 +1,30 @@
+{
+  "selected_before_app_run": "2026-12-04T04:19:10.122221+00:00",
+  "artists": [
+    "Taylor Swift",
+    "BTS"
+  ],
+  "original_dates": [
+    "2026-09-20",
+    "2026-10-19"
+  ],
+  "raw_original_window_counts": {
+    "Taylor Swift": {
+      "total_plays": 283,
+      "distinct_accounts": 27
+    },
+    "BTS": {
+      "total_plays": 18,
+      "distinct_accounts": 6
+    }
+  },
+  "selected_dates": [
+    "2026-11-05",
+    "2026-12-04"
+  ],
+  "changed_only_dates": true,
+  "reason": "Original window has fewer than10 accounts for at least one fixed artist. Apply pre-recorded30day window ending on publisher END_TIMESTAMP UTC date; no app values seen.",
+  "selection_rule": "Reuse original dates if both artists have at least10 observed accounts. Otherwise retain both artists and30inclusive UTC playback dates, shift only dates to the30calendar days ending on the publisher END_TIMESTAMP UTC date. This is a minimum useful workflow-exercise rule, not statistical reliability or a claim of complete coverage. Fix selected dates before app run; never choose by agreement.",
+  "no_case_cherry_picking": true,
+  "original_2731_R7_complete": false
+}

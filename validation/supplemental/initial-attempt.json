@@ -1,0 +1,22 @@
+{
+  "status": "invalid_same-scope_comparison_retained_not_passed",
+  "observed": {
+    "requested_dates": [
+      "2026-11-05",
+      "2026-12-04"
+    ],
+    "actual_displayed_dates": [
+      "2026-11-04",
+      "2026-12-03"
+    ],
+    "matched": 27,
+    "mismatched": 11,
+    "Taylor_total_raw": 2218,
+    "Taylor_total_UI": 2227,
+    "difference": 9
+  },
+  "cause": "Requested end date beyond app source maximum2026-12-03. AppTest reverted the date widget to default dates. Initial harness recorded requested dates rather than asserting actual widget/caption dates. Not evidence of a same-filter pipeline mismatch.",
+  "correction": "Strict widget/caption date assertions; cap only requested end to2026-12-03, leaving start2026-11-05 unchanged. Both paths rerun on same29-day dates; no metrics/rules/app code changed.",
+  "initial_checker_sha256": "223fcfb06d43f20ccf8572622aa368c49dbab466f0e883d007c59b9fcf3c8969",
+  "initial_harness_sha256": "09ca10349df4095c0153a78f0026a54d5e3ae54f4910e7ad80d2b4a680f68e21"
+}

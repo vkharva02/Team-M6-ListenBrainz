@@ -1,0 +1,6 @@
+*.listens
+*.tar.zst
+*.parquet
+raw/
+prepared/
+__pycache__/
