@@ -1,23 +1,23 @@
 {
-  "checked_at": "2026-12-01T05:25:17.363169+00:00",
-  "status": "working_handoff_R6_R7_open",
+  "checked_at": "2026-12-04T04:43:13.356343+00:00",
+  "status": "final_package_original_R7_open",
   "validation_headings": [
     "1. Design",
     "2. Cases",
     "3. Results",
     "4. Tests and hardening"
   ],
-  "visual_review": "All rendered pages inspected; aligned tables, legible figures, continuous page numbering, no clipping, overlap or square substitution glyphs observed. Full-size source-window and dominant-day video frames checked separately.",
+  "visual_review": "Rendered and inspected all 20 validation pages and all 7 response-letter pages. Addendum S1 is validation page 16, immediately ahead of Part 4. Checked page layout, headings, and footer numbering.",
   "pdfs": {
     "validation.pdf": {
-      "pages": 19,
-      "sha256": "1eb85fb675a90a52e349eab78a3c5c451897100a26c0d2ffc59a4a94e3a82261",
-      "bytes": 1613785
+      "pages": 20,
+      "sha256": "00efc918a5a043ff15b356d1c88574bfdacaf9335abfd6b7ee1c40e8d09af2c4",
+      "bytes": 1629981
     },
     "response-letter.pdf": {
       "pages": 7,
-      "sha256": "42480d78c3b396feb9d55c25aa1917c8ade5a1e869624d334099dcef3a7d25e8",
-      "bytes": 44217
+      "sha256": "e9a2e9cd610dba9c9794e7a4df8881c22fdf3ffcb17cdf3857bed176c8e04dfd",
+      "bytes": 42869
     }
   },
   "original_individual_case_pdf_sha256": {
@@ -28,6 +28,6 @@
     "cases/vishnu-maya-case.pdf": "dd64feba151a9cfd4e1e3219e89159c787eb148c38baad7560d8951f15cf4df1"
   },
   "individual_case_pdfs_unchanged_from_HEAD": true,
-  "R6": "unmet; team supplies actual address-bar opening",
-  "R7": "unmet; original publisher member missing"
+  "R6": "completed with native Chrome opening",
+  "R7": "Supplemental #2828 addendum inserted in Part 3. Original #2731 verification is open."
 }

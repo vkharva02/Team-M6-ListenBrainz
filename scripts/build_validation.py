@@ -88,6 +88,13 @@ def build_one(name,labels):
  source=(ROOT/(name+'.md')).read_text();part=TMP/(name+'-body.pdf')
  render_segment(source,part,new_page_sections=name=='validation')
  writer=PdfWriter();writer.append(str(part),import_outline=False)
+ if name=='validation':
+  next_section=next(i for i,page in enumerate(writer.pages)
+                    if '4. Tests and hardening' in page.extract_text().splitlines())
+  addendum=PdfReader(ROOT/'validation/supplemental/r7-supplemental-dump-2828.pdf')
+  if len(addendum.pages)!=1:raise ValueError('The supplemental addendum must be one page')
+  writer.insert_page(addendum.pages[0],next_section)
+  writer.add_outline_item(title='Part 3 addendum S1: supplemental raw-to-app check',page_number=next_section)
  for label in labels:
   matches=[i for i,page in enumerate(writer.pages) if any(line.strip()==label for line in page.extract_text().splitlines())]
   if not matches:raise ValueError('Missing section: '+label)
@@ -95,9 +102,9 @@ def build_one(name,labels):
  for index,page in enumerate(writer.pages):
   buf=BytesIO();canvas=Canvas(buf,pagesize=letter);canvas.setFillColor(colors.white);canvas.rect(0,0,612,36,fill=1,stroke=0)
   canvas.setFillColor(colors.HexColor('#58645f'));canvas.setFont('Helvetica',8)
-  canvas.drawString(46,21,'WORKING FINAL | Team M6 | November 30, 2026 | see evidence status')
+  canvas.drawString(46,21,'Team M6 | Final product | December 3, 2026')
   canvas.drawRightString(566,21,f'{index+1} / {len(writer.pages)}');canvas.save();buf.seek(0);page.merge_page(PdfReader(buf).pages[0])
- writer.add_metadata({'/Title':'Team M6 '+name.replace('-',' ')+' - working final','/Author':'Team M6','/Subject':'Final project evidence; original source verification pending'})
+ writer.add_metadata({'/Title':'Team M6 '+name.replace('-',' ')+' - final product','/Author':'Team M6','/Subject':'Final project evidence and supplemental original-data workflow check'})
  target=ROOT/(name+'.pdf')
  with target.open('wb') as stream:writer.write(stream)
  print(f'Built {target.name}: {len(writer.pages)} pages')

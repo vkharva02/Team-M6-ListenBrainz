@@ -6,13 +6,11 @@ root validation/report PDFs, or video was changed. Everything added to the team
 repository is confined to this folder. Large input/output data are retained
 outside the Git repository.
 
-## Page to include
+## Where to find the addendum
 
-Include **page 1 of `r7-supplemental-dump-2828.pdf`** as **Part 3 addendum S1**.
-In the current 19-page `validation.pdf`, insert it **after page 15**, immediately
-before page 16's `4. Tests and hardening`. The original PDF has not been merged,
-rewritten, or renumbered. Do not remove its explicit missing-2731 limitation or
-mark R7 complete. Include this folder's scripts and actual outputs in the ZIP too.
+The final root `validation.pdf` includes page 1 of
+`r7-supplemental-dump-2828.pdf` as **Part 3 addendum S1**, immediately before
+**4. Tests and hardening**. The supplemental scripts and outputs accompany it.
 
 ## Preselected case and date changes
 
@@ -123,7 +121,7 @@ actual run output is `comparison.txt` / `comparison-run.log`.
 
 ## Reproduce
 
-From the same repository commit (recorded in `protected-files.json`), use Python
+From the final branch with matching runtime code and data, use Python
 3.14 so the archive helper can use standard-library `compression.zstd`:
 
 ```sh

@@ -3,9 +3,9 @@
 1 0 obj
 <<
 /Producer (pypdf)
-/Title (Team M6 response letter \055 working final)
+/Title (Team M6 response letter \055 final product)
 /Author (Team M6)
-/Subject (Final project evidence\073 original source verification pending)
+/Subject (Final project evidence and supplemental original\055data workflow check)
 >>
 endobj
 2 0 obj
@@ -38,18 +38,18 @@ endobj
 >>
 endobj
 5 0 obj
-[ 24 0 R 25 0 R ]
+[ 26 0 R 27 0 R ]
 endobj
 6 0 obj
 <<
 /F1 7 0 R
-/F1-0 23 0 R
-/F1-1 26 0 R
-/F1-2 29 0 R
-/F1-3 32 0 R
-/F1-4 35 0 R
-/F1-5 38 0 R
-/F1-6 41 0 R
+/F1-0 25 0 R
+/F1-1 28 0 R
+/F1-2 31 0 R
+/F1-3 34 0 R
+/F1-4 37 0 R
+/F1-5 40 0 R
+/F1-6 43 0 R
 /F2 8 0 R
 /F3 9 0 R
 >>
@@ -97,7 +97,7 @@ endobj
 >>
 endobj
 11 0 obj
-[ 27 0 R 28 0 R ]
+[ 29 0 R 30 0 R ]
 endobj
 12 0 obj
 <<
@@ -112,10 +112,11 @@ endobj
 >>
 /Type /Page
 /Parent 2 0 R
+/Annots [ 23 0 R 24 0 R ]
 >>
 endobj
 13 0 obj
-[ 30 0 R 31 0 R ]
+[ 32 0 R 33 0 R ]
 endobj
 14 0 obj
 <<
@@ -133,7 +134,7 @@ endobj
 >>
 endobj
 15 0 obj
-[ 33 0 R 34 0 R ]
+[ 35 0 R 36 0 R ]
 endobj
 16 0 obj
 <<
@@ -151,7 +152,7 @@ endobj
 >>
 endobj
 17 0 obj
-[ 36 0 R 37 0 R ]
+[ 38 0 R 39 0 R ]
 endobj
 18 0 obj
 <<
@@ -169,7 +170,7 @@ endobj
 >>
 endobj
 19 0 obj
-[ 39 0 R 40 0 R ]
+[ 41 0 R 42 0 R ]
 endobj
 20 0 obj
 <<
@@ -187,13 +188,39 @@ endobj
 >>
 endobj
 21 0 obj
-[ 42 0 R 43 0 R ]
+[ 44 0 R 45 0 R ]
 endobj
 22 0 obj
 <<
 >>
 endobj
 23 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (evidence\057demo\055verification\056json)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 367.4272 666.64 430.3911 679 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (validation\057supplemental\057README\056md)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 62.8768 529.64 213.7701 542 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+25 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -202,9 +229,9 @@ endobj
 /Type /Font
 >>
 endobj
-24 0 obj
+26 0 obj
 <<
-/Length 5340
+/Length 5584
 >>
 stream
 q
@@ -220,7 +247,7 @@ q
 1 0 0 1 52 693 cm
 q
 .141176 .160784 .184314 rg
-BT 1 0 0 1 0 3.7 Tm /F2 10.3 Tf 14 TL (Final-product implementation response | November 30, 2026) Tj T* ET
+BT 1 0 0 1 0 3.7 Tm /F2 10.3 Tf 14 TL (Final-product implementation response | December 3, 2026) Tj T* ET
 Q
 Q
 q
@@ -230,57 +257,63 @@ BT 1 0 0 1 0 59.7 Tm 14 TL /F1 10.3 Tf .141176 .160784 .184314 rg (Thank you for
 Q
 Q
 q
-1 0 0 1 52 495 cm
+1 0 0 1 52 551 cm
 q
-BT 1 0 0 1 0 101.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence status.) Tj /F1 10.3 Tf ( The code and prepared-data checks are implemented. A fresh unsigned-in Chromium) Tj T* (session completed 23 passing checks on the final public app, including all five case captures, actual controls) Tj T* (and public CSV resources. The serialized final suite in ) Tj /F3 8.5 Tf (evidence/final-tests.json) Tj /F1 10.3 Tf ( reports 85 passed in 5.77) Tj T* (seconds, exit code 0. R7 remains unmet because the unchanged original dump member has not been) Tj T* (recovered; the independent checker is ready but has not run on that file. The new five-minute AI-narrated video) Tj T* (is exported and its full media stream decodes successfully, but R6 remains unmet until the team supplies its) Tj T* -0.02102 Tw (real browser address-bar segment. Team members must review the refreshed case judgments. We do not label) Tj T* 0 Tw (the whole final complete while these required points remain open.) Tj T* ET
+BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence status.) Tj /F1 10.3 Tf ( The public app passed 23 checks covering five case captures, actual controls, and public) Tj T* (CSV resources. The final-code test record reports 85 passing tests. The five-minute demo opens with the real) Tj T* (Chrome address bar and the loaded public app. Validation Part 3 includes the independent workflow check on) Tj T* (later dump #2828. Original-source verification for October dump #2731 remains open.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 431 cm
+1 0 0 1 52 487 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F1 10.3 Tf .141176 .160784 .184314 rg (This letter follows the feedback) Tj (') Tj (s R1-R11 and O1-O8 order and preserves its point numbers. ) Tj /F3 8.5 Tf (validation.pdf) Tj /F1 10.3 Tf  T* (uses the final headings 1. Design, 2. Cases, 3. Results, 4. Tests and hardening. Relative evidence paths refer) Tj T* (to the submitted repository. App evidence refers to the README) Tj (') Tj (s public link; local tests are identified) Tj T* (separately.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 423 cm
+1 0 0 1 52 479 cm
 Q
 q
-1 0 0 1 52 390 cm
+1 0 0 1 52 446 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 4.5 Tm /F2 14.5 Tf 19 TL (Required items) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 365 cm
+1 0 0 1 52 421 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R1. Correct these statements) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 289 cm
+1 0 0 1 52 345 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R1.1 a - Theo) Tj (') Tj (s check script.) Tj /F1 10.3 Tf ( Restored ) Tj /F3 8.5 Tf (cases/check_theo_credits.py) Tj /F1 10.3 Tf ( as a compatibility entry point so the) Tj T* (command printed in the historical case is present and runnable. The maintained current calculations are in) Tj T* /F3 8.5 Tf (scripts/validate_cases.py) Tj /F1 10.3 Tf (, with ) Tj /F3 8.5 Tf (evidence/case-checks.json) Tj /F1 10.3 Tf (. Refreshed validation Part 2.5 and Part 3 identify) Tj T* (which check was run and its prepared-data scope; they do not call it an original-publisher-file verification. The) Tj T* (old individual PDF remains historical source material rather than the final case screenshot.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 197 cm
+1 0 0 1 52 253 cm
 q
 BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R1.1 b - CR-13 reference.) Tj /F1 10.3 Tf ( Restored CR-13 in ) Tj /F3 8.5 Tf (change-requests.md) Tj /F1 10.3 Tf (. The final case explains that the per-credit) Tj T* (contribution and candidate-preview feature is implemented rather than claiming it is still absent. CR-11) Tj (') Tj (s) Tj T* (intensity/context, CR-12) Tj (') Tj (s repeat share and CR-14) Tj (') Tj (s readable scope/difference have also been implemented in) Tj T* (final code. The letter and validation distinguish the original requests from the final behavior, preserving the) Tj T* (historical individual PDFs. See validation Parts 1, 2.5 and 4, ) Tj /F3 8.5 Tf (dashboard.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (src/explore.py) Tj /F1 10.3 Tf ( and the) Tj T* (change-request log.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 172 cm
+1 0 0 1 52 228 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R2. Say that the dates hold in effect one day of plays) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 82 cm
+1 0 0 1 52 138 cm
 q
 BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R2.1 - Implemented beside selected results.) Tj /F1 10.3 Tf ( A visible one-increment warning and a selected-artist) Tj T* (dominant-day caption now accompany results, without requiring the coverage expander. They report the actual) Tj T* (selected date/count/share rather than repeating a global percentage for every filter. With the first case) Tj (') Tj (s dates,) Tj T* (Taylor Swift shows October 18 supplying 3,232/3,397 plays \(95.1%\), and BTS 172,979/177,913 \(97.2%\).) Tj T* -0.059307 Tw (Reviewed groups use their group) Tj (') Tj (s activity; Compare periods also exposes Period 2) Tj (') Tj (s context. Missing playback) Tj T* 0 Tw (days are not labelled no listening.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52 74 cm
+q
+BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (src/views.py:render_observation_context) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (src/explore.py:observation_summary) Tj /F1 10.3 Tf (,) Tj T* /F3 8.5 Tf (tests/test_final_app.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (evidence/final-code-results.json) Tj /F1 10.3 Tf (, validation Parts 1-3 and the final public case) Tj T* (captures and ) Tj /F3 8.5 Tf (evidence/public-final-checks.json) Tj /F1 10.3 Tf (. The independent reviewer tested weighted dominant-day) Tj T* (counts; an intentional row-count error is caught in ) Tj /F3 8.5 Tf (evidence/mutation-checks.json) Tj /F1 10.3 Tf (.) Tj T* ET
 Q
 Q
  
@@ -289,9 +322,9 @@ Q
 
 endstream
 endobj
-25 0 obj
+27 0 obj
 <<
-/Length 304
+/Length 278
 >>
 stream
 q
@@ -314,7 +347,7 @@ BT
 ET
 BT
 1 0 0 1 46 21 Tm
-(WORKING FINAL \174 Team M6 \174 November 30\054 2026 \174 see evidence status) Tj
+(Team M6 \174 Final product \174 December 3\054 2026) Tj
 T*
 ET
 BT
@@ -326,7 +359,7 @@ Q
 
 endstream
 endobj
-26 0 obj
+28 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -335,90 +368,84 @@ endobj
 /Type /Font
 >>
 endobj
-27 0 obj
+29 0 obj
 <<
-/Length 6111
+/Length 5385
 >>
 stream
 q
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
 q
-1 0 0 1 52 686 cm
-q
-BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (src/views.py:render_observation_context) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (src/explore.py:observation_summary) Tj /F1 10.3 Tf (,) Tj T* /F3 8.5 Tf (tests/test_final_app.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (evidence/final-code-results.json) Tj /F1 10.3 Tf (, validation Parts 1-3 and the final public case) Tj T* (captures and ) Tj /F3 8.5 Tf (evidence/public-final-checks.json) Tj /F1 10.3 Tf (. The independent reviewer tested weighted dominant-day) Tj T* (counts; an intentional row-count error is caught in ) Tj /F3 8.5 Tf (evidence/mutation-checks.json) Tj /F1 10.3 Tf (.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52 661 cm
+1 0 0 1 52 727 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R3. Say when an artist has no plays in the selected dates) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 599 cm
+1 0 0 1 52 665 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R3.1 - Implemented in both named screens.) Tj /F1 10.3 Tf ( Exclusion sensitivity and Audience patterns now give an) Tj T* (artist/date-specific no-activity message rather than showing an unexplained zero/undefined summary. Empty) Tj T* (artists are excluded from the pattern result table, and the repeat cohort stops when there is no selected activity.) Tj T* (The message describes observations in the data, not an assertion that nobody listened.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 535 cm
+1 0 0 1 52 601 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (src/explore_views.py:no_activity_message) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (tests/test_explore_empty_states.py) Tj /F1 10.3 Tf (, the) Tj T* (all-workspace empty-date checks in ) Tj /F3 8.5 Tf (evidence/hardening-checks.json) Tj /F1 10.3 Tf (, and validation Part 4, Unusual) Tj T* (selections. The public browser record confirms both named screens with The Arcade Fire on February 13,) Tj T* (2005, showing a clear artist/date no-activity message.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 510 cm
+1 0 0 1 52 576 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R4. Name a user for whom the app is worth switching to) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 406 cm
+1 0 0 1 52 472 cm
 q
 BT 1 0 0 1 0 87.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R4.1 - Revised design defense.) Tj /F1 10.3 Tf ( Validation Part 1 now names a catalog analyst who manually reconciles) Tj T* (ListenBrainz credit/account lists in an Excel worksheet. For comparing an exact credit to a reviewed union,) Tj T* (switching avoids manually reconciling shared accounts while keeping the baseline, contributions and) Tj T* (provenance visible. Elena) Tj (') Tj (s 1,105/441 versus 1,173/479 comparison demonstrates the gain. The worksheet) Tj T* (workflow is explicitly a design assumption, not an interview claim or measured time saving. The app is not) Tj T* (proposed as a replacement for authorized Spotify audience reports, campaign evidence or release/rights) Tj T* (records; the named comparison says where those alternatives are better.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 370 cm
+1 0 0 1 52 436 cm
 q
 BT 1 0 0 1 0 17.7 Tm -0.058975 Tw 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( validation Part 1, A task worth switching for and the named-alternatives table; Elena and Theo cases) Tj T* 0 Tw (in Parts 2.4-2.5.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 345 cm
+1 0 0 1 52 411 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R5. Clean the artist names and the table labels) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 269 cm
+1 0 0 1 52 335 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R5.1 - Implemented with a traceable v2 data migration.) Tj /F1 10.3 Tf ( Artist normalization decodes HTML entities and) Tj T* (removes identified invisible formatting noise while preserving meaningful joining characters and distinct credit) Tj T* (identities. We publish ) Tj /F3 8.5 Tf (prepared/20261019-v2) Tj /F1 10.3 Tf ( and point ) Tj /F3 8.5 Tf (prepared/current) Tj /F1 10.3 Tf ( to it. Independent comparison of all) Tj T* (seven weighted columns after the documented encoding transform finds zero mismatches with v2. Total) Tj T* (plays/accounts remain 3,982,075/24,168; only equivalent credit encodings coalesce.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 219 cm
+1 0 0 1 52 285 cm
 q
 BT 1 0 0 1 0 31.7 Tm 14 TL /F1 10.3 Tf .141176 .160784 .184314 rg (The all-date checks show Mumford & Sons now has 1,244 plays from 91 accounts rather than separate 890/90) Tj T* (and encoded 354/1 results; Eric Clapton has 1,247/120 rather than 1,246/119 plus a one-play format-noise) Tj T* (credit. We do not automatically merge different performers merely because their names differ only by case.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 155 cm
+1 0 0 1 52 221 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (src/prepare_data.py:artist_label) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (scripts/normalize_prepared_artists.py) Tj /F1 10.3 Tf (,) Tj T* /F3 8.5 Tf (tests/test_prepare.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (evidence/data-version-change.json) Tj /F1 10.3 Tf (, validation Parts 1 and 3. This bridge does not) Tj T* (replace the missing original-file check in R7. It also explains why Elena) Tj (') Tj (s selected collaboration group changes) Tj T* (by one play/account from the MVP.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 105 cm
+1 0 0 1 52 171 cm
 q
 BT 1 0 0 1 0 31.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R5.2 - Implemented plain headings.) Tj /F1 10.3 Tf ( Remaining listeners now labels the columns Rank after exclusion and) Tj T* (Most-played track plays rather than exposing ) Tj /F3 8.5 Tf (rank) Tj /F1 10.3 Tf ( and ) Tj /F3 8.5 Tf (most_played_track_plays) Tj /F1 10.3 Tf (. Other table headings retain) Tj T* (their plain units and names.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 69 cm
+1 0 0 1 52 135 cm
 q
 BT 1 0 0 1 0 17.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (src/explore_views.py:remaining_panel) Tj /F1 10.3 Tf (, the remaining-column regression in) Tj T* /F3 8.5 Tf (tests/test_final_app.py) Tj /F1 10.3 Tf (, validation Part 4, Consistency.) Tj T* ET
 Q
@@ -429,9 +456,9 @@ Q
 
 endstream
 endobj
-28 0 obj
+30 0 obj
 <<
-/Length 304
+/Length 278
 >>
 stream
 q
@@ -454,7 +481,7 @@ BT
 ET
 BT
 1 0 0 1 46 21 Tm
-(WORKING FINAL \174 Team M6 \174 November 30\054 2026 \174 see evidence status) Tj
+(Team M6 \174 Final product \174 December 3\054 2026) Tj
 T*
 ET
 BT
@@ -466,7 +493,7 @@ Q
 
 endstream
 endobj
-29 0 obj
+31 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -475,9 +502,9 @@ endobj
 /Type /Font
 >>
 endobj
-30 0 obj
+32 0 obj
 <<
-/Length 5984
+/Length 5740
 >>
 stream
 q
@@ -490,51 +517,56 @@ BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R6. Show the address bar in the video) Tj
 Q
 Q
 q
-1 0 0 1 52 623 cm
+1 0 0 1 52 665 cm
 q
-BT 1 0 0 1 0 87.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R6.1 - Unmet; team-owned address-bar segment.) Tj /F1 10.3 Tf ( The old MVP recording does not satisfy this point. Root) Tj T* /F3 8.5 Tf (demo.mp4) Tj /F1 10.3 Tf ( is a new 300-second, 1920-by-1080 AI-narrated recording of the final public app. All 9,000 video) Tj T* (frames and its audio decode successfully; 19 narration cues have no overlap.) Tj T* /F3 8.5 Tf (evidence/demo-verification.json) Tj /F1 10.3 Tf ( records these checks and the five-part editing method. The public-browser) Tj T* (check confirms that no native address bar was recorded. The team explicitly chose to supply this segment:) Tj T* (record approximately six seconds of the real Chrome window showing the README) Tj (') Tj (s live URL and the app,) Tj T* -0.084321 Tw (then replace the prepared demo) Tj (') Tj (s first six seconds, preserving coherent narration, runtime and readable results.) Tj T* 0 Tw ET
+.094118 .305882 .396078 RG
+n 315.4272 2.4125 m 378.3911 2.4125 l S
+BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R6.1 - Address bar present.) Tj /F1 10.3 Tf ( The first six seconds of root ) Tj /F3 8.5 Tf (demo.mp4) Tj /F1 10.3 Tf ( show the README\222s live URL in Chrome\222s) Tj T* (native address bar and the loaded app. The team\222s recording shows the full URL in Chrome and a second) Tj T* (window capture shows the app after loading. The edit preserves the 300-second timeline and the narration) Tj T* (audio stream. Verified frames and full decode results are recorded in ) Tj .094118 .305882 .396078 rg (media checks) Tj .141176 .160784 .184314 rg (.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 545 cm
+1 0 0 1 52 629 cm
 q
-BT 1 0 0 1 0 59.7 Tm 14 TL /F1 10.3 Tf .141176 .160784 .184314 rg (A drawn URL banner or page screenshot does not count. The completed final file must be watched to verify the) Tj T* (actual address bar, all narrated screen actions, chosen reporting scope, supporting counts, limitation and next) Tj T* (action. ) Tj /F3 8.5 Tf (evidence/public-final-checks.json) Tj /F1 10.3 Tf ( records ) Tj /F3 8.5 Tf (native_address_bar_recorded: false) Tj /F1 10.3 Tf (, so this letter does) Tj T* -0.085039 Tw (not claim R6 done. Once the team replaces the opening, it must update the media verification and this response) Tj T* 0 Tw (to describe the actual completed recording.) Tj T* ET
+.141176 .160784 .184314 rg
+BT 1 0 0 1 0 17.7 Tm /F1 10.3 Tf 14 TL (The team\222s final playback review covers the narrated screen actions, chosen reporting scope, supporting) Tj T* (counts, limitation, and next action.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 520 cm
+1 0 0 1 52 604 cm
 q
 BT 1 0 0 1 0 3.5 Tm 15 TL /F2 11.5 Tf .141176 .160784 .184314 rg (R7. Check your main results from the publisher) Tj (') Tj (s original file) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 444 cm
+1 0 0 1 52 514 cm
 q
-BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R7.1 - Unmet dependency, not claimed complete.) Tj /F1 10.3 Tf ( The original dump member is missing. We implemented) Tj T* (the independent streaming checker, refusal tests, app-snapshot producer and prepared-data comparisons, but) Tj T* (none is represented as an original-file run. Losing access to the file is not an inherent dataset limit and is not) Tj T* (offered as one of the four accepted reasons for leaving a required point unsolved. The team must recover the) Tj T* (file or obtain an acceptable alternative with the professor before claiming completion.) Tj T* ET
+.094118 .305882 .396078 RG
+n 10.81458 16.4125 m 161.7701 16.4125 l S
+BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R7.1 - Original verification open.) Tj /F1 10.3 Tf ( We independently checked the preparation-to-app workflow for Maya\222s) Tj T* (Taylor Swift/BTS case on checksum-verified publisher dump #2828. The standalone raw-record calculation and) Tj T* (the unchanged app\222s displayed results agreed on 40 of 40 comparisons for the documented dates. Validation) Tj T* (Part 3, addendum S1, shows the input, commands, and comparison table. The checker and actual outputs are) Tj T* -0.06222 Tw (in ) Tj .094118 .305882 .396078 rg (the supplemental evidence folder) Tj .141176 .160784 .184314 rg (. The run does not independently verify the original video\222s numerical results) Tj T* 0 Tw (on dump #2731.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 338 cm
+1 0 0 1 52 408 cm
 q
 BT 1 0 0 1 0 87.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R7.1 a - Original input and independent command.) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (scripts/verify_original_data.py) Tj /F1 10.3 Tf ( accepts the) Tj T* (unchanged ) Tj /F3 8.5 Tf (listens/2026/10.listens) Tj /F1 10.3 Tf ( member of dump 2731 and pins its recorded SHA256. It imports no app) Tj T* (code and independently validates records and computes metrics from source JSONL bytes. Original file name,) Tj T* (size, hash, actual download date if known and verification timestamp are recorded separately. The original) Tj T* (size/download date have not been recovered; neither is invented. A course sample or newer dump fails the) Tj T* (pinned hash. Validation Part 3 gives the publisher route and command. ) Tj /F3 8.5 Tf (evidence/source-data-status.json) Tj /F1 10.3 Tf  T* (explicitly states ) Tj /F3 8.5 Tf (blocked_missing_original_file) Tj /F1 10.3 Tf (.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 246 cm
+1 0 0 1 52 302 cm
 q
-BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R7.1 b - Main-result coverage.) Tj /F1 10.3 Tf ( The implemented checker covers the opening Taylor Swift/BTS workflow and) Tj T* (the case/video families: weighted plays, distinct accounts, top-ten ranking/share, retained counts, sensitivity,) Tj T* (daily activity, peak days and heavy account-days, tracks, single-song partition/cohort, periods, reviewed unions) Tj T* (and ordered per-credit additions. The separate producer ) Tj /F3 8.5 Tf (scripts/collect_app_comparison.py) Tj /F1 10.3 Tf ( collects 294 app) Tj T* (values across 19 result structures. Its app imports are deliberate and are not inside the independent checker.) Tj T* (Coverage is implemented and synthetically tested; no source output exists yet.) Tj T* ET
+BT 1 0 0 1 0 87.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R7.1 b - Main-result coverage.) Tj /F1 10.3 Tf ( The implemented checker covers the opening Taylor Swift/BTS workflow and) Tj T* (the case/video families: weighted plays, distinct accounts, top-ten ranking/share, retained counts, sensitivity,) Tj T* (daily activity, peak days and heavy account-days, tracks, single-song partition/cohort, periods, reviewed unions) Tj T* (and ordered per-credit additions. The separate producer ) Tj /F3 8.5 Tf (scripts/collect_app_comparison.py) Tj /F1 10.3 Tf ( collects 294 app) Tj T* (values across 19 result structures. Its app imports are deliberate and are not inside the independent checker.) Tj T* (The #2731 checker is implemented and synthetically tested, with its original-file run still pending. The #2828) Tj T* (addendum checks Maya\222s workflow for its documented period.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 154 cm
+1 0 0 1 52 210 cm
 q
 BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R7.1 c - Side-by-side output.) Tj /F1 10.3 Tf ( After original computation only, the checker can read the actual-app snapshot) Tj T* (and report independent original value, app value and pass/fail for every listed comparison. It can also verify) Tj T* (canonical labels/track keys and weights against prepared rows; split false track identities are refused. Today) Tj (') Tj (s) Tj T* (side-by-side validation table is explicitly labelled an independent prepared-input SQL check, not an original-file) Tj T* (result. The final original-output table remains unavailable until recovery and execution. Schema integration over) Tj T* (prepared data agreed for all 294 fields; that integration check is not R7.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 76 cm
+1 0 0 1 52 104 cm
 q
-BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R7.1 d - Inspect opening records.) Tj /F1 10.3 Tf ( Validation Part 3 now shows the nature of several BTS records behind the) Tj T* (opening workflow: account 139798 on October 17 has displayed track aggregates for Aliens, Body to Body,) Tj T* (FYA and Like Animals, each with weight 1 in the inspected rows. A separate October 18-19 drill-down has 37) Tj T* (track keys/6,056 plays, including Into the Sun at 736. The document explains that rows are) Tj T* (day/credit/account/track aggregates, not verified people, ordinary continuous listening sessions or) Tj T* ET
+BT 1 0 0 1 0 87.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R7.1 d - Inspect opening records.) Tj /F1 10.3 Tf ( Validation Part 3 now shows the nature of several BTS records behind the) Tj T* (opening workflow: account 139798 on October 17 has displayed track aggregates for Aliens, Body to Body,) Tj T* (FYA and Like Animals, each with weight 1 in the inspected rows. A separate October 18-19 drill-down has 37) Tj T* (track keys/6,056 plays, including Into the Sun at 736. The document explains that rows are) Tj T* (day/credit/account/track aggregates, not verified people, ordinary continuous listening sessions or) Tj T* (independently verified recordings. These are prepared-record inspections; original-record inspection remains) Tj T* (part of the missing original-file run.) Tj T* ET
 Q
 Q
  
@@ -543,9 +575,9 @@ Q
 
 endstream
 endobj
-31 0 obj
+33 0 obj
 <<
-/Length 304
+/Length 278
 >>
 stream
 q
@@ -568,7 +600,7 @@ BT
 ET
 BT
 1 0 0 1 46 21 Tm
-(WORKING FINAL \174 Team M6 \174 November 30\054 2026 \174 see evidence status) Tj
+(Team M6 \174 Final product \174 December 3\054 2026) Tj
 T*
 ET
 BT
@@ -580,7 +612,7 @@ Q
 
 endstream
 endobj
-32 0 obj
+34 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -589,73 +621,73 @@ endobj
 /Type /Font
 >>
 endobj
-33 0 obj
+35 0 obj
 <<
-/Length 6078
+/Length 6272
 >>
 stream
 q
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
 q
-1 0 0 1 52 714 cm
-q
-BT 1 0 0 1 0 17.7 Tm 14 TL /F1 10.3 Tf .141176 .160784 .184314 rg (independently verified recordings. These are prepared-record inspections; original-record inspection remains) Tj T* (part of the missing original-file run.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52 689 cm
+1 0 0 1 52 727 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R8. Show that tests catch errors, and report hardening) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 571 cm
+1 0 0 1 52 609 cm
 q
 BT 1 0 0 1 0 101.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R8.1 - Implemented failing-calculation evidence.) Tj /F1 10.3 Tf ( Added cross-day/multi-track fixtures that distinguish distinct) Tj T* (tracks/accounts from row counts. The isolated mutation runner deliberately changes one calculation per copy) Tj T* (and captures actual failing pytest output; collection failures do not count. All 14 targeted errors are caught,) Tj T* -0.035267 Tw (including the professor) Tj (') Tj (s two ) Tj /F3 8.5 Tf (nunique) Tj /F1 10.3 Tf (/) Tj /F3 8.5 Tf (count) Tj /F1 10.3 Tf ( examples. Validation Part 4 maps each listed main-result family to a) Tj T* 0 Tw (deliberate error and copied assertion excerpt, with full commands/output/source hashes in) Tj T* /F3 8.5 Tf (evidence/mutation-checks.json) Tj /F1 10.3 Tf (. The delivered app remains unmutated. The separate serialized full-suite run) Tj T* (reports 85 passed in 5.77 seconds in ) Tj /F3 8.5 Tf (evidence/final-tests.json) Tj /F1 10.3 Tf (; mutation failures are deliberately incorrect) Tj T* (copies, not failures of the final app.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 507 cm
+1 0 0 1 52 545 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R8.2 a - Heavy everyday use.) Tj /F1 10.3 Tf ( Validation Part 4 reports three cycles through all seven workspaces on real) Tj T* (data. Independent probes reproduced lost reviewed-credit selections and stale listener detail; both were fixed,) Tj T* (given permanent regressions and rechecked. Durable scope state and the current selector now determine what) Tj T* (is shown. See ) Tj /F3 8.5 Tf (evidence/hardening-checks.json) Tj /F1 10.3 Tf ( and ) Tj /F3 8.5 Tf (evidence/independent-review.json) Tj /F1 10.3 Tf (.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 429 cm
+1 0 0 1 52 467 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R8.2 b - Unusual selections.) Tj /F1 10.3 Tf ( The report covers no selection, no-match search, incomplete dates, empty-data) Tj T* (dates across all screens, unequal/overlapping intervals, candidate preview and the selection cap. Empty results) Tj T* (say what was observed; invalid ranges are prevented or explained, and unequal-period percentages are N/A.) Tj T* (See ) Tj /F3 8.5 Tf (tests/test_final_app.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (tests/test_explore_empty_states.py) Tj /F1 10.3 Tf ( and the real-data hardening record. We) Tj T* (do not imply that every possible value/browser has been tried.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 365 cm
+1 0 0 1 52 403 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R8.2 c - Tiny groups.) Tj /F1 10.3 Tf ( The report covers one-account and fewer-than-ten cases. Equal-listening context) Tj T* (explains automatic 100% top-ten shares; the single-song range caption states its assumptions and does not) Tj T* (claim market uncertainty. We corrected its one-track versus multiple-track example. Majority-removal warnings) Tj T* (remain. See ) Tj /F3 8.5 Tf (tests/test_small_audience.py) Tj /F1 10.3 Tf ( and validation Part 4, Tiny groups.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 287 cm
+1 0 0 1 52 325 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R8.2 d - Data problems.) Tj /F1 10.3 Tf ( The report covers encoded/invisible names, impossible/missing required fields,) Tj T* (retained repeated submissions, shared accounts, historical imports and heavy days. The encoding migration is) Tj T* (independently reconciled in all seven weighted columns. Original-source equality remains explicitly unverified.) Tj T* (Case-only names are not blindly merged; identity, population coverage and intent are stated limits. See) Tj T* /F3 8.5 Tf (tests/test_prepare.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (tests/test_original_verifier.py) Tj /F1 10.3 Tf ( and ) Tj /F3 8.5 Tf (evidence/data-version-change.json) Tj /F1 10.3 Tf (.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 167 cm
+1 0 0 1 52 219 cm
 q
-BT 1 0 0 1 0 101.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R8.2 e - Consistency.) Tj /F1 10.3 Tf ( One unformatted comparison now feeds both Overview and CSV, including selected) Tj T* (zero rows, retained columns and an exclusion-state flag. Credit scope is one label per line and differences are) Tj T* (explicit. The record checks Taylor) Tj (') Tj (s exported 1,840 retained plays/560 accounts and current selector/detail) Tj T* (alignment. Cases use v2 Gaga counts. The new unsigned-in public session verifies the case screenshots,) Tj T* (retained export and current selector/detail against v2. The new video passes its full-stream media decode and) Tj T* (cue-timing checks; the team-owned R6 opening and final team playback review remain open. See) Tj T* /F3 8.5 Tf (tests/test_final_app.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (evidence/final-code-results.json) Tj /F1 10.3 Tf (, validation Part 4, Consistency, and) Tj T* /F3 8.5 Tf (evidence/public-final-checks.json) Tj /F1 10.3 Tf (.) Tj T* ET
+BT 1 0 0 1 0 87.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R8.2 e - Consistency.) Tj /F1 10.3 Tf ( One unformatted comparison now feeds both Overview and CSV, including selected) Tj T* (zero rows, retained columns and an exclusion-state flag. Credit scope is one label per line and differences are) Tj T* (explicit. The record checks Taylor) Tj (') Tj (s exported 1,840 retained plays/560 accounts and current selector/detail) Tj T* (alignment. Cases use v2 Gaga counts. The new unsigned-in public session verifies the case screenshots,) Tj T* (retained export and current selector/detail against v2. The finished video includes the R6 address-bar opening,) Tj T* (preserves the original narration, and passes full-stream decode. See ) Tj /F3 8.5 Tf (tests/test_final_app.py) Tj /F1 10.3 Tf (,) Tj T* /F3 8.5 Tf (evidence/final-code-results.json) Tj /F1 10.3 Tf (, validation Part 4, Consistency, and ) Tj /F3 8.5 Tf (evidence/public-final-checks.json) Tj /F1 10.3 Tf (.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 142 cm
+1 0 0 1 52 194 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R9. Say when Select all keeps only ten artists) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 66 cm
+1 0 0 1 52 118 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R9.1 - Implemented explicit behavior.) Tj /F1 10.3 Tf ( The Artists picker now states beside the control that Select all keeps at) Tj T* (most ten shown options, not every match. When ten are selected from more shown options, a visible notice) Tj T* (says only ten are included and instructs the user to remove an artist to choose another. The ten-artist cap is) Tj T* (retained to keep the intended bounded workflow usable; neither the screen nor an export claims all search) Tj T* (matches were selected.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52 68 cm
+q
+BT 1 0 0 1 0 31.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (dashboard.py) Tj /F1 10.3 Tf (,) Tj T* /F3 8.5 Tf (tests/test_final_app.py:test_limit_is_explained_before_and_after_ten_selected) Tj /F1 10.3 Tf (, validation Part 1) Tj (') Tj (s) Tj T* -0.002657 Tw (defaults/thresholds and Part 4) Tj (') Tj (s Unusual selections. The actual public-browser Select all check found 50 search) Tj T* 0 Tw ET
 Q
 Q
  
@@ -664,9 +696,9 @@ Q
 
 endstream
 endobj
-34 0 obj
+36 0 obj
 <<
-/Length 304
+/Length 278
 >>
 stream
 q
@@ -689,7 +721,7 @@ BT
 ET
 BT
 1 0 0 1 46 21 Tm
-(WORKING FINAL \174 Team M6 \174 November 30\054 2026 \174 see evidence status) Tj
+(Team M6 \174 Final product \174 December 3\054 2026) Tj
 T*
 ET
 BT
@@ -701,7 +733,7 @@ Q
 
 endstream
 endobj
-35 0 obj
+37 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -710,83 +742,96 @@ endobj
 /Type /Font
 >>
 endobj
-36 0 obj
+38 0 obj
 <<
-/Length 5118
+/Length 5679
 >>
 stream
 q
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
 q
-1 0 0 1 52 672 cm
+1 0 0 1 52 714 cm
 q
-BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (dashboard.py) Tj /F1 10.3 Tf (,) Tj T* /F3 8.5 Tf (tests/test_final_app.py:test_limit_is_explained_before_and_after_ten_selected) Tj /F1 10.3 Tf (, validation Part 1) Tj (') Tj (s) Tj T* -0.002657 Tw (defaults/thresholds and Part 4) Tj (') Tj (s Unusual selections. The actual public-browser Select all check found 50 search) Tj T* 0 Tw -0.02308 Tw (matches, ten selected artists, a visible ten-selected notice and ten CSV rows. This supplements AppTest, which) Tj T* 0 Tw (alone would not establish frontend widget behavior.) Tj T* ET
+BT 1 0 0 1 0 17.7 Tm -0.02308 Tw 14 TL /F1 10.3 Tf .141176 .160784 .184314 rg (matches, ten selected artists, a visible ten-selected notice and ten CSV rows. This supplements AppTest, which) Tj T* 0 Tw (alone would not establish frontend widget behavior.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 647 cm
+1 0 0 1 52 689 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (R10. Warn about shares from very few accounts) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 571 cm
+1 0 0 1 52 613 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R10.1 - Implemented contextual measures and explanation.) Tj /F1 10.3 Tf ( Overview shows the equal-listening top-ten) Tj T* (share and explains that both shares must be 100% with ten or fewer accounts. Audience patterns shows its) Tj T* (illustrative Wilson range with conditional examples and explicitly says accounts are not a random audience) Tj T* (sample and missing coverage is not measured by that range. Zero denominators do not yield a numerical) Tj T* (share. The original share/count definitions are preserved.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 521 cm
+1 0 0 1 52 563 cm
 q
 BT 1 0 0 1 0 31.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (src/analysis.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (src/explore.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (src/views.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (src/explore_views.py) Tj /F1 10.3 Tf (,) Tj T* -0.054667 Tw /F3 8.5 Tf (tests/test_small_audience.py) Tj /F1 10.3 Tf (, the tiny-group hardening checks and validation Parts 1 and 4. The independent) Tj T* 0 Tw (reviewer identified and rechecked the corrected one-account caption.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 496 cm
+1 0 0 1 52 538 cm
 q
 BT 1 0 0 1 0 3.5 Tm 15 TL /F2 11.5 Tf .141176 .160784 .184314 rg (R11. Show what each added credit brings, or change Theo) Tj (') Tj (s case) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 420 cm
+1 0 0 1 52 462 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (R11.1 - Implemented contribution and pre-inclusion preview.) Tj /F1 10.3 Tf ( Credit groups now exposes plays, distinct) Tj T* (accounts, accounts new to the current ordered group, top-account plays/share and observed first/last playback) Tj T* (dates for added credits. A candidate preview lets the analyst inspect an unselected candidate without changing) Tj T* (exact/group totals. The caption explains order dependence and requires identity/rights review. Theo) Tj (') Tj (s case is) Tj T* (refreshed to use this final feature rather than concluding that the figures are missing.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 356 cm
+1 0 0 1 52 398 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F1 10.3 Tf .141176 .160784 .184314 rg (Over all observed dates, The Arcade Fire supplies 352 plays/4 accounts, 3 accounts absent from the exact) Tj T* (credit; its top account supplies 326 plays \(92.6%\). The credit spans January 9, 2007-October 18, 2026, while) Tj T* (that top account) Tj (') Tj (s 326 plays date to 2007-2012. These are historical observations, not current reach. The exact) Tj T* (result remains available.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 292 cm
+1 0 0 1 52 334 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Evidence:) Tj /F1 10.3 Tf ( ) Tj /F3 8.5 Tf (dashboard.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (src/explore.py:credit_review) Tj /F1 10.3 Tf (, credit-review/preview regressions,) Tj T* /F3 8.5 Tf (evidence/final-code-results.json) Tj /F1 10.3 Tf (, validation Part 2.5 and the final public Theo contribution/preview captures) Tj T* (and ) Tj /F3 8.5 Tf (evidence/public-final-checks.json) Tj /F1 10.3 Tf (. The ordered full contribution structures are included in the app) Tj T* (snapshot for later independent original-file comparison.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 284 cm
+1 0 0 1 52 326 cm
 Q
 q
-1 0 0 1 52 251 cm
+1 0 0 1 52 293 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 4.5 Tm /F2 14.5 Tf 19 TL (Optional items) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 226 cm
+1 0 0 1 52 268 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O1. Plays per account and very heavy account-days) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 150 cm
+1 0 0 1 52 192 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Implemented.) Tj /F1 10.3 Tf ( Overview now shows original plays per observed account, including Taylor Swift 5.96 and BTS) Tj T* (244.72, and preserves the original scope when exclusion is on. Visible coverage context reports account-days) Tj T* (above 960 plays and their contribution without inferring bots, duration or intent. BTS has 16 such days/24,273) Tj T* (plays in the selected dates. The plays remain counted. See validation Parts 1-3, ) Tj /F3 8.5 Tf (src/views.py) Tj /F1 10.3 Tf (,) Tj T* /F3 8.5 Tf (src/analysis.py) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (tests/test_final_app.py) Tj /F1 10.3 Tf ( and mutation evidence for the denominator.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52 167 cm
+q
+.141176 .160784 .184314 rg
+BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O2. More days of data) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52 77 cm
+q
+BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Not adopted for this final.) Tj /F1 10.3 Tf ( We retain the historical source extract rather than substitute a newer dump and) Tj T* (describe it as the old data. Expanding to a newly collected multiweek series would change the source scope) Tj T* (and all dependent cases, verification and video. The chosen final task is inspectable reporting scope within this) Tj T* -0.115369 Tw (extract; prominent one-day/coverage context is therefore mandatory and implemented. This is a scope decision,) Tj T* 0 Tw (not a claim that a longer series is impossible or that the current source is complete. A larger historical collection) Tj T* (remains future work. Recovering the original existing dump for R7 is still required.) Tj T* ET
 Q
 Q
  
@@ -795,9 +840,9 @@ Q
 
 endstream
 endobj
-37 0 obj
+39 0 obj
 <<
-/Length 304
+/Length 278
 >>
 stream
 q
@@ -820,7 +865,7 @@ BT
 ET
 BT
 1 0 0 1 46 21 Tm
-(WORKING FINAL \174 Team M6 \174 November 30\054 2026 \174 see evidence status) Tj
+(Team M6 \174 Final product \174 December 3\054 2026) Tj
 T*
 ET
 BT
@@ -832,7 +877,7 @@ Q
 
 endstream
 endobj
-38 0 obj
+40 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -841,9 +886,9 @@ endobj
 /Type /Font
 >>
 endobj
-39 0 obj
+41 0 obj
 <<
-/Length 5416
+/Length 5343
 >>
 stream
 q
@@ -852,70 +897,70 @@ q
 1 0 0 1 52 727 cm
 q
 .141176 .160784 .184314 rg
-BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O2. More days of data) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52 637 cm
-q
-BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Not adopted for this final.) Tj /F1 10.3 Tf ( We retain the historical source extract rather than substitute a newer dump and) Tj T* (describe it as the old data. Expanding to a newly collected multiweek series would change the source scope) Tj T* (and all dependent cases, verification and video. The chosen final task is inspectable reporting scope within this) Tj T* -0.115369 Tw (extract; prominent one-day/coverage context is therefore mandatory and implemented. This is a scope decision,) Tj T* 0 Tw (not a claim that a longer series is impossible or that the current source is complete. A larger historical collection) Tj T* (remains future work. Recovering the original existing dump for R7 is still required.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52 612 cm
-q
-.141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O3. Reading Compare periods) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 508 cm
+1 0 0 1 52 623 cm
 q
 BT 1 0 0 1 0 87.7 Tm -0.037723 Tw 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Implemented the main safeguards and strengthened Nora) Tj (') Tj (s case.) Tj /F1 10.3 Tf ( Percentage changes are N/A for unequal) Tj T* 0 Tw (interval lengths or zero baselines; absolute counts/differences, inclusive day lengths, overlap and) Tj T* (unknown-coverage warnings remain. Nora now notes that all-artist accounts jump from 69 to 24,161 across her) Tj T* (two periods and that her later 23 plays occur on only two playback days. That makes the observation-artifact) Tj T* (alternative concrete. We do not convert the counts to daily audience growth or claim two equal-length periods) Tj T* (have equal coverage. See ) Tj /F3 8.5 Tf (src/explore.py:period_comparison) Tj /F1 10.3 Tf (, ) Tj /F3 8.5 Tf (src/explore_views.py:periods_panel) Tj /F1 10.3 Tf (, the) Tj T* (final-app period tests and validation Part 2.2.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 483 cm
+1 0 0 1 52 598 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O4. Credit groups: included-credit list) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 421 cm
+1 0 0 1 52 536 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Implemented.) Tj /F1 10.3 Tf ( Each included credit is shown on its own line, preserving commas inside a label. Both baseline) Tj T* (and reviewed scope remain visible; credit count and added reporting-scope plays/accounts are explicit in the) Tj T* (output/export. Elena) Tj (') Tj (s final difference is +68 plays/+38 accounts after normalization. See validation Part 2.4,) Tj T* /F3 8.5 Tf (dashboard.py) Tj /F1 10.3 Tf (, the scope/preview tests and CR-14.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 396 cm
+1 0 0 1 52 511 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O5. Single-song listening: repeat share and songs) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 278 cm
+1 0 0 1 52 393 cm
 q
 BT 1 0 0 1 0 101.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Partly adopted; remaining feature declined.) Tj /F1 10.3 Tf ( Added repeat-single-song share with all original observed) Tj T* (accounts as denominator: Mitski 21/195 =10.8%, separate from 140/195 =71.8%. It is included in the summary) Tj T* (CSV and remains original when exclusion is on. The complete repeat table and original top-account track detail) Tj T* (remain available. We did not add an artist-wide song rollup across every single-song account in this final. That) Tj T* (new view could aid a song-selection question, but is not required for Lena) Tj (') Tj (s chosen research-screening) Tj T* (decision; she does not select a campaign song from this cohort. We make no claim that the app currently) Tj T* (provides that rollup. See validation Part 2.3, ) Tj /F3 8.5 Tf (src/explore.py:single_song_summary) Tj /F1 10.3 Tf (,) Tj T* /F3 8.5 Tf (src/explore_views.py:patterns_panel) Tj /F1 10.3 Tf ( and CR-12.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 253 cm
+1 0 0 1 52 368 cm
 q
 BT 1 0 0 1 0 3.5 Tm 15 TL /F2 11.5 Tf .141176 .160784 .184314 rg (O6. Missing audience and Theo) Tj (') Tj (s rank move) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 191 cm
+1 0 0 1 52 306 cm
 q
 BT 1 0 0 1 0 45.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Partly adopted.) Tj /F1 10.3 Tf ( Theo now states the current normalized-data count: 25 other credit strings have 107-110) Tj T* (accounts immediately above Arcade Fire) Tj (') Tj (s 106. Four additional accounts can therefore matter to an assumed) Tj T* (shortlist, but one dominant playback day cannot establish rank stability. The feedback) Tj (') Tj (s earlier count was 24) Tj T* (under v1; we do not copy it into v2. See ) Tj /F3 8.5 Tf (evidence/final-code-results.json) Tj /F1 10.3 Tf ( and validation Part 2.5.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 113 cm
+1 0 0 1 52 228 cm
 q
 BT 1 0 0 1 0 59.7 Tm 14 TL /F1 10.3 Tf .141176 .160784 .184314 rg (We did not present the feedback) Tj (') Tj (s historic external weekly-listener API value as a newly verified benchmark. A) Tj T* (full-week mapped-artist audience and one-increment exact-credit observations are not like-for-like. The cases) Tj T* (state whose listening is absent from the extract and name sources/fields for missing coverage, access and) Tj T* (outside factors. No new external population estimate or private-report comparison is claimed. Obtaining a) Tj T* (comparable population benchmark remains useful future work rather than evidence fabricated for this release.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52 203 cm
+q
+.141176 .160784 .184314 rg
+BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O7. Names that differ only in capitals) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52 113 cm
+q
+BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Automatic merging not adopted.) Tj /F1 10.3 Tf ( We fixed encoding-equivalent names under R5.1, but retain case-distinct) Tj T* (credit identities because similarly spelled names can be different performers. Credit groups can combine) Tj T* (explicitly reviewed labels. We did not implement a comprehensive case-only-sibling notice in this final, and do) Tj T* (not claim that exact-key totals equal all activity belonging to a verified artist. The exact-credit scope,) Tj T* (text-match/identity warning and alternative metadata review remain visible. See validation Part 1 and the) Tj T* (identity limits in each credit case.) Tj T* ET
 Q
 Q
  
@@ -924,9 +969,9 @@ Q
 
 endstream
 endobj
-40 0 obj
+42 0 obj
 <<
-/Length 304
+/Length 278
 >>
 stream
 q
@@ -949,7 +994,7 @@ BT
 ET
 BT
 1 0 0 1 46 21 Tm
-(WORKING FINAL \174 Team M6 \174 November 30\054 2026 \174 see evidence status) Tj
+(Team M6 \174 Final product \174 December 3\054 2026) Tj
 T*
 ET
 BT
@@ -961,7 +1006,7 @@ Q
 
 endstream
 endobj
-41 0 obj
+43 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -970,9 +1015,9 @@ endobj
 /Type /Font
 >>
 endobj
-42 0 obj
+44 0 obj
 <<
-/Length 3166
+/Length 1597
 >>
 stream
 q
@@ -981,43 +1026,30 @@ q
 1 0 0 1 52 727 cm
 q
 .141176 .160784 .184314 rg
-BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O7. Names that differ only in capitals) Tj T* ET
+BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O8. Finding the artist and right screen) Tj T* ET
 Q
 Q
 q
 1 0 0 1 52 637 cm
 q
-BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Automatic merging not adopted.) Tj /F1 10.3 Tf ( We fixed encoding-equivalent names under R5.1, but retain case-distinct) Tj T* (credit identities because similarly spelled names can be different performers. Credit groups can combine) Tj T* (explicitly reviewed labels. We did not implement a comprehensive case-only-sibling notice in this final, and do) Tj T* (not claim that exact-key totals equal all activity belonging to a verified artist. The exact-credit scope,) Tj T* (text-match/identity warning and alternative metadata review remain visible. See validation Part 1 and the) Tj T* (identity limits in each credit case.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52 612 cm
-q
-.141176 .160784 .184314 rg
-BT 1 0 0 1 0 3.5 Tm /F2 11.5 Tf 15 TL (O8. Finding the artist and right screen) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52 522 cm
-q
 BT 1 0 0 1 0 73.7 Tm 14 TL /F2 10.3 Tf .141176 .160784 .184314 rg (Example navigation fixed; accent-insensitive search not adopted.) Tj /F1 10.3 Tf ( Explore single-song listening now opens) Tj T* (Audience patterns, and the small-audience example opens Exclusion sensitivity. Literal case-insensitive search) Tj T* (still requires an appropriate spelling/accent or narrower text query; it is not advertised as accent-insensitive or) Tj T* (identity resolving. Broadening search is a useful usability enhancement, but we did not merge identities or claim) Tj T* (this unsupported search behavior. The no-match message preserves current selections and instructs another) Tj T* (search. See ) Tj /F3 8.5 Tf (dashboard.py:choose_example) Tj /F1 10.3 Tf (, the example/workspace behavior tests and validation Part 1.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 514 cm
+1 0 0 1 52 629 cm
 Q
 q
-1 0 0 1 52 481 cm
+1 0 0 1 52 596 cm
 q
 .141176 .160784 .184314 rg
 BT 1 0 0 1 0 4.5 Tm /F2 14.5 Tf 19 TL (Final evidence and remaining requirements) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52 347 cm
+1 0 0 1 52 546 cm
 q
 .141176 .160784 .184314 rg
-BT 1 0 0 1 0 115.7 Tm /F1 10.3 Tf 14 TL (Final public case captures and the 23-check unsigned-in browser record are complete. The original source for) Tj T* (R7 and the actual address-bar recording for R6 remain the two unmet required inputs. The new 300-second) Tj T* (AI-narrated demo export is present; all 9,000 frames and audio decode successfully, with 19 non-overlapping) Tj T* (narration cues. Its five-part script and media checks are committed, but its opening must still be replaced with) Tj T* (the actual browser-window segment. Team members must review the metrics, refreshed cases and final) Tj T* (response, then supply/review the video opening and recover the source or discuss a supported alternative with) Tj T* (the professor. The final ZIP must contain root README, validation, response letter and the actual demo video,) Tj T* (plus reproducible code/data/tests. Its deployment must match the ZIP and remain unchanged and anonymously) Tj T* (accessible until the grade arrives, December 16 at the latest.) Tj T* ET
+BT 1 0 0 1 0 31.7 Tm /F1 10.3 Tf 14 TL (The final package contains the live-app evidence, the completed R6 demo, and the R7 supplemental) Tj T* (addendum. The October dump #2731 is still required for full source verification. A team member uploads the) Tj T* (ZIP and the team keeps the same public app available through grading.) Tj T* ET
 Q
 Q
  
@@ -1026,9 +1058,9 @@ Q
 
 endstream
 endobj
-43 0 obj
+45 0 obj
 <<
-/Length 304
+/Length 278
 >>
 stream
 q
@@ -1051,7 +1083,7 @@ BT
 ET
 BT
 1 0 0 1 46 21 Tm
-(WORKING FINAL \174 Team M6 \174 November 30\054 2026 \174 see evidence status) Tj
+(Team M6 \174 Final product \174 December 3\054 2026) Tj
 T*
 ET
 BT
@@ -1064,57 +1096,59 @@ Q
 endstream
 endobj
 xref
-0 44
+0 46
 0000000000 65535 f 
 0000000015 00000 n 
-0000000199 00000 n 
-0000000300 00000 n 
-0000000366 00000 n 
-0000000555 00000 n 
-0000000588 00000 n 
-0000000730 00000 n 
-0000000837 00000 n 
-0000000949 00000 n 
-0000001054 00000 n 
-0000001245 00000 n 
-0000001279 00000 n 
-0000001470 00000 n 
+0000000207 00000 n 
+0000000308 00000 n 
+0000000374 00000 n 
+0000000563 00000 n 
+0000000596 00000 n 
+0000000738 00000 n 
+0000000845 00000 n 
+0000000957 00000 n 
+0000001062 00000 n 
+0000001253 00000 n 
+0000001287 00000 n 
 0000001504 00000 n 
-0000001695 00000 n 
+0000001538 00000 n 
 0000001729 00000 n 
-0000001920 00000 n 
+0000001763 00000 n 
 0000001954 00000 n 
-0000002145 00000 n 
+0000001988 00000 n 
 0000002179 00000 n 
-0000002370 00000 n 
+0000002213 00000 n 
 0000002404 00000 n 
-0000002426 00000 n 
-0000002534 00000 n 
-0000007927 00000 n 
-0000008283 00000 n 
-0000008391 00000 n 
-0000014555 00000 n 
-0000014911 00000 n 
-0000015019 00000 n 
-0000021056 00000 n 
-0000021412 00000 n 
-0000021520 00000 n 
-0000027651 00000 n 
-0000028007 00000 n 
-0000028115 00000 n 
-0000033286 00000 n 
-0000033642 00000 n 
-0000033750 00000 n 
-0000039219 00000 n 
-0000039575 00000 n 
-0000039683 00000 n 
-0000042902 00000 n 
+0000002438 00000 n 
+0000002460 00000 n 
+0000002646 00000 n 
+0000002833 00000 n 
+0000002941 00000 n 
+0000008578 00000 n 
+0000008908 00000 n 
+0000009016 00000 n 
+0000014454 00000 n 
+0000014784 00000 n 
+0000014892 00000 n 
+0000020685 00000 n 
+0000021015 00000 n 
+0000021123 00000 n 
+0000027448 00000 n 
+0000027778 00000 n 
+0000027886 00000 n 
+0000033618 00000 n 
+0000033948 00000 n 
+0000034056 00000 n 
+0000039452 00000 n 
+0000039782 00000 n 
+0000039890 00000 n 
+0000041540 00000 n 
 trailer
 <<
-/Size 44
+/Size 46
 /Root 3 0 R
 /Info 1 0 R
 >>
 startxref
-43258
+41870
 %%EOF

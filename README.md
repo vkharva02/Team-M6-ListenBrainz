@@ -2,10 +2,7 @@
 
 **Public app:** https://team-m6-listenbrainz.streamlit.app/
 
-**Final status: working handoff, not ready to submit.** The required app fixes are
-implemented and tested. Original-publisher-file verification (R7) still needs the
-saved source file. The team will supply the real browser-address-bar recording
-required by R6. See [FINAL_STATUS.md](FINAL_STATUS.md) for the exact remaining work.
+**Final package.** The five-minute demo opens with the public app and its real Chrome address bar (R6). Validation Part 3 includes a one-case independent workflow check on dump #2828. R7 verification of the October results still requires the original dump #2731. See [FINAL_STATUS.md](FINAL_STATUS.md).
 
 An independent-label catalog analyst can use this app to decide which credit
 scope belongs in a listening report, inspect heavy-account dependence and check
@@ -21,13 +18,12 @@ platform reports, rights checks or campaign evaluation.
   all 12 criteria, required-feedback status and final hand-in sequence.
 
 - [Validation PDF](validation.pdf): Design, Cases, Results, Tests and hardening.
-  [Editable source](validation.md). R7's unexecuted original-file check is explicit.
+  [Editable source](validation.md) and [Part 3 supplemental evidence](validation/supplemental/README.md).
 - [Response letter](response-letter.pdf): R1-R11 and O1-O8, with point-level evidence.
   [Editable source](response-letter.md).
 - [Five-minute AI-narrated demo](demo.mp4), newly recorded from the final public app.
   [Timed script](demo-final-script.md) and [media checks](evidence/demo-verification.json).
-  The actual address-bar clip remains a team action; the old
-  [MVP YouTube video](https://youtu.be/GcXLDQwKaX4) is historical, not the final video.
+  The opening shows the real Chrome address bar and the loaded live app. The earlier [MVP YouTube video](https://youtu.be/GcXLDQwKaX4) is historical.
 - [Independent review](evidence/independent-review.json),
   [final test run](evidence/final-tests.json),
   [public final checks](evidence/public-final-checks.json),
@@ -176,7 +172,7 @@ history and distinguishes built final features from old case wording.
 ## Submit and keep available
 
 Before Friday, December 4, 2026 at **6:00 p.m. Pacific**, complete the remaining
-items in FINAL_STATUS, review the documents/video as a team and push all work.
+team review in FINAL_STATUS, then archive the agreed submission commit. The remaining original-source limitation is disclosed in both PDFs.
 One teammate creates a ZIP from the final agreed commit:
 
 ```sh

@@ -1,6 +1,6 @@
 # Final rubric audit - December 3, 2026
 
-**Submission status: NOT READY. Two required points remain open: R6.1 and R7.1.**
+**Audit snapshot before final video and PDF integration.** The subsequent package includes R6 footage and the #2828 R7 addendum. See [current status](../FINAL_STATUS.md).
 This is a requirements/evidence audit, not a grade prediction. The professor grades
 what the submitted app, video and PDFs actually do. Reporting a fixable missing
 requirement does not satisfy it. Prior estimates of percent complete describe

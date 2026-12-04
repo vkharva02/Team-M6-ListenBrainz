@@ -1,6 +1,6 @@
 # Final demo narration and timing
 
-New live-app recording, November 30, 2026; prepared version20261019-v2. AI narration. Actual browser address-bar opening remains a team action; a typed overlay does not satisfy R6.
+New live-app recording, November 30, 2026; prepared version20261019-v2. AI narration. Seconds 0–6 show real Chrome footage with the public URL and loaded app. The narration timing is unchanged.
 
 Decision: whether a Lady Gaga report includes five reviewed collaboration credits beside the exact baseline. Answer: report both explicitly scoped rows, then confirm track rights with metadata owner. This is an illustrative brief, not an interview.
 

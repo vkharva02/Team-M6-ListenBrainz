@@ -5,11 +5,7 @@ team repository ZIP to Brightspace -> Hand In Work. Only the version handed in b
 the deadline is graded. This checklist concerns the final product; the earlier
 Module 11 individual-PDF submission was a separate assignment.
 
-**Current readiness:** app fixes, fresh public case evidence and the final-code
-test records are available. The new root `demo.mp4` is 300 seconds with AI
-narration, but **R6 is still unmet** until the team supplies its real address-bar
-opening. **R7 is still unmet** because the unchanged publisher source file is
-missing. Do not describe the final as fully complete while these points remain open.
+**Current package:** The 300-second demo shows the real Chrome address bar (R6). Validation Part 3 contains the #2828 addendum. Original verification of dump #2731 (R7) remains open.
 See [FINAL_STATUS.md](FINAL_STATUS.md) and the [response letter](response-letter.md).
 The [December 3 rubric audit](docs/FINAL_RUBRIC_AUDIT.md) checks all 12 criteria;
 [four fresh public-app checks](evidence/pre-submission-smoke.json) passed that day.
@@ -53,12 +49,10 @@ team has reviewed their final submitted content, not merely that a file is prese
 
 ## Required team inputs before final approval
 
-- [ ] **R6: record the real browser address bar.** The team chose to handle this.
-  Record approximately six seconds of the real Chrome window showing the public
-  URL and app; replace the prepared demo's first six visual seconds while keeping
-  coherent narration, readable results and the 300-second timeline. A drawn URL
-  banner, page screenshot or synthetic address bar does not meet the requirement.
-  Watch the complete resulting video, then update the media evidence/response.
+- [x] **R6: real browser address bar.** Recorded and verified in the first six
+  seconds of the demo. Watch the final video before uploading.
+- [x] **R7 supplementary evidence.** Include the Part 3 addendum and scripts under
+  `validation/supplemental/`. Original #2731 verification remains open.
 - [ ] **R7: recover the unchanged original data.** Locate dump2731's archive or
   `listens/2026/10.listens`, preserve it unchanged, record its real download
   metadata and provide a reproducible access route. Do not substitute a course
@@ -107,8 +101,7 @@ do not substitute the verification date. See `evidence/source-data-status.json`.
   main result with the laptop app/ZIP data. The deployment must use the same code
   and data as the submitted ZIP; do not change the deployed version after hand-in.
 - [ ] Commit the completed root video if it is under 100 MB, then archive the
-  final commit. The current prepared video is below that limit; recheck its size
-  after adding the team's address-bar clip.
+  final commit. The edited video is below that limit.
 
 ```sh
 git archive --format=zip -o ../team-m6-final.zip HEAD

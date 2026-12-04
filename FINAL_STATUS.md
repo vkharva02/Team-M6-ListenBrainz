@@ -43,7 +43,7 @@ A fresh anonymous public-app check on December 3 passed: loaded after waking the
 sleeping app; v2 source, visible caveat, Maya comparison counts and public CSV
 matched the submitted prepared-data result. No app exception was shown in that
 flow. [Four focused checks](evidence/pre-submission-smoke.json); not a rerun of
-the earlier full suite or all 23 public checks. R6/R7 remain unmet.
+the earlier full suite or all 23 public checks. The final package includes the R6 opening and the R7 supplemental addendum.
 
 - [x] Final serialized test run recorded in `evidence/final-tests.json`: 85 passed
   in 5.77 seconds, exit code 0. This replaces the MVP's old 37-test status.
@@ -58,14 +58,9 @@ the earlier full suite or all 23 public checks. R6/R7 remain unmet.
 - [x] New 300-second AI-narrated final-app demo exported as root `demo.mp4`: all
   9,000 frames/audio decode, 19 non-overlapping narration cues, five parts with
   transitions. See `evidence/demo-verification.json` and `demo-final-script.md`.
-  The old MVP YouTube recording is historical. R6 is still open below.
-- [ ] **R6 unmet / team-owned:** the team chose to record the real Chrome address
-  bar showing the README's public URL and app. Replace approximately the first
-  six seconds of the prepared demo with that real-window recording, preserving
-  coherent narration and roughly five-minute runtime. A drawn URL bar does not count.
-  Watch the completed replacement and update its media verification/response.
-- [x] Built root `validation.pdf` (19 pages) and `response-letter.pdf` (7 pages);
-  reviewed all rendered pages. Validation has exactly the four required parts.
+  The first six seconds show the real Chrome address bar and the live app.
+- [x] Integrated the #2828 addendum into Validation Part 3 and updated the
+  response letter. The 40/40 comparisons cover Maya’s workflow.
 - [x] Updated README and final packaging checklist to the current data/code/video/evidence.
 
 ## R7: unresolved original-source dependency

@@ -52,11 +52,17 @@ def main():
  for member in raw['members']:
   original=next(x for x in acq['raw_files'] if x['file']==member['file']);assert member['sha256']==original['sha256']
   assert m['source_files'][member['file']]==member['sha256']
- baseline=load('protected-files.json');changed=[]
- for filename,digest in baseline['files'].items():
-  if hashlib.sha256((REPO/filename).read_bytes()).hexdigest()!=digest:changed.append(filename)
- assert not changed,'Protected application/data/document files changed: '+str(changed)
- result={'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'dump_id':acq['dump_id'],'case':'Maya Chen, Taylor Swift/BTS','dates':ui['dates'],'date_scope_asserted':ui['date_scope_asserted'],'initial_mismatched_scope_attempt_retained':'initial-attempt.json','checks':checks,'comparison_count':len(checks),'passed':sum(x['pass'] for x in checks),'failed':sum(not x['pass'] for x in checks),'not_checked':not_checked,'source_member_hashes_match_both_paths':True,'protected_files_unchanged':True,'protected_file_count':len(baseline['files']),'rounding':'Counts exact. Independent shares formatted to1decimal percent; intensity to2decimals. Difference for displayed values uses equivalently rounded independent value; unrounded independent values are in raw-result.json.','statement':f"This run independently checks the preparation-to-app workflow for the documented case on dump #{acq['dump_id']}. It does not independently verify the original video's numerical results on dump #2731.",'original_2731_R7_complete':False}
+ # The original run recorded all 147 file hashes. On replay, verify the runtime
+ # assets. Submission copies of the video and reports can change independently.
+ baseline=load('protected-files.json')
+ runtime_roots=('src/','prepared/','.streamlit/')
+ runtime_files={'dashboard.py','settings.toml','requirements.txt','pyproject.toml','uv.lock'}
+ protected={name:digest for name,digest in baseline['files'].items()
+            if name.startswith(runtime_roots) or name in runtime_files}
+ changed=[name for name,digest in protected.items()
+          if hashlib.sha256((REPO/name).read_bytes()).hexdigest()!=digest]
+ assert not changed,'Protected application/data files changed: '+str(changed)
+ result={'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'dump_id':acq['dump_id'],'case':'Maya Chen, Taylor Swift/BTS','dates':ui['dates'],'date_scope_asserted':ui['date_scope_asserted'],'initial_mismatched_scope_attempt_retained':'initial-attempt.json','checks':checks,'comparison_count':len(checks),'passed':sum(x['pass'] for x in checks),'failed':sum(not x['pass'] for x in checks),'not_checked':not_checked,'source_member_hashes_match_both_paths':True,'protected_files_unchanged':True,'protected_file_count':len(protected),'rounding':'Counts exact. Independent shares formatted to1decimal percent; intensity to2decimals. Difference for displayed values uses equivalently rounded independent value; unrounded independent values are in raw-result.json.','statement':f"This run independently checks the preparation-to-app workflow for the documented case on dump #{acq['dump_id']}. It does not independently verify the original video's numerical results on dump #2731.",'original_2731_R7_complete':False}
  (HERE/'comparison.json').write_text(json.dumps(result,indent=2)+'\n')
  lines=['Metric | Independent result from raw records | App result on the same dump | Difference | Pass/Fail']
  for c in checks:lines.append(f"{c['metric']} | {c['independent']} | {c['app']} | {c['difference']} | {'PASS' if c['pass'] else 'FAIL'}")

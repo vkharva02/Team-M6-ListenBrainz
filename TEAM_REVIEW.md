@@ -1,5 +1,7 @@
 # Start here: review the final product
 
+> Earlier review snapshot. The current package includes the R6 opening and the #2828 R7 addendum. See [final status](FINAL_STATUS.md).
+
 **Public app:** https://team-m6-listenbrainz.streamlit.app/ (no sign-in required).
 The latest public checks and case captures are in
 [evidence/public-final-checks.json](evidence/public-final-checks.json). The current
